@@ -1410,6 +1410,809 @@ RL.voicePack = {
    "id": "weather2_g_done",
    "fx": "robotC",
    "gain": 0.74
+  },
+  "дом тепла робик ждет гостей и налил всем теплого чаю но гости задерживаются а чай остывает": {
+   "file": "audio/vo/heat3_narr.mp3",
+   "who": "narrator",
+   "id": "heat3_narr",
+   "gain": 0.58
+  },
+  "как сберечь чай теплым может надеть на чашку шубку давайте проверим": {
+   "file": "audio/vo/heat3_intro.mp3",
+   "who": "robik",
+   "id": "heat3_intro",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "в какой чашке вода осталась теплее всего": {
+   "file": "audio/vo/heat3_guess.mp3",
+   "who": "robik",
+   "id": "heat3_guess",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "в шарфе он же теплый": {
+   "file": "audio/vo/heat3_opt_scarf.mp3",
+   "who": "asya",
+   "id": "heat3_opt_scarf",
+   "gain": 0.6
+  },
+  "под фольгой она блестящая как у космонавтов": {
+   "file": "audio/vo/heat3_opt_foil.mp3",
+   "who": "tim",
+   "id": "heat3_opt_foil",
+   "gain": 0.79
+  },
+  "а может без ничего разницы нет": {
+   "file": "audio/vo/heat3_opt_bare.mp3",
+   "who": "robik",
+   "id": "heat3_opt_bare",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "сначала опустите меня в чашку куда воду налили только что": {
+   "file": "audio/vo/heat3_c_fresh.mp3",
+   "who": "robik",
+   "id": "heat3_c_fresh",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "запомнил свежая вода": {
+   "file": "audio/vo/heat3_m_fresh.mp3",
+   "who": "robik",
+   "id": "heat3_m_fresh",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "теперь в чашку которая стояла без ничего": {
+   "file": "audio/vo/heat3_c_bare.mp3",
+   "who": "robik",
+   "id": "heat3_c_bare",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "запомнил без ничего": {
+   "file": "audio/vo/heat3_m_bare.mp3",
+   "who": "robik",
+   "id": "heat3_m_bare",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "а теперь в чашку под фольгой снимите фольгу на минутку": {
+   "file": "audio/vo/heat3_c_foil.mp3",
+   "who": "robik",
+   "id": "heat3_c_foil",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "запомнил фольга": {
+   "file": "audio/vo/heat3_m_foil.mp3",
+   "who": "robik",
+   "id": "heat3_m_foil",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "и последняя чашка в шарфе": {
+   "file": "audio/vo/heat3_c_scarf.mp3",
+   "who": "robik",
+   "id": "heat3_c_scarf",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "ой теплее": {
+   "file": "audio/vo/heat3_r_rising.mp3",
+   "who": "robik",
+   "id": "heat3_r_rising",
+   "fx": "robotC",
+   "gain": 0.77
+  },
+  "ой прохладнее": {
+   "file": "audio/vo/heat3_r_falling.mp3",
+   "who": "robik",
+   "id": "heat3_r_falling",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "теплее всего вода в шарфе права ася шубка помогла": {
+   "file": "audio/vo/heat3_win_scarf.mp3",
+   "who": "robik",
+   "id": "heat3_win_scarf",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "теплее всего вода под фольгой прав тим вот это да": {
+   "file": "audio/vo/heat3_win_foil.mp3",
+   "who": "robik",
+   "id": "heat3_win_foil",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "теплее всего вода без ничего вот это открытие давайте подумаем что случилось": {
+   "file": "audio/vo/heat3_win_bare.mp3",
+   "who": "robik",
+   "id": "heat3_win_bare",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "почти одинаково во всех чашках вода почти одной температуры": {
+   "file": "audio/vo/heat3_tie.mp3",
+   "who": "robik",
+   "id": "heat3_tie",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "ой я перепутал чашки помогите найти нужную опускайте меня в чашки по очереди": {
+   "file": "audio/vo/heat3_game.mp3",
+   "who": "robik",
+   "id": "heat3_game",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "холодновато попробуйте другую чашку": {
+   "file": "audio/vo/heat3_g_low.mp3",
+   "who": "robik",
+   "id": "heat3_g_low",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "теплее чем нужно попробуйте другую": {
+   "file": "audio/vo/heat3_g_high.mp3",
+   "who": "robik",
+   "id": "heat3_g_high",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "все чашки нашлись чай для гостей готов": {
+   "file": "audio/vo/heat3_g_done.mp3",
+   "who": "robik",
+   "id": "heat3_g_done",
+   "fx": "robotC",
+   "gain": 0.87
+  },
+  "найдите чашку где вода теплее всего": {
+   "file": "audio/vo/heat3_z0.mp3",
+   "who": "robik",
+   "id": "heat3_z0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "нашли это самая теплая чашка": {
+   "file": "audio/vo/heat3_zok0.mp3",
+   "who": "robik",
+   "id": "heat3_zok0",
+   "fx": "robotC",
+   "gain": 0.86
+  },
+  "а теперь найдите где вода прохладнее всего": {
+   "file": "audio/vo/heat3_z1.mp3",
+   "who": "robik",
+   "id": "heat3_z1",
+   "fx": "robotC",
+   "gain": 0.87
+  },
+  "точно здесь прохладнее всех": {
+   "file": "audio/vo/heat3_zok1.mp3",
+   "who": "robik",
+   "id": "heat3_zok1",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "и последняя загадка где вода которую налили только что": {
+   "file": "audio/vo/heat3_z2.mp3",
+   "who": "robik",
+   "id": "heat3_z2",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "ура вот она свежая": {
+   "file": "audio/vo/heat3_zok2.mp3",
+   "who": "robik",
+   "id": "heat3_zok2",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "мы узнали шубка не греет но помогает сберечь тепло наклейка огонек в альбом группы": {
+   "file": "audio/vo/heat3_sticker.mp3",
+   "who": "robik",
+   "id": "heat3_sticker",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "маяк света смотритель маяка нашел старые цветные стекла через них фонарь светит разными цветами": {
+   "file": "audio/vo/light3_narr.mp3",
+   "who": "narrator",
+   "id": "light3_narr",
+   "gain": 0.69
+  },
+  "интересно через какое цветное стеклышко проходит больше всего света я буду мерить": {
+   "file": "audio/vo/light3_intro.mp3",
+   "who": "robik",
+   "id": "light3_intro",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "через какую пленку пройдет больше всего света": {
+   "file": "audio/vo/light3_guess.mp3",
+   "who": "robik",
+   "id": "light3_guess",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "желтая она как солнышко": {
+   "file": "audio/vo/light3_opt_yellow.mp3",
+   "who": "asya",
+   "id": "light3_opt_yellow",
+   "gain": 0.68
+  },
+  "красная она самая яркая": {
+   "file": "audio/vo/light3_opt_red.mp3",
+   "who": "tim",
+   "id": "light3_opt_red",
+   "gain": 0.64
+  },
+  "а может синяя": {
+   "file": "audio/vo/light3_opt_blue.mp3",
+   "who": "robik",
+   "id": "light3_opt_blue",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "сначала посветите на меня фонариком без пленки": {
+   "file": "audio/vo/light3_c_open.mp3",
+   "who": "robik",
+   "id": "light3_c_open",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "запомнил без пленки": {
+   "file": "audio/vo/light3_m_open.mp3",
+   "who": "robik",
+   "id": "light3_m_open",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "теперь накройте меня желтой пленкой и светите": {
+   "file": "audio/vo/light3_c_yellow.mp3",
+   "who": "robik",
+   "id": "light3_c_yellow",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "запомнил желтая": {
+   "file": "audio/vo/light3_m_yellow.mp3",
+   "who": "robik",
+   "id": "light3_m_yellow",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "а теперь красной пленкой": {
+   "file": "audio/vo/light3_c_red.mp3",
+   "who": "robik",
+   "id": "light3_c_red",
+   "fx": "robotC",
+   "gain": 0.87
+  },
+  "запомнил красная": {
+   "file": "audio/vo/light3_m_red.mp3",
+   "who": "robik",
+   "id": "light3_m_red",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "и последняя синяя пленка": {
+   "file": "audio/vo/light3_c_blue.mp3",
+   "who": "robik",
+   "id": "light3_c_blue",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "запомнил синяя": {
+   "file": "audio/vo/light3_m_blue.mp3",
+   "who": "robik",
+   "id": "light3_m_blue",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "больше всего света прошло через желтую пленку права ася вот это да": {
+   "file": "audio/vo/light3_win_yellow.mp3",
+   "who": "robik",
+   "id": "light3_win_yellow",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "больше всего света прошло через красную пленку прав тим вот это да": {
+   "file": "audio/vo/light3_win_red.mp3",
+   "who": "robik",
+   "id": "light3_win_red",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "больше всего света прошло через синюю пленку вот это открытие": {
+   "file": "audio/vo/light3_win_blue.mp3",
+   "who": "robik",
+   "id": "light3_win_blue",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "почти одинаково все пленки пропустили почти одинаково света": {
+   "file": "audio/vo/light3_tie.mp3",
+   "who": "robik",
+   "id": "light3_tie",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "кораблики в море ждут сигналов маяка помогите мне светить так как нужно": {
+   "file": "audio/vo/light3_game.mp3",
+   "who": "robik",
+   "id": "light3_game",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "темновато нужно светлее": {
+   "file": "audio/vo/light3_g_low.mp3",
+   "who": "robik",
+   "id": "light3_g_low",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "слишком ярко нужно потемнее": {
+   "file": "audio/vo/light3_g_high.mp3",
+   "who": "robik",
+   "id": "light3_g_high",
+   "fx": "robotC",
+   "gain": 0.93
+  },
+  "все кораблики получили сигналы и плывут домой": {
+   "file": "audio/vo/light3_g_done.mp3",
+   "who": "robik",
+   "id": "light3_g_done",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "первый сигнал ярко светите фонариком прямо на меня": {
+   "file": "audio/vo/light3_z0.mp3",
+   "who": "robik",
+   "id": "light3_z0",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "есть яркий сигнал кораблик увидел": {
+   "file": "audio/vo/light3_zok0.mp3",
+   "who": "robik",
+   "id": "light3_zok0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "второй сигнал чуть чуть накройте меня цветной пленкой": {
+   "file": "audio/vo/light3_z1.mp3",
+   "who": "robik",
+   "id": "light3_z1",
+   "fx": "robotC",
+   "gain": 0.51
+  },
+  "есть тусклый сигнал": {
+   "file": "audio/vo/light3_zok1.mp3",
+   "who": "robik",
+   "id": "light3_zok1",
+   "fx": "robotC",
+   "gain": 0.88
+  },
+  "третий сигнал темно закройте меня ладошкой": {
+   "file": "audio/vo/light3_z2.mp3",
+   "who": "robik",
+   "id": "light3_z2",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "темно кораблик понял": {
+   "file": "audio/vo/light3_zok2.mp3",
+   "who": "robik",
+   "id": "light3_zok2",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "и последний снова ярко": {
+   "file": "audio/vo/light3_z3.mp3",
+   "who": "robik",
+   "id": "light3_z3",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "ура последний сигнал": {
+   "file": "audio/vo/light3_zok3.mp3",
+   "who": "robik",
+   "id": "light3_zok3",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "мы узнали цветные пленки задерживают часть света одни больше другие меньше наклейка лучик в альбом группы": {
+   "file": "audio/vo/light3_sticker.mp3",
+   "who": "robik",
+   "id": "light3_sticker",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "башня звуков шумозавр зовет друзей на прогулку звонком но друзья живут кто близко а кто далеко": {
+   "file": "audio/vo/sound3_narr.mp3",
+   "who": "narrator",
+   "id": "sound3_narr",
+   "gain": 0.53
+  },
+  "р р р я звоню звоню а друзья не все прибегают почему так": {
+   "file": "audio/vo/sound3_guest0.mp3",
+   "who": "shum",
+   "id": "sound3_guest0",
+   "gain": 1.0
+  },
+  "давайте узнаем как слышно звонок близко и далеко я буду слушать": {
+   "file": "audio/vo/sound3_intro.mp3",
+   "who": "robik",
+   "id": "sound3_intro",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "где робик услышит звонок тише всего": {
+   "file": "audio/vo/sound3_guess.mp3",
+   "who": "robik",
+   "id": "sound3_guess",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "далеко звук по дороге устает": {
+   "file": "audio/vo/sound3_opt_far.mp3",
+   "who": "asya",
+   "id": "sound3_opt_far",
+   "gain": 0.79
+  },
+  "везде одинаково звонок то один и тот же": {
+   "file": "audio/vo/sound3_opt_same.mp3",
+   "who": "tim",
+   "id": "sound3_opt_same",
+   "gain": 0.53
+  },
+  "а может близко": {
+   "file": "audio/vo/sound3_opt_near.mp3",
+   "who": "robik",
+   "id": "sound3_opt_near",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "сначала послушаем тишину звонок пока не включаем": {
+   "file": "audio/vo/sound3_c_quiet.mp3",
+   "who": "robik",
+   "id": "sound3_c_quiet",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "запомнил тишина": {
+   "file": "audio/vo/sound3_m_quiet.mp3",
+   "who": "robik",
+   "id": "sound3_m_quiet",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "включите звонок в одном шаге от меня": {
+   "file": "audio/vo/sound3_c_near.mp3",
+   "who": "robik",
+   "id": "sound3_c_near",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "запомнил 1 шаг": {
+   "file": "audio/vo/sound3_m_near.mp3",
+   "who": "robik",
+   "id": "sound3_m_near",
+   "fx": "robotC",
+   "gain": 0.91
+  },
+  "теперь отойдите на три шага": {
+   "file": "audio/vo/sound3_c_mid.mp3",
+   "who": "robik",
+   "id": "sound3_c_mid",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "запомнил 3 шага": {
+   "file": "audio/vo/sound3_m_mid.mp3",
+   "who": "robik",
+   "id": "sound3_m_mid",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "а теперь на шесть шагов далеко далеко": {
+   "file": "audio/vo/sound3_c_far.mp3",
+   "who": "robik",
+   "id": "sound3_c_far",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "запомнил 6 шагов": {
+   "file": "audio/vo/sound3_m_far.mp3",
+   "who": "robik",
+   "id": "sound3_m_far",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "тише всего звонок далеко в шести шагах права ася": {
+   "file": "audio/vo/sound3_win_far.mp3",
+   "who": "robik",
+   "id": "sound3_win_far",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "тише всего звонок в трех шагах вот это открытие давайте послушаем еще раз": {
+   "file": "audio/vo/sound3_win_mid.mp3",
+   "who": "robik",
+   "id": "sound3_win_mid",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "тише всего звонок близко вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/sound3_win_near.mp3",
+   "who": "robik",
+   "id": "sound3_win_near",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "почти одинаково прав тим звонок слышно почти одинаково и близко и далеко": {
+   "file": "audio/vo/sound3_tie.mp3",
+   "who": "robik",
+   "id": "sound3_tie",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "шумозавр будет заказывать громкость звонка поставьте звонок так чтобы я услышал как раз столько": {
+   "file": "audio/vo/sound3_game.mp3",
+   "who": "robik",
+   "id": "sound3_game",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "совсем тихо подойдите ближе": {
+   "file": "audio/vo/sound3_g_low.mp3",
+   "who": "robik",
+   "id": "sound3_g_low",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "громковато отойдите подальше": {
+   "file": "audio/vo/sound3_g_high.mp3",
+   "who": "robik",
+   "id": "sound3_g_high",
+   "fx": "robotC",
+   "gain": 0.89
+  },
+  "все заказы выполнены теперь шумозавр знает как звать друзей": {
+   "file": "audio/vo/sound3_g_done.mp3",
+   "who": "robik",
+   "id": "sound3_g_done",
+   "fx": "robotC",
+   "gain": 0.86
+  },
+  "р р р хочу громко": {
+   "file": "audio/vo/sound3_z0.mp3",
+   "who": "shum",
+   "id": "sound3_z0",
+   "gain": 0.56
+  },
+  "громко шумозавр доволен": {
+   "file": "audio/vo/sound3_zok0.mp3",
+   "who": "robik",
+   "id": "sound3_zok0",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "а теперь не громко и не тихо": {
+   "file": "audio/vo/sound3_z1.mp3",
+   "who": "shum",
+   "id": "sound3_z1",
+   "gain": 0.89
+  },
+  "как раз не громко и не тихо": {
+   "file": "audio/vo/sound3_zok1.mp3",
+   "who": "robik",
+   "id": "sound3_zok1",
+   "fx": "robotC",
+   "gain": 0.89
+  },
+  "а теперь тихонько но чтобы слышно": {
+   "file": "audio/vo/sound3_z2.mp3",
+   "who": "shum",
+   "id": "sound3_z2",
+   "gain": 0.79
+  },
+  "тихонько ура": {
+   "file": "audio/vo/sound3_zok2.mp3",
+   "who": "robik",
+   "id": "sound3_zok2",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "мы узнали один и тот же звук близко громче а далеко тише наклейка колокольчик в альбом группы": {
+   "file": "audio/vo/sound3_sticker.mp3",
+   "who": "robik",
+   "id": "sound3_sticker",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "метеостанция робик заметил в пакете на цветке изнутри появились капельки откуда они там": {
+   "file": "audio/vo/weather3_narr.mp3",
+   "who": "narrator",
+   "id": "weather3_narr",
+   "gain": 0.7
+  },
+  "может цветок выдыхает воду давайте проверим прибором": {
+   "file": "audio/vo/weather3_intro.mp3",
+   "who": "robik",
+   "id": "weather3_intro",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "где воздух окажется самым влажным": {
+   "file": "audio/vo/weather3_guess.mp3",
+   "who": "robik",
+   "id": "weather3_guess",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "в пакете с цветком цветок дышит": {
+   "file": "audio/vo/weather3_opt_plantbag.mp3",
+   "who": "tim",
+   "id": "weather3_opt_plantbag",
+   "gain": 0.86
+  },
+  "в пустом пакете там воздух заперт": {
+   "file": "audio/vo/weather3_opt_emptybag.mp3",
+   "who": "asya",
+   "id": "weather3_opt_emptybag",
+   "gain": 0.71
+  },
+  "а может везде одинаково": {
+   "file": "audio/vo/weather3_opt_same.mp3",
+   "who": "robik",
+   "id": "weather3_opt_same",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "сначала послушаем воздух в комнате": {
+   "file": "audio/vo/weather3_c_air.mp3",
+   "who": "robik",
+   "id": "weather3_c_air",
+   "fx": "robotC",
+   "gain": 0.99
+  },
+  "запомнил комната": {
+   "file": "audio/vo/weather3_m_air.mp3",
+   "who": "robik",
+   "id": "weather3_m_air",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "теперь положите меня в пустой пакет": {
+   "file": "audio/vo/weather3_c_emptybag.mp3",
+   "who": "robik",
+   "id": "weather3_c_emptybag",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "запомнил пустой пакет": {
+   "file": "audio/vo/weather3_m_emptybag.mp3",
+   "who": "robik",
+   "id": "weather3_m_emptybag",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "а теперь в пакет с цветком около листьев": {
+   "file": "audio/vo/weather3_c_plantbag.mp3",
+   "who": "robik",
+   "id": "weather3_c_plantbag",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "запомнил пакет с цветком": {
+   "file": "audio/vo/weather3_m_plantbag.mp3",
+   "who": "robik",
+   "id": "weather3_m_plantbag",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "влажнее всего в пакете с цветком прав тим вот это открытие": {
+   "file": "audio/vo/weather3_win_plantbag.mp3",
+   "who": "robik",
+   "id": "weather3_win_plantbag",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "влажнее всего в пустом пакете права ася вот это да": {
+   "file": "audio/vo/weather3_win_emptybag.mp3",
+   "who": "robik",
+   "id": "weather3_win_emptybag",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "почти одинаково в обоих пакетах влажность почти одна и та же": {
+   "file": "audio/vo/weather3_tie.mp3",
+   "who": "robik",
+   "id": "weather3_tie",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "ростку нужна теплица не сухо и не мокро я буду теплицей а вы погодой": {
+   "file": "audio/vo/weather3_game.mp3",
+   "who": "robik",
+   "id": "weather3_game",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "сухо подышите на меня": {
+   "file": "audio/vo/weather3_g_low.mp3",
+   "who": "robik",
+   "id": "weather3_g_low",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "слишком сыро подождите пусть подсохнет": {
+   "file": "audio/vo/weather3_g_high.mp3",
+   "who": "robik",
+   "id": "weather3_g_high",
+   "fx": "robotC",
+   "gain": 0.97
+  },
+  "росток вырос вы отлично управляете погодой": {
+   "file": "audio/vo/weather3_g_done.mp3",
+   "who": "robik",
+   "id": "weather3_g_done",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "росток хочет пить тихонько подышите на меня": {
+   "file": "audio/vo/weather3_z0.mp3",
+   "who": "robik",
+   "id": "weather3_z0",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "влажно росток доволен": {
+   "file": "audio/vo/weather3_zok0.mp3",
+   "who": "robik",
+   "id": "weather3_zok0",
+   "fx": "robotC",
+   "gain": 0.83
+  },
+  "ой слишком сыро давайте проветрим не дышим и ждем": {
+   "file": "audio/vo/weather3_z1.mp3",
+   "who": "robik",
+   "id": "weather3_z1",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "проветрили сухо": {
+   "file": "audio/vo/weather3_zok1.mp3",
+   "who": "robik",
+   "id": "weather3_zok1",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "а теперь снова чуть чуть влажно подышите легонько": {
+   "file": "audio/vo/weather3_z2.mp3",
+   "who": "robik",
+   "id": "weather3_z2",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "ура росток растет": {
+   "file": "audio/vo/weather3_zok2.mp3",
+   "who": "robik",
+   "id": "weather3_zok2",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "мы узнали в пакете с цветком воздух становится влажным наклейка капелька в альбом группы": {
+   "file": "audio/vo/weather3_sticker.mp3",
+   "who": "robik",
+   "id": "weather3_sticker",
+   "fx": "robotC",
+   "gain": 0.6
   }
  }
 };

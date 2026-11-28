@@ -1426,6 +1426,809 @@
    "text": "Ура, радуга! Видите: после дождика воздух потихоньку стал сухим.",
    "engine": "qwen3",
    "fx": "robotC"
+  },
+  {
+   "id": "heat3_narr",
+   "who": "narrator",
+   "text": "Дом тепла. Робик ждёт гостей и налил всем тёплого чаю. Но гости задерживаются, а чай остывает.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "heat3_intro",
+   "who": "robik",
+   "text": "Как сберечь чай тёплым? Может, надеть на чашку шубку? Давайте проверим!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_guess",
+   "who": "robik",
+   "text": "В какой чашке вода осталась теплее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_opt_scarf",
+   "who": "asya",
+   "text": "Ася: «В шарфе! Он же тёплый!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "heat3_opt_foil",
+   "who": "tim",
+   "text": "Тим: «Под фольгой! Она блестящая, как у космонавтов!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "heat3_opt_bare",
+   "who": "robik",
+   "text": "А может, без ничего — разницы нет?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_c_fresh",
+   "who": "robik",
+   "text": "Сначала опустите меня в чашку, куда воду налили только что.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_m_fresh",
+   "who": "robik",
+   "text": "Запомнил! Свежая вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_c_bare",
+   "who": "robik",
+   "text": "Теперь — в чашку, которая стояла без ничего.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_m_bare",
+   "who": "robik",
+   "text": "Запомнил! Без ничего.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_c_foil",
+   "who": "robik",
+   "text": "А теперь — в чашку под фольгой. Снимите фольгу на минутку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_m_foil",
+   "who": "robik",
+   "text": "Запомнил! Фольга.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_c_scarf",
+   "who": "robik",
+   "text": "И последняя — чашка в шарфе.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_r_rising",
+   "who": "robik",
+   "text": "Ой, теплее!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_r_falling",
+   "who": "robik",
+   "text": "Ой, прохладнее!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_win_scarf",
+   "who": "robik",
+   "text": "Теплее всего вода в шарфе! Права Ася. Шубка помогла!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_win_foil",
+   "who": "robik",
+   "text": "Теплее всего вода под фольгой! Прав Тим. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_win_bare",
+   "who": "robik",
+   "text": "Теплее всего вода без ничего? Вот это открытие! Давайте подумаем, что случилось.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Во всех чашках вода почти одной температуры.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_game",
+   "who": "robik",
+   "text": "Ой, я перепутал чашки! Помогите найти нужную. Опускайте меня в чашки по очереди.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_g_low",
+   "who": "robik",
+   "text": "Холодновато! Попробуйте другую чашку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_g_high",
+   "who": "robik",
+   "text": "Теплее, чем нужно! Попробуйте другую.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_g_done",
+   "who": "robik",
+   "text": "Все чашки нашлись! Чай для гостей готов.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_z0",
+   "who": "robik",
+   "text": "Найдите чашку, где вода теплее всего!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_zok0",
+   "who": "robik",
+   "text": "Нашли! Это самая тёплая чашка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_z1",
+   "who": "robik",
+   "text": "А теперь найдите, где вода прохладнее всего.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_zok1",
+   "who": "robik",
+   "text": "Точно! Здесь прохладнее всех.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_z2",
+   "who": "robik",
+   "text": "И последняя загадка: где вода, которую налили только что?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_zok2",
+   "who": "robik",
+   "text": "Ура! Вот она, свежая.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "heat3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: шубка не греет, но помогает сберечь тепло! Наклейка «Огонёк» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_narr",
+   "who": "narrator",
+   "text": "Маяк света. Смотритель маяка нашёл старые цветные стёкла. Через них фонарь светит разными цветами.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "light3_intro",
+   "who": "robik",
+   "text": "Интересно, через какое цветное стёклышко проходит больше всего света? Я буду мерить!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_guess",
+   "who": "robik",
+   "text": "Через какую плёнку пройдёт больше всего света?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_opt_yellow",
+   "who": "asya",
+   "text": "Ася: «Жёлтая! Она как солнышко!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "light3_opt_red",
+   "who": "tim",
+   "text": "Тим: «Красная! Она самая яркая!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "light3_opt_blue",
+   "who": "robik",
+   "text": "А может, синяя?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_c_open",
+   "who": "robik",
+   "text": "Сначала посветите на меня фонариком. Без плёнки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_m_open",
+   "who": "robik",
+   "text": "Запомнил! Без плёнки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_c_yellow",
+   "who": "robik",
+   "text": "Теперь накройте меня жёлтой плёнкой и светите.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_m_yellow",
+   "who": "robik",
+   "text": "Запомнил! Жёлтая.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_c_red",
+   "who": "robik",
+   "text": "А теперь — красной плёнкой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_m_red",
+   "who": "robik",
+   "text": "Запомнил! Красная.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_c_blue",
+   "who": "robik",
+   "text": "И последняя — синяя плёнка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_m_blue",
+   "who": "robik",
+   "text": "Запомнил! Синяя.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_win_yellow",
+   "who": "robik",
+   "text": "Больше всего света прошло через жёлтую плёнку! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_win_red",
+   "who": "robik",
+   "text": "Больше всего света прошло через красную плёнку! Прав Тим. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_win_blue",
+   "who": "robik",
+   "text": "Больше всего света прошло через синюю плёнку? Вот это открытие!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Все плёнки пропустили почти одинаково света.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_game",
+   "who": "robik",
+   "text": "Кораблики в море ждут сигналов маяка! Помогите мне светить так, как нужно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_g_low",
+   "who": "robik",
+   "text": "Темновато! Нужно светлее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_g_high",
+   "who": "robik",
+   "text": "Слишком ярко! Нужно потемнее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_g_done",
+   "who": "robik",
+   "text": "Все кораблики получили сигналы и плывут домой!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_z0",
+   "who": "robik",
+   "text": "Первый сигнал: ярко! Светите фонариком прямо на меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_zok0",
+   "who": "robik",
+   "text": "Есть яркий сигнал! Кораблик увидел.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_z1",
+   "who": "robik",
+   "text": "Второй сигнал: чуть-чуть. Накройте меня цветной плёнкой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_zok1",
+   "who": "robik",
+   "text": "Есть тусклый сигнал!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_z2",
+   "who": "robik",
+   "text": "Третий сигнал: темно! Закройте меня ладошкой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_zok2",
+   "who": "robik",
+   "text": "Темно! Кораблик понял.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_z3",
+   "who": "robik",
+   "text": "И последний: снова ярко!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_zok3",
+   "who": "robik",
+   "text": "Ура, последний сигнал!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "light3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: цветные плёнки задерживают часть света, одни больше, другие меньше! Наклейка «Лучик» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_narr",
+   "who": "narrator",
+   "text": "Башня звуков. Шумозавр зовёт друзей на прогулку звонком. Но друзья живут кто близко, а кто далеко.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_guest0",
+   "who": "shum",
+   "text": "Р-р-р! Я звоню-звоню, а друзья не все прибегают! Почему так?",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_intro",
+   "who": "robik",
+   "text": "Давайте узнаем, как слышно звонок близко и далеко. Я буду слушать!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_guess",
+   "who": "robik",
+   "text": "Где Робик услышит звонок тише всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_opt_far",
+   "who": "asya",
+   "text": "Ася: «Далеко! Звук по дороге устаёт!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_opt_same",
+   "who": "tim",
+   "text": "Тим: «Везде одинаково! Звонок-то один и тот же!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_opt_near",
+   "who": "robik",
+   "text": "А может, близко?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_c_quiet",
+   "who": "robik",
+   "text": "Сначала послушаем тишину. Звонок пока не включаем.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_m_quiet",
+   "who": "robik",
+   "text": "Запомнил! Тишина.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_c_near",
+   "who": "robik",
+   "text": "Включите звонок в одном шаге от меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_m_near",
+   "who": "robik",
+   "text": "Запомнил! 1 шаг.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_c_mid",
+   "who": "robik",
+   "text": "Теперь отойдите на три шага.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_m_mid",
+   "who": "robik",
+   "text": "Запомнил! 3 шага.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_c_far",
+   "who": "robik",
+   "text": "А теперь — на шесть шагов, далеко-далеко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_m_far",
+   "who": "robik",
+   "text": "Запомнил! 6 шагов.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_win_far",
+   "who": "robik",
+   "text": "Тише всего звонок далеко, в шести шагах! Права Ася.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_win_mid",
+   "who": "robik",
+   "text": "Тише всего звонок в трёх шагах? Вот это открытие! Давайте послушаем ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_win_near",
+   "who": "robik",
+   "text": "Тише всего звонок близко? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Прав Тим: звонок слышно почти одинаково и близко, и далеко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_game",
+   "who": "robik",
+   "text": "Шумозавр будет заказывать громкость звонка. Поставьте звонок так, чтобы я услышал как раз столько!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_g_low",
+   "who": "robik",
+   "text": "Совсем тихо! Подойдите ближе.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_g_high",
+   "who": "robik",
+   "text": "Громковато! Отойдите подальше.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_g_done",
+   "who": "robik",
+   "text": "Все заказы выполнены! Теперь Шумозавр знает, как звать друзей.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_z0",
+   "who": "shum",
+   "text": "Р-р-р! Хочу громко!",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_zok0",
+   "who": "robik",
+   "text": "Громко! Шумозавр доволен.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_z1",
+   "who": "shum",
+   "text": "А теперь — не громко и не тихо.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_zok1",
+   "who": "robik",
+   "text": "Как раз: не громко и не тихо!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_z2",
+   "who": "shum",
+   "text": "А теперь — тихонько, но чтобы слышно!",
+   "engine": "qwen3"
+  },
+  {
+   "id": "sound3_zok2",
+   "who": "robik",
+   "text": "Тихонько! Ура!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "sound3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: один и тот же звук близко громче, а далеко тише! Наклейка «Колокольчик» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_narr",
+   "who": "narrator",
+   "text": "Метеостанция. Робик заметил: в пакете на цветке изнутри появились капельки. Откуда они там?",
+   "engine": "qwen3"
+  },
+  {
+   "id": "weather3_intro",
+   "who": "robik",
+   "text": "Может, цветок выдыхает воду? Давайте проверим прибором!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_guess",
+   "who": "robik",
+   "text": "Где воздух окажется самым влажным?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_opt_plantbag",
+   "who": "tim",
+   "text": "Тим: «В пакете с цветком! Цветок дышит!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "weather3_opt_emptybag",
+   "who": "asya",
+   "text": "Ася: «В пустом пакете! Там воздух заперт!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "weather3_opt_same",
+   "who": "robik",
+   "text": "А может, везде одинаково?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_c_air",
+   "who": "robik",
+   "text": "Сначала послушаем воздух в комнате.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_m_air",
+   "who": "robik",
+   "text": "Запомнил! Комната.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_c_emptybag",
+   "who": "robik",
+   "text": "Теперь положите меня в пустой пакет.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_m_emptybag",
+   "who": "robik",
+   "text": "Запомнил! Пустой пакет.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_c_plantbag",
+   "who": "robik",
+   "text": "А теперь — в пакет с цветком, около листьев.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_m_plantbag",
+   "who": "robik",
+   "text": "Запомнил! Пакет с цветком.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_win_plantbag",
+   "who": "robik",
+   "text": "Влажнее всего в пакете с цветком! Прав Тим. Вот это открытие!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_win_emptybag",
+   "who": "robik",
+   "text": "Влажнее всего в пустом пакете! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! В обоих пакетах влажность почти одна и та же.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_game",
+   "who": "robik",
+   "text": "Ростку нужна теплица: не сухо и не мокро. Я буду теплицей, а вы — погодой!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_g_low",
+   "who": "robik",
+   "text": "Сухо! Подышите на меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_g_high",
+   "who": "robik",
+   "text": "Слишком сыро! Подождите, пусть подсохнет.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_g_done",
+   "who": "robik",
+   "text": "Росток вырос! Вы отлично управляете погодой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_z0",
+   "who": "robik",
+   "text": "Росток хочет пить! Тихонько подышите на меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_zok0",
+   "who": "robik",
+   "text": "Влажно! Росток доволен.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_z1",
+   "who": "robik",
+   "text": "Ой, слишком сыро! Давайте проветрим. Не дышим и ждём.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_zok1",
+   "who": "robik",
+   "text": "Проветрили! Сухо.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_z2",
+   "who": "robik",
+   "text": "А теперь снова чуть-чуть влажно. Подышите легонько!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_zok2",
+   "who": "robik",
+   "text": "Ура! Росток растёт!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "weather3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: в пакете с цветком воздух становится влажным! Наклейка «Капелька» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
   }
  ]
 }

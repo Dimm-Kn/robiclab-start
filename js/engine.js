@@ -183,6 +183,7 @@ RL.Engine = (function () {
     else if (st.type === 'game' && st.game === 'drum') { S.game = { kind: 'drum', round: 1, rounds: st.patterns.length, need: st.patterns[0], phase: 'listen', beat: 0, count: 0, lit: false, quietSince: 0, tries: 0, won: 0, results: [] }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); later(3800, () => drumListen()); }
     else if (st.type === 'game' && st.game === 'read') { S.game = { kind: 'read', pages: 0, need: st.pages || 5, zone: 'dark', hold: 0, lastT: 0, done: false, won: 0, saidZone: '' }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
     else if (st.type === 'game' && st.game === 'rainbow') { S.game = { kind: 'rainbow', round: 1, rounds: st.rounds || 3, phase: 'wet', base: RL.Sensor.value, peak: null, progress: 0, won: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
+    else if (st.type === 'game' && st.game === 'zone') { S.game = { kind: 'zone', round: 1, rounds: st.rounds.length, phase: 'play', hold: 0, lastT: 0, zone: 'low', won: 0, saidZone: 'ok', roundAt: performance.now() }; zoneSetup(); RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.sayParts([{ text: st.say, who: 'robik' }, { text: st.rounds[0].say, who: st.rounds[0].who || 'robik' }]); }
     else if (st.type === 'game') { S.game = { kind: st.game === 'cloud' ? 'cloud' : 'ice', round: 1, rounds: roundsPref || st.rounds, base: RL.Sensor.value, progress: 0, between: false, won: 0 }; RL.Sensor.setDevice({ eyes: 'blue' }); RL.Voice.say(st.say); }
     if (st.type === 'sticker') { finish(); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 }); RL.Voice.say(st.say); }
     emit();
@@ -217,6 +218,21 @@ RL.Engine = (function () {
     const st = step(), gap = st.gap || 650;
     for (let k = 1; k <= g.need; k++) later(k * gap, () => { if (S.game !== g) return; g.beat = k; emit(); });
     later((g.need + 1) * gap + 200, () => { if (S.game !== g) return; g.phase = 'clap'; g.count = 0; g.quietSince = 0; RL.Sensor.setDevice({ eyes: 'loud' }); RL.Voice.say(st.lines.turn); emit(); });
+  }
+  // «зона»: в каждом раунде своя полоса на шкале — числа (lo/hi) или «рядом с замером» (near: ключ, 'max', 'min')
+  function zoneSetup() {
+    const g = S.game, st = step(), r = st.rounds[g.round - 1], sc = st.scale || [0, 100];
+    let lo = r.lo !== undefined ? r.lo : sc[0], hi = r.hi !== undefined ? r.hi : sc[1], key = r.sim || null;
+    if (r.near) {
+      const m = L.steps.find(x => x.type === 'measure'), sim = RL.Sensor.sim;
+      const val = k => S.results[k] !== undefined ? S.results[k] : typeof sim[k] === 'number' ? sim[k] : undefined;   // без замера (демо) — значение симулятора
+      key = r.near;
+      if (key === 'max' || key === 'min') { const ks = m.conditions.filter(c => !c.baseline && val(c.key) !== undefined).map(c => c.key);
+        ks.sort((a, b) => key === 'max' ? val(b) - val(a) : val(a) - val(b)); key = ks[0]; }
+      const v = val(key), t = r.tol || st.tol || 2;
+      if (v !== undefined) { lo = v - t; hi = v + t; }
+    }
+    g.lo = lo; g.hi = hi; g.key = key; g.hold = 0; g.lastT = 0; g.roundAt = performance.now(); g.saidZone = 'ok';
   }
   function drumJudge() {
     const g = S.game, st = step(), ok = g.count === g.need;
@@ -378,6 +394,24 @@ RL.Engine = (function () {
       if (g.hold >= (st.pageSec || 2.5)) {
         g.hold = 0; g.pages++; award('page' + g.pages); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 });
         if (g.pages >= g.need) { g.done = true; g.won = 1; RL.Voice.sayParts([{ text: st.lines.done, who: 'keeper' }, { text: st.lines.robik, who: 'robik' }]); later(6500, () => enterStep(S.i + 1)); }
+      }
+    }
+    // «Найди нужное»: показание держим в полосе раунда holdSec секунд — раунд пройден
+    if (st.type === 'game' && S.game && S.game.kind === 'zone' && S.game.phase === 'play') {
+      const g = S.game, now = performance.now(), dt = g.lastT ? Math.min(0.2, (now - g.lastT) / 1000) : 0; g.lastT = now;
+      g.zone = s.v < g.lo ? 'low' : s.v > g.hi ? 'high' : 'ok';
+      if (g.zone === 'ok') g.hold += dt; else g.hold = Math.max(0, g.hold - dt * 2);
+      const hiEye = { t: 'warm', light: 'bright', sound: 'loud', rh: 'blue' }[L.channel];
+      RL.Sensor.setDevice({ eyes: g.zone === 'ok' ? 'happy' : g.zone === 'high' ? hiEye : 'wait' });
+      if (g.zone !== 'ok' && g.zone !== g.saidZone && now - g.roundAt > 6000 && !RL.Voice.speaking && now - (S.saidAt || 0) > 5000) { S.saidAt = now; RL.Voice.say(st.lines[g.zone]); }
+      g.saidZone = g.zone;
+      if (g.hold >= (st.holdSec || 2.5)) {
+        const r = st.rounds[g.round - 1], last = g.round >= g.rounds;
+        g.won++; award('zone' + g.round); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 });
+        g.phase = last ? 'done' : 'between';
+        RL.Voice.sayParts([{ text: r.ok, who: 'robik' }].concat(last ? [{ text: st.lines.done, who: 'robik' }] : []));
+        later(last ? 6500 : 3600, () => { if (S.game !== g) return; if (last) { enterStep(S.i + 1); return; }
+          g.round++; g.phase = 'play'; zoneSetup(); const n = st.rounds[g.round - 1]; RL.Voice.say(n.say, n.who || 'robik'); emit(); });
       }
     }
     // «Радуга после дождя»: подышать (влажность выросла на rise) — дождик; подождать, пока высохнет, — полоска радуги

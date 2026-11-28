@@ -28,10 +28,10 @@ RL.Sensor = (function () {
 
   // ---------- симулятор ----------
   const sim = {
-    room: 23, hand: 34, water: 22, table: 23, window: 19, radiator: 30.5, floor: 21, tau: 1.6, holding: null,                   // температура
-    sound: { quiet: 36, open: 74, scarf: 52, bubble: 58, paper: 65, noise: 80, whisper: 44, voice: 60, clap: 73, stomp: 67, state: 'quiet' },  // громкость
-    light: { dark: 3, room: 22, open: 92, glass: 68, paper: 41, card: 6, window: 86, lamp: 66, corner: 17, under: 6, state: 'room' },         // яркость, %
-    rh:    { room: 41, air: 41, towel: 44, sponge: 72, breath: 87, coldcup: 46, plant: 55, warmcup: 79, state: 'room' }                // влажность, %
+    room: 23, hand: 34, water: 22, table: 23, window: 19, radiator: 30.5, floor: 21, fresh: 40, bare: 31, foil: 33.5, scarf: 36, tau: 1.6, holding: null,                   // температура
+    sound: { quiet: 36, open: 74, scarf: 52, bubble: 58, paper: 65, noise: 80, whisper: 44, voice: 60, clap: 73, stomp: 67, near: 76, mid: 64, far: 50, state: 'quiet' },  // громкость
+    light: { dark: 3, room: 22, open: 92, glass: 68, paper: 41, card: 6, window: 86, lamp: 66, corner: 17, under: 6, yellow: 74, red: 38, blue: 24, state: 'room' },         // яркость, %
+    rh:    { room: 41, air: 41, towel: 44, sponge: 72, breath: 87, coldcup: 46, plant: 55, warmcup: 79, emptybag: 44, plantbag: 68, state: 'room' }                // влажность, %
   };
   function simTick(dt) {
     if (channel === 'rh') {                       // влажность: растёт быстро (дыхание), уходит медленно

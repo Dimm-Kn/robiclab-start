@@ -41,20 +41,24 @@
 <header><img src="img/logo.svg" alt="робиклаб"><h1>Карточки уроков · Городок Почему</h1><button onclick="print()">Печать</button></header>
 <nav id="nav"></nav>
 <main id="main"></main>
-<script src="js/content/lesson-heat-1.js?v=25"></script>
-<script src="js/content/lesson-heat-2.js?v=25"></script>
-<script src="js/content/lesson-light-1.js?v=25"></script>
-<script src="js/content/lesson-light-2.js?v=25"></script>
-<script src="js/content/lesson-sound-1.js?v=25"></script>
-<script src="js/content/lesson-sound-2.js?v=25"></script>
-<script src="js/content/lesson-weather-1.js?v=25"></script>
-<script src="js/content/lesson-weather-2.js?v=25"></script>
+<script src="js/content/lesson-heat-1.js?v=26"></script>
+<script src="js/content/lesson-heat-2.js?v=26"></script>
+<script src="js/content/lesson-light-1.js?v=26"></script>
+<script src="js/content/lesson-light-2.js?v=26"></script>
+<script src="js/content/lesson-sound-1.js?v=26"></script>
+<script src="js/content/lesson-sound-2.js?v=26"></script>
+<script src="js/content/lesson-weather-1.js?v=26"></script>
+<script src="js/content/lesson-weather-2.js?v=26"></script>
+<script src="js/content/lesson-heat-3.js?v=26"></script>
+<script src="js/content/lesson-light-3.js?v=26"></script>
+<script src="js/content/lesson-sound-3.js?v=26"></script>
+<script src="js/content/lesson-weather-3.js?v=26"></script>
 <script>
 // Карточка собирается из того же контент-пакета, что и урок: поменяли реплику в уроке — поменялась и карточка.
 const HOUSE = { heat: '🔥 Дом тепла', light: '💡 Маяк света', sound: '🔔 Башня звуков', weather: '☁️ Метеостанция' };
 const UNIT = { t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' };
 const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ids = ['heat-1', 'heat-2', 'light-1', 'light-2', 'sound-1', 'sound-2', 'weather-1', 'weather-2'].filter(id => RL.content[id]);
+const ids = ['heat-1', 'heat-2', 'heat-3', 'light-1', 'light-2', 'light-3', 'sound-1', 'sound-2', 'sound-3', 'weather-1', 'weather-2', 'weather-3'].filter(id => RL.content[id]);
 document.getElementById('nav').innerHTML = ids.map(id => `<a href="#${id}">${HOUSE[RL.content[id].house].split(' ')[0]} ${esc(RL.content[id].title)}</a>`).join('');
 document.getElementById('main').innerHTML = ids.map(id => {
   const L = RL.content[id], c = L.card || {}, S = t => L.steps.find(x => x.type === t);

@@ -608,3 +608,22 @@ table.j.full tr:nth-child(2n) td { background:rgba(243,220,176,.35); }
 .sun.on { opacity:1; }
 a.btn { color:inherit; text-decoration:none; display:inline-block; }
 .power.kpow { left:42%; } .power.kpow .pbar { width:26cqw; }
+
+/* v26: игра «Найди нужное» (третьи уроки) */
+.zcard { position:absolute; left:50%; top:40%; transform:translateX(-50%); z-index:7; display:flex; align-items:center; gap:1.2cqw; padding:1cqw 2.6cqw; border-radius:3cqw;
+  background:rgba(255,248,234,.92); border:.35cqw solid #5a3212; box-shadow:0 .6cqw 0 #5a3212; transition:transform .25s, box-shadow .25s; }
+.zcard .zi { font-size:6cqw; line-height:1; }
+.zcard .zl { font:900 3.4cqw "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; color:#5a3212; }
+.zcard.lit { box-shadow:0 .6cqw 0 #5a3212, 0 0 3cqw rgba(110,220,90,.9); transform:translateX(-50%) scale(1.06); }
+.zcard.done { background:#e6f8dc; }
+.zrounds { position:absolute; right:3cqw; top:13%; z-index:7; display:flex; gap:.8cqw; }
+.zrounds span { width:5cqw; height:5cqw; border-radius:50%; display:grid; place-items:center; font-size:2.8cqw; background:rgba(255,255,255,.55); border:.3cqw solid rgba(90,50,18,.5); }
+.zrounds span.cur { background:#fff4dc; border-color:#e98a3c; animation:pop .5s; }
+.zrounds span.on { background:#ffe7a0; border-color:#c98a1a; }
+.lmeter.zmeter { background:linear-gradient(90deg, #36405a, #8a96b8 50%, #ffe9a8); border-radius:2.2cqw; }
+.lmeter.zmeter .zband { position:absolute; top:0; bottom:0; background:rgba(92,196,74,.95); border:.3cqw solid #fff; border-radius:1.4cqw; box-shadow:0 0 1.6cqw rgba(92,196,74,.8); }
+.zprop { position:absolute; transform:translate(-50%,-100%); z-index:5; font-size:7.5cqw; line-height:1; filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.3)); }
+.zprop span { display:inline-block; animation:pop .6s; }
+.citem, .zitem { position:absolute; transform:translate(-50%,-100%); z-index:4; pointer-events:none; filter:drop-shadow(0 .6cqw .7cqw rgba(0,0,0,.3)); }
+.blocker img { height:9cqw; display:block; }
+.zprop img { height:24cqw; display:block; }
