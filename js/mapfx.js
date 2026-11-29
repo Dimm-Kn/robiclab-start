@@ -52,7 +52,6 @@ void main(){
   vec2 cuv = uv * uAsp * vec2(2.2, 2.2) + uWind * t;
   float cl = fbm(cuv);
   col *= 1. - .16 * smoothstep(.52, .72, cl) * (1. - m.b);
-  col = mix(col, vec3(1.), m.b * .55 * smoothstep(.58, .78, fbm(cuv * 1.7 + 3.1)));
   // фонарь маяка
   float d = length((uv - vec2(.155, .137)) * uAsp);
   col += vec3(1., .88, .5) * (.35 + .25 * sin(t * 2.3) + .1 * sin(t * 7.1)) * exp(-d * d * 1400.);
@@ -134,7 +133,7 @@ void main(){
     async attach(canvas, mapSrc) {
       if (ok === false || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
       try {
-        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=34')]); imgs = { map, mask }; }
+        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=35')]); imgs = { map, mask }; }
         if (canvas !== cv) { cv = canvas; gl = null; }
         if (!gl) { if (!setup(canvas)) { ok = false; return false; } if (!wmask) buildWaterGrid(); else { h0.fill(0); h1.fill(0); } }
         ok = true; canvas.classList.add('on');
@@ -148,7 +147,11 @@ void main(){
     // маска (для живности): что в точке — вода, зелень, небо; тёмная зелень — кроны деревьев
     sample(u, v) { if (!maskData) return null; const x = Math.max(0, Math.min(maskData.w - 1, Math.floor(u * maskData.w))), y = Math.max(0, Math.min(maskData.h - 1, Math.floor(v * maskData.h))), i = (y * maskData.w + x) * 4;
       return { water: maskData.d[i] / 255, green: maskData.d[i + 1] / 255, sky: maskData.d[i + 2] / 255 }; },
-    ready: () => !!maskData
+    ready: () => !!maskData,
+    // небо как альфа-маска (канал B): облака видны только там, где небо, — за деревьями и башнями прячутся
+    skyAlpha() { if (!maskData) return null; if (this._sky) return this._sky; const c = document.createElement('canvas'); c.width = maskData.w; c.height = maskData.h;
+      const x = c.getContext('2d'), id = x.createImageData(c.width, c.height); for (let i = 0; i < c.width * c.height; i++) { id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = maskData.d[i * 4 + 2]; }
+      x.putImageData(id, 0, 0); return (this._sky = c); }
   };
 })();
 
@@ -168,6 +171,25 @@ RL.MapLife = (function () {
       const f = new Image(); f.onload = () => { SPR.fly[k] = TINTS.map(h => { if (!h) return f; const c = document.createElement('canvas'); c.width = f.width; c.height = f.height;
         const x = c.getContext('2d'); x.filter = `hue-rotate(${h}deg) saturate(1.15)`; x.drawImage(f, 0, 0); return c; }); }; f.src = 'img/codex/butterfly_' + k + '.webp';
     }
+  }
+  // ---- облака: нарисованы Codex; плывут по ветру (ближние крупнее и быстрее), чуть меняют форму, видны только в небе
+  const CL = []; let clouds = [], skyC = null;
+  function loadClouds() { for (let k = 1; k <= 5; k++) { const im = new Image(); im.src = 'img/codex/cloud_' + k + '.webp'; CL.push(im); } }
+  function seedClouds() {
+    const spec = [[0, .03, .05, .17], [1, .27, .03, .1], [2, .52, .06, .2], [3, .78, .02, .12], [4, .93, .07, .07], [1, .66, .1, .08], [4, .4, .1, .06]];
+    clouds = spec.map(([k, x, y, w]) => ({ k, x, y, w, sp: .0025 + w * .02, ph: rnd(0, 6) }));
+  }
+  function stepClouds(dt, t) { clouds.forEach(c => { c.x += (c.sp + wind(t) * .08) * dt; if (c.x - c.w > 1.02) { c.x = -c.w * .6; c.y = rnd(.015, .1); } }); }
+  function drawClouds(t) {
+    const Hs = Math.round(H * .3); if (!skyC) skyC = document.createElement('canvas');
+    if (skyC.width !== W || skyC.height !== Hs) { skyC.width = W; skyC.height = Hs; }
+    const g = skyC.getContext('2d'), sky = RL.MapFX.skyAlpha && RL.MapFX.skyAlpha(); if (!sky) return;
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, Hs);
+    clouds.forEach(c => { const im = CL[c.k]; if (!im || !im.complete || !im.naturalWidth) return;
+      const w = c.w * W * (1 + .025 * Math.sin(t * .3 + c.ph)), h = w * im.naturalHeight / im.naturalWidth * (1 + .03 * Math.sin(t * .23 + c.ph * 2));
+      g.globalAlpha = .96; g.drawImage(im, c.x * W - w / 2, c.y * H + Math.sin(t * .2 + c.ph) * H * .002, w, h); });
+    g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(sky, 0, 0, sky.width, sky.height * .3, 0, 0, W, Hs);
+    cx.drawImage(skyC, 0, 0);
   }
   // ---- чайки: стайка; взмахи сменяются парением, при наборе высоты машут чаще, в повороте кренятся
   function flock(t) {
@@ -269,11 +291,12 @@ RL.MapLife = (function () {
     tBird -= dt; if (tBird <= 0 && !birds.length) { flock(t); tBird = rnd(6, 12); }
     tLeaf -= dt; if (tLeaf <= 0) { tLeaf = rnd(5, 9); const s = RL.MapFX.sample; for (let k = 0; k < 30; k++) { const u = rnd(.05, .95), v = rnd(.25, .9), m = s && s(u, v); if (m && m.green > .9) { leafAt(u, v, 1); break; } } }
     stepPuffs(dt, t); stepBirds(dt, t); stepFlies(dt, t); stepLeaves(dt, t);
+    stepClouds(dt, t); drawClouds(t);
     puffs.forEach(drawPuff); leaves.forEach(drawLeaf); flies.forEach(drawFly); birds.forEach(drawBird);
     raf = requestAnimationFrame(frame);
   }
   return {
-    attach(canvas) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (!SPR.gull.length) loadSprites(); cv = canvas; cx = canvas.getContext('2d'); if (!raf) raf = requestAnimationFrame(frame); },
+    attach(canvas) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (!SPR.gull.length) { loadSprites(); loadClouds(); seedClouds(); } cv = canvas; cx = canvas.getContext('2d'); if (!raf) raf = requestAnimationFrame(frame); },
     // касание: по зелени — с дерева сыплются листья, бабочки рядом вспархивают
     tap(u, v) { const m = RL.MapFX.sample && RL.MapFX.sample(u, v); if (m && m.green > .6 && !m.water) { leafAt(u, v, 7); flies.forEach(f => { const d = Math.hypot(f.x - u, f.y - v); if (d < .12) { f.sit = 0; f.target = [f.x + (f.x - u) * 2, f.y + (f.y - v) * 2]; f.vx += (f.x - u) / (d + .01) * .06; f.vy += (f.y - v) / (d + .01) * .06; } }); return true; } return false; }
   };
