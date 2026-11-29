@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал группы — РобикЛаб.Старт</title>
+<link rel="icon" href="img/logo_mark.svg">
+<style>
+  :root { --ink:#3a2a1a; --brown:#5a3212; --plank:#9b5f30; --plank-d:#4a2810; --parch:#fff8ea; --line:#ecdcc0; --accent:#e98a3c; --teal:#1a8f8a; --muted:#7a6650; --ok:#3f9a3a; --late:#c8502a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3e6cc; color:var(--ink); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:linear-gradient(#b8783f, #8a5126); border-bottom:4px solid var(--plank-d); padding:10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header img { height:30px; background:#fff; border-radius:8px; padding:3px 6px; }
+  header h1 { margin:0; font:900 20px "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; color:#fff3d6; text-shadow:0 2px 0 var(--plank-d); flex:1; min-width:200px; }
+  header a, button { font:700 14px "Segoe UI", sans-serif; padding:6px 12px; border-radius:10px; border:2px solid var(--plank-d); background:#fff4dc; color:var(--brown); cursor:pointer; box-shadow:0 3px 0 var(--plank-d); text-decoration:none; white-space:nowrap; }
+  button:active, header a:active { transform:translateY(2px); box-shadow:0 1px 0 var(--plank-d); }
+  main { max-width:1000px; margin:0 auto; padding:14px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+  .box { background:var(--parch); border:3px solid var(--plank-d); border-radius:16px; margin:0 0 18px; box-shadow:0 6px 0 #6e4220; overflow:hidden; }
+  .box > h2 { margin:0; padding:10px 18px; background:linear-gradient(#c0814a, #8f5329); color:#fff3d6; font:900 19px "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; text-shadow:0 2px 0 var(--plank-d); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .box > h2 small { font:600 13px "Segoe UI", sans-serif; color:#ffe2b0; text-shadow:none; flex:1; }
+  .box > h2 button { box-shadow:0 2px 0 var(--plank-d); padding:3px 10px; font-size:13px; }
+  .pad { padding:12px 18px; }
+  .muted { color:var(--muted); font-size:14px; }
+  /* прогресс */
+  .prog { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .big { font:900 40px "Segoe UI Black", sans-serif; color:var(--brown); line-height:1; }
+  .bar { flex:1; min-width:200px; height:16px; border-radius:9px; background:#ecdcc0; overflow:hidden; border:2px solid #c9a46a; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg, #7cc36a, #3f9a3a); }
+  .houses { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; margin-top:12px; }
+  .house { background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:6px 10px; display:flex; align-items:center; gap:8px; min-width:0; }
+  .house b { flex:1; min-width:0; font-size:14px; }
+  .dots { display:flex; gap:3px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3d3b5; } .dots i.on { background:var(--ok); }
+  /* настройки */
+  .set { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .set label { display:flex; gap:6px; align-items:center; font-size:14px; }
+  input[type=date], select { font:inherit; padding:3px 6px; border:1.5px solid #c9a46a; border-radius:8px; background:#fff; color:var(--ink); }
+  /* неделя */
+  .week { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr); gap:14px; }
+  .wl { display:flex; flex-direction:column; gap:8px; }
+  .wl .row { grid-template-columns:72px minmax(0, 1fr); }
+  .check { list-style:none; margin:0; padding:0; }
+  .check li { display:flex; gap:8px; align-items:flex-start; padding:4px 0; border-bottom:1px dashed var(--line); }
+  .check li input { margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--teal); }
+  .check li.done span { color:var(--muted); text-decoration:line-through; }
+  .check li small { display:block; color:var(--muted); font-size:12px; }
+  .tip { margin-top:8px; padding:6px 10px; background:#fff3dc; border-left:4px solid var(--accent); border-radius:6px; font-size:14px; }
+  /* план */
+  .month h3 { margin:0; padding:8px 18px; background:#f7ead2; border-top:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:.7px; color:var(--plank); }
+  .row { display:grid; grid-template-columns:96px minmax(0, 1fr) auto; gap:12px; align-items:center; padding:8px 18px; border-top:1px dashed var(--line); }
+  .row img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; border:2px solid #c9a46a; display:block; }
+  .row .t { min-width:0; }
+  .row .t b { font-size:16px; color:var(--brown); }
+  .row .t .meta { font-size:13px; color:var(--muted); }
+  .row .act { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .row .act a { font-size:13px; padding:4px 9px; box-shadow:0 2px 0 var(--plank-d); border:2px solid var(--plank-d); border-radius:9px; background:#fff4dc; color:var(--brown); text-decoration:none; white-space:nowrap; }
+  .row .act a.go { background:#dff3df; }
+  .st { font-size:13px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .st.ok { background:#dff3df; color:var(--ok); } .st.late { background:#fde4d8; color:var(--late); } .st.soon { background:#fff0c2; color:#8a6200; } .st.plan { background:#efe6d6; color:var(--muted); }
+  .row.done { background:#f3fbf0; }
+  @media (max-width:700px) {
+    .week { grid-template-columns:1fr; }
+    .row { grid-template-columns:72px minmax(0, 1fr); }
+    .row .act { grid-column:1 / -1; justify-content:flex-start; }
+  }
+  @media print {
+    header, .noprint, .row .act a, .set { display:none !important; }
+    body { background:#fff; } .box { box-shadow:none; border-width:2px; break-inside:auto; }
+    body.print-week #plan, body.print-week #progress { display:none; }
+    .row { break-inside:avoid; }
+  }
+  .jt { width:100%; border-collapse:collapse; font-size:14px; }
+  .jt th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--plank); padding:8px 10px; background:#f7ead2; position:sticky; top:0; }
+  .jt td { padding:8px 10px; border-top:1px dashed var(--line); vertical-align:top; }
+  .jt tr.lab td:first-child + td::before { content:"🔬 "; }
+  .scroll { overflow-x:auto; }
+  .empty { padding:24px 18px; color:var(--muted); }
+  .yes { color:var(--ok); font-weight:700; } .no { color:var(--late); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+</style>
+</head>
+<body>
+<header><img src="img/logo.svg" alt="робиклаб"><h1>Журнал группы «Солнышко»</h1>
+  <button id="csv">⬇ Таблица (Excel)</button><a href="program.html">🗓️ Программа</a><a href="index.html">🗺️ К карте</a></header>
+<main>
+  <section class="box"><h2>Все занятия<small id="cnt"></small></h2>
+    <div class="pad filters"><label>Показать <select id="kind"><option value="all">уроки и лабораторию</option><option value="lesson">только уроки</option><option value="lab">только лабораторию</option></select></label></div>
+    <div class="scroll" id="body"></div></section>
+  <p class="muted">Журнал хранится в этом браузере. Таблица для Excel открывается с русскими буквами.</p>
+</main>
+<script src="js/journal.js?v=32"></script>
+<script src="js/content/lesson-heat-1.js?v=32"></script>
+<script src="js/content/lesson-heat-2.js?v=32"></script>
+<script src="js/content/lesson-heat-3.js?v=32"></script>
+<script src="js/content/lesson-light-1.js?v=32"></script>
+<script src="js/content/lesson-light-2.js?v=32"></script>
+<script src="js/content/lesson-light-3.js?v=32"></script>
+<script src="js/content/lesson-sound-1.js?v=32"></script>
+<script src="js/content/lesson-sound-2.js?v=32"></script>
+<script src="js/content/lesson-sound-3.js?v=32"></script>
+<script src="js/content/lesson-weather-1.js?v=32"></script>
+<script src="js/content/lesson-weather-2.js?v=32"></script>
+<script src="js/content/lesson-weather-3.js?v=32"></script>
+<script src="js/content/lesson-body-1.js?v=32"></script>
+<script src="js/content/lesson-body-2.js?v=32"></script>
+<script src="js/content/lesson-body-3.js?v=32"></script>
+<script src="js/content/lesson-force-1.js?v=32"></script>
+<script src="js/content/lesson-force-2.js?v=32"></script>
+<script src="js/content/lesson-force-3.js?v=32"></script>
+<script src="js/content/lesson-move-1.js?v=32"></script>
+<script src="js/content/lesson-move-2.js?v=32"></script>
+<script src="js/content/lesson-move-3.js?v=32"></script>
+<script src="js/content/lesson-acid-1.js?v=32"></script>
+<script src="js/content/lesson-acid-2.js?v=32"></script>
+<script src="js/content/lesson-acid-3.js?v=32"></script>
+<script>
+// Журнал педагога: отдельная страница, чтобы таблица не появлялась на экране детей. Пустые столбцы скрываются.
+const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function render() {
+  const kind = document.getElementById('kind').value;
+  const j = RL.Journal.list().filter(e => kind === 'all' || (kind === 'lab' ? e.kind === 'lab' : e.kind !== 'lab'));
+  document.getElementById('cnt').textContent = j.length ? j.length + ' записей' : '';
+  if (!j.length) { document.getElementById('body').innerHTML = '<div class="empty">Пока пусто. Записи появятся, когда группа пройдёт урок до наклейки или побудет в лаборатории.</div>'; return; }
+  const rows = j.map(e => { const d = new Date(e.date), x = RL.Journal.describe(e);
+    return { lab: e.kind === 'lab', date: d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+      title: e.title, min: e.minutes || '', stars: e.stars || '', votes: x.votes, guessed: x.guessed, measures: x.measures, outcome: x.outcome }; });
+  const cols = [['date', 'Когда'], ['title', 'Занятие'], ['min', 'Мин'], ['stars', '⭐'], ['votes', 'Догадки группы'], ['guessed', 'Угадали'], ['measures', 'Замеры'], ['outcome', 'Итог']]
+    .filter(([k]) => rows.some(r => r[k] !== '' && r[k] !== undefined));
+  document.getElementById('body').innerHTML = `<table class="jt"><tr>${cols.map(([, t]) => `<th>${t}</th>`).join('')}</tr>
+    ${rows.map(r => `<tr class="${r.lab ? 'lab' : ''}">${cols.map(([k]) => `<td class="${k === 'guessed' ? (r[k] === 'да' ? 'yes' : r[k] === 'нет' ? 'no' : '') : ''}">${esc(r[k])}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+document.getElementById('kind').onchange = render;
+document.getElementById('csv').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([RL.Journal.exportCSV()], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'robiclab-journal-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+addEventListener('storage', render);
+render();
+</script>
+</body>
+</html>

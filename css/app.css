@@ -690,6 +690,10 @@ a.btn { color:inherit; text-decoration:none; display:inline-block; }
 .stk.emo { container-type:inline-size; height:auto; }
 .stk.emo i { font-style:normal; font-size:62cqw; line-height:1; }
 .ctrls button { min-height:40px; font-size:14px; }
-.ctrls button.next { background:#e6f6e4; border-color:#7bbd74; font-weight:700; }
+.ctrls button.pnext { background:#e6f6e4; border:1px solid #7bbd74; font-weight:700; color:#1f5a1a; }
 .btn.danger { color:#b3261e; border-color:#e5a29d; background:#fff5f4; }
 .row .spacer { flex:1; }
+.say .nw { white-space:nowrap; }
+.simdet { margin-top:8px; border:1px dashed #c4ccd6; border-radius:8px; padding:4px 8px; background:#fbfcfd; }
+.simdet > summary { cursor:pointer; font-weight:600; color:#55606e; padding:4px 0; }
+.simdet[open] > summary { margin-bottom:6px; }

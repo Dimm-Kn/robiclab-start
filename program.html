@@ -59,6 +59,8 @@
   .row.done { background:#f3fbf0; }
   @media (max-width:700px) {
     .week { grid-template-columns:1fr; }
+    .box > h2 small { flex-basis:100%; order:3; } header { position:static; } header h1 { font-size:16px; }
+    .row .act a { padding:6px 10px; }
     .row { grid-template-columns:72px minmax(0, 1fr); }
     .row .act { grid-column:1 / -1; justify-content:flex-start; }
   }
@@ -87,30 +89,30 @@
     <div id="planbody"></div></section>
   <p class="muted">Отметка «проведено» ставится сама, когда урок пройден до наклейки на этом компьютере. План и галочки хранятся в этом браузере.</p>
 </main>
-<script src="js/content/lesson-heat-1.js?v=31"></script>
-<script src="js/content/lesson-heat-2.js?v=31"></script>
-<script src="js/content/lesson-heat-3.js?v=31"></script>
-<script src="js/content/lesson-light-1.js?v=31"></script>
-<script src="js/content/lesson-light-2.js?v=31"></script>
-<script src="js/content/lesson-light-3.js?v=31"></script>
-<script src="js/content/lesson-sound-1.js?v=31"></script>
-<script src="js/content/lesson-sound-2.js?v=31"></script>
-<script src="js/content/lesson-sound-3.js?v=31"></script>
-<script src="js/content/lesson-weather-1.js?v=31"></script>
-<script src="js/content/lesson-weather-2.js?v=31"></script>
-<script src="js/content/lesson-weather-3.js?v=31"></script>
-<script src="js/content/lesson-body-1.js?v=31"></script>
-<script src="js/content/lesson-body-2.js?v=31"></script>
-<script src="js/content/lesson-body-3.js?v=31"></script>
-<script src="js/content/lesson-force-1.js?v=31"></script>
-<script src="js/content/lesson-force-2.js?v=31"></script>
-<script src="js/content/lesson-force-3.js?v=31"></script>
-<script src="js/content/lesson-move-1.js?v=31"></script>
-<script src="js/content/lesson-move-2.js?v=31"></script>
-<script src="js/content/lesson-move-3.js?v=31"></script>
-<script src="js/content/lesson-acid-1.js?v=31"></script>
-<script src="js/content/lesson-acid-2.js?v=31"></script>
-<script src="js/content/lesson-acid-3.js?v=31"></script>
+<script src="js/content/lesson-heat-1.js?v=32"></script>
+<script src="js/content/lesson-heat-2.js?v=32"></script>
+<script src="js/content/lesson-heat-3.js?v=32"></script>
+<script src="js/content/lesson-light-1.js?v=32"></script>
+<script src="js/content/lesson-light-2.js?v=32"></script>
+<script src="js/content/lesson-light-3.js?v=32"></script>
+<script src="js/content/lesson-sound-1.js?v=32"></script>
+<script src="js/content/lesson-sound-2.js?v=32"></script>
+<script src="js/content/lesson-sound-3.js?v=32"></script>
+<script src="js/content/lesson-weather-1.js?v=32"></script>
+<script src="js/content/lesson-weather-2.js?v=32"></script>
+<script src="js/content/lesson-weather-3.js?v=32"></script>
+<script src="js/content/lesson-body-1.js?v=32"></script>
+<script src="js/content/lesson-body-2.js?v=32"></script>
+<script src="js/content/lesson-body-3.js?v=32"></script>
+<script src="js/content/lesson-force-1.js?v=32"></script>
+<script src="js/content/lesson-force-2.js?v=32"></script>
+<script src="js/content/lesson-force-3.js?v=32"></script>
+<script src="js/content/lesson-move-1.js?v=32"></script>
+<script src="js/content/lesson-move-2.js?v=32"></script>
+<script src="js/content/lesson-move-3.js?v=32"></script>
+<script src="js/content/lesson-acid-1.js?v=32"></script>
+<script src="js/content/lesson-acid-2.js?v=32"></script>
+<script src="js/content/lesson-acid-3.js?v=32"></script>
 <script>
 // Программа на год: план занятий по неделям, что уже проведено (из журнала), что подготовить на этой неделе.
 // Всё собирается из контент-пакетов уроков; план, даты и галочки — в localStorage этого браузера.
@@ -204,7 +206,9 @@ function renderWeek(done) {
   const end = new Date(today); end.setDate(end.getDate() + 7);
   let ls = ALL.filter(l => !done[l.id] && parse(dates[l.id]) >= today && parse(dates[l.id]) <= end);
   let note = '';
-  if (!ls.length) { ls = ALL.filter(l => !done[l.id]).sort((a, b) => dates[a.id].localeCompare(dates[b.id])).slice(0, 2); note = 'На этой неделе по плану занятий нет — вот ближайшие.'; }
+  if (!ls.length) { const rest = ALL.filter(l => !done[l.id]).sort((a, b) => dates[a.id].localeCompare(dates[b.id])), ahead = rest.filter(l => parse(dates[l.id]) > end);
+    ls = (ahead.length ? ahead : rest).slice(0, 2);
+    note = ahead.length ? 'На этой неделе по плану занятий нет — вот ближайшие.' : 'Эти уроки по плану уже прошли, но не проведены. Нажмите «⏩ Перенести пропущенные вперёд» в плане ниже.'; }
   document.getElementById('wrange').textContent = `${today.getDate()} ${MON[today.getMonth()].slice(0, 3)} — ${end.getDate()} ${MON[end.getMonth()].slice(0, 3)}`;
   if (!ls.length) { document.getElementById('weekbody').innerHTML = '<p>Все уроки проведены. Отличный год! 🎉</p>'; return; }
   // заранее: пункты, где сказано «за … минут», «заранее», «накануне»

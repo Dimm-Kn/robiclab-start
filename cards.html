@@ -31,7 +31,9 @@
   .q { margin:6px 0; padding:6px 10px; background:#fff; border-left:4px solid var(--accent); border-radius:6px; }
   .q span { display:block; color:var(--muted); font-size:14px; }
   .note { margin-top:6px; padding:6px 10px; background:#e9f7f5; border-radius:8px; font-size:14px; }
-  @media (max-width:560px) { .var { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .var { grid-template-columns:1fr; }
+    header { position:static; padding-block:8px; } header h1 { font-size:16px; } header button { display:none; }
+    nav { flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; } nav a { white-space:nowrap; flex:none; } }
   @media print {
     header, nav { display:none; } body { background:#fff; } .card { box-shadow:none; break-inside:avoid-page; page-break-after:always; margin:0; }
   }
@@ -41,30 +43,30 @@
 <header><img src="img/logo.svg" alt="робиклаб"><h1>Карточки уроков · Городок Почему</h1><button onclick="print()">Печать</button></header>
 <nav id="nav"></nav>
 <main id="main"></main>
-<script src="js/content/lesson-heat-1.js?v=31"></script>
-<script src="js/content/lesson-heat-2.js?v=31"></script>
-<script src="js/content/lesson-light-1.js?v=31"></script>
-<script src="js/content/lesson-light-2.js?v=31"></script>
-<script src="js/content/lesson-sound-1.js?v=31"></script>
-<script src="js/content/lesson-sound-2.js?v=31"></script>
-<script src="js/content/lesson-weather-1.js?v=31"></script>
-<script src="js/content/lesson-weather-2.js?v=31"></script>
-<script src="js/content/lesson-heat-3.js?v=31"></script>
-<script src="js/content/lesson-light-3.js?v=31"></script>
-<script src="js/content/lesson-sound-3.js?v=31"></script>
-<script src="js/content/lesson-weather-3.js?v=31"></script>
-<script src="js/content/lesson-body-1.js?v=31"></script>
-<script src="js/content/lesson-body-2.js?v=31"></script>
-<script src="js/content/lesson-body-3.js?v=31"></script>
-<script src="js/content/lesson-force-1.js?v=31"></script>
-<script src="js/content/lesson-force-2.js?v=31"></script>
-<script src="js/content/lesson-force-3.js?v=31"></script>
-<script src="js/content/lesson-move-1.js?v=31"></script>
-<script src="js/content/lesson-move-2.js?v=31"></script>
-<script src="js/content/lesson-move-3.js?v=31"></script>
-<script src="js/content/lesson-acid-1.js?v=31"></script>
-<script src="js/content/lesson-acid-2.js?v=31"></script>
-<script src="js/content/lesson-acid-3.js?v=31"></script>
+<script src="js/content/lesson-heat-1.js?v=32"></script>
+<script src="js/content/lesson-heat-2.js?v=32"></script>
+<script src="js/content/lesson-light-1.js?v=32"></script>
+<script src="js/content/lesson-light-2.js?v=32"></script>
+<script src="js/content/lesson-sound-1.js?v=32"></script>
+<script src="js/content/lesson-sound-2.js?v=32"></script>
+<script src="js/content/lesson-weather-1.js?v=32"></script>
+<script src="js/content/lesson-weather-2.js?v=32"></script>
+<script src="js/content/lesson-heat-3.js?v=32"></script>
+<script src="js/content/lesson-light-3.js?v=32"></script>
+<script src="js/content/lesson-sound-3.js?v=32"></script>
+<script src="js/content/lesson-weather-3.js?v=32"></script>
+<script src="js/content/lesson-body-1.js?v=32"></script>
+<script src="js/content/lesson-body-2.js?v=32"></script>
+<script src="js/content/lesson-body-3.js?v=32"></script>
+<script src="js/content/lesson-force-1.js?v=32"></script>
+<script src="js/content/lesson-force-2.js?v=32"></script>
+<script src="js/content/lesson-force-3.js?v=32"></script>
+<script src="js/content/lesson-move-1.js?v=32"></script>
+<script src="js/content/lesson-move-2.js?v=32"></script>
+<script src="js/content/lesson-move-3.js?v=32"></script>
+<script src="js/content/lesson-acid-1.js?v=32"></script>
+<script src="js/content/lesson-acid-2.js?v=32"></script>
+<script src="js/content/lesson-acid-3.js?v=32"></script>
 <script>
 // Карточка собирается из того же контент-пакета, что и урок: поменяли реплику в уроке — поменялась и карточка.
 const HOUSE = { heat: '🔥 Дом тепла', light: '💡 Маяк света', sound: '🔔 Башня звуков', weather: '☁️ Метеостанция', body: '❤️ Дом здоровья', force: '💪 Зал силы', move: '🛝 Площадка', acid: '🍋 Теплица' };

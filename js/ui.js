@@ -7,7 +7,8 @@ window.RL = window.RL || {};
   const E = RL.Engine, Snr = RL.Sensor, Sfx = RL.Sfx, W = RL.World;
   let device = { eyes: 'neutral' };
   let subsOn = false;      // субтитры на экране детей выключены: фразу педагог видит в пульте
-  let autopilot = true;    // симулятор сам повторяет действия детей
+  let autopilot = true;
+  let simOpen = false;   // блок имитации в пульте свёрнут, пока педагог его не откроет    // симулятор сам повторяет действия детей
   // Режим экрана. «Экран группы» (ТВ): дети экран не трогают, шаги и голоса ведёт педагог из пульта.
   // «Доска» (интерактивная доска или планшет): карточки нажимаются, «Дальше» — долгим нажатием.
   const qs = new URLSearchParams(location.search);
@@ -245,7 +246,10 @@ window.RL = window.RL || {};
       <div class="starbox" id="starbox"><span class="st">⭐</span><b id="starcount">${shownStars}</b></div>
     </div>`;
   }
-  const say = (text, cls = '') => `<div class="say ${cls}"><img src="img/robik_think.webp" alt=""><span id="saytext">${text}</span></div>`;
+  // облачко: первая буква после значков — заглавная; значки в конце не отрываются на отдельную строку
+  const tidy = t => typeof t !== 'string' || /</.test(t) ? t : t.replace(/^((?:\p{Extended_Pictographic}|️|‍|[✓✔]|\s)*)(\p{Ll})/u, (m, a, b) => a + b.toUpperCase())
+    .replace(/(\S+(?:\s+(?:\p{Extended_Pictographic}|️|‍)+)+)$/u, '<span class="nw">$1</span>');
+  const say = (text, cls = '') => `<div class="say ${cls}"><img src="img/robik_think.webp" alt=""><span id="saytext">${tidy(text)}</span></div>`;
   // «Дальше» на экране детей — только в режиме доски и только долгим нажатием
   const holdBtn = (id, icon, cls = '') => board ? `<button class="gbtn big next ${cls}" id="${id}" title="Удерживайте 1 с">${icon}<span class="ring-prog"></span></button>` : '';
   const short = (st, k = 'say') => (st && (st.short || st[k])) || '';
@@ -866,7 +870,7 @@ window.RL = window.RL || {};
     if (!L) {
       const done = doneLessons();
       h += `<div class="sec"><h4>Темы</h4>${HOUSES.map(x => { const les = x.lesson && RL.content[x.lesson];
-        return `<div class="topic ${les ? 'on' : ''}">${x.icon} ${x.topic}
+        return `<div class="topic ${les ? 'on' : ''}">${x.icon} ${x.name} <small class="muted">· ${x.topic}</small>
         ${les ? `<span class="gos"><button class="go lab" data-lab="${x.lesson}" title="Свободные опыты: мерить что угодно">🔬</button></span>` : '<span class="soon">следующая версия</span>'}</div>
         ${les ? `<div class="lessons">${x.lessons.map((id, k) => { const l = RL.content[id]; return `<button class="lsn ${done.has(id) ? 'done' : ''}" data-start="${id}" title="${l.age} · ${l.minutes} мин">▶ ${k + 1}. ${l.title}${done.has(id) ? ' ✔' : ''}</button>`; }).join('')}</div>` : ''}`; }).join('')}
         <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
@@ -884,7 +888,7 @@ window.RL = window.RL || {};
     } else {
       h += `<div class="sec"><h4>Занятие · ${L.title} · ${L.minutes} мин</h4><ul class="steps">${L.steps.map((x, k) =>
         `<li data-go="${k}" class="${k === S.i ? 'cur' : k < S.i ? 'past' : ''}"><span class="n">${k + 1}</span>${x.title}</li>`).join('')}</ul>
-        <div class="ctrls"><button id="p-back">⏮ Назад</button><button id="p-skip" class="next">Дальше ⏭</button>
+        <div class="ctrls"><button id="p-back">⏮ Назад</button><button id="p-skip" class="pnext">Дальше ⏭</button>
         <button id="p-pause" class="primary" ${Snr.lost ? 'disabled title="Сначала подключите прибор или включите имитацию"' : ''}>${S.paused ? '▶ Продолжить' : '⏸ Пауза для всех'}</button><button id="p-repeat">🔁 Повторить шаг</button>
         <button id="p-map" style="grid-column:span 2">⌂ Завершить и на карту</button></div>
         <p class="keys">← → шаги · Esc — пауза · R — повтор фразы · P — скрыть пульт</p>
@@ -922,6 +926,7 @@ window.RL = window.RL || {};
         <div class="sliders">${[['glass', '🟦'], ['paper', '📄'], ['card', '📦']].map(([k, i]) => `<label>${i} <input type="range" min="0" max="95" value="${Snr.sim.light[k]}" data-luxl="${k}"><b>${Snr.sim.light[k]}</b></label>`).join('')}</div>
         <p class="muted">Пробел — фонарик горит, пока клавиша нажата. Ползунками можно поменять, сколько света пропускает материал.</p>
         <label class="chk"><input type="checkbox" id="autopilot" ${autopilot ? 'checked' : ''}> Автопилот: симулятор сам делает то, что просит экран</label>` : ''}
+      ${Snr.source === 'sim' ? `<details class="simdet" ${simOpen ? 'open' : ''}><summary>🎭 Имитация без прибора — кнопки и автопилот</summary>` : ''}
       ${Snr.source === 'sim' && cvp ? (() => { const t = Snr.sim[Snr.channel], L2 = E.lesson, lbl = {};
           (L2 ? L2.steps : []).forEach(x => { (x.conditions || []).forEach(c => lbl[c.key] = c.icon + ' ' + c.label); (x.rounds || []).forEach(r => { if (r.sim && !lbl[r.sim]) lbl[r.sim] = r.icon + ' ' + r.label; }); });
           const ks = Object.keys(t).filter(k => k !== 'state' && (lbl[k] || !Object.keys(lbl).length));
@@ -942,6 +947,7 @@ window.RL = window.RL || {};
         <input type="range" id="water" min="12" max="40" step="1" value="${Snr.sim.water}">
         <p class="muted">Пробел — держать Робика в ладонях. Вода теплее 34° — ветка «Прав Тим».</p>`) +
         `<label class="chk"><input type="checkbox" id="autopilot" ${autopilot ? 'checked' : ''}> Автопилот: симулятор сам делает то, что просит экран</label>` : ''}
+      ${Snr.source === 'sim' ? '</details>' : ''}
       <div class="row"><button class="btn" id="serial">🔌 Датчик по USB</button>${snd ? `<button class="btn ${Snr.source === 'mic' ? 'on' : ''}" id="mic">🎤 Микрофон</button>` : ''}</div>
       ${snd ? '<p class="muted">Микрофон заменяет датчик звука для демонстрации. Звук не записывается, берётся только уровень громкости.</p>' : ''}</div>`;
     if (Snr.source !== 'sim') { const cp = Snr.calPoints, u = { t: '°C', sound: 'дБ', light: '%', rh: '%' }[Snr.channel] || CV[Snr.channel].unit;
@@ -966,7 +972,7 @@ window.RL = window.RL || {};
 
     h += `<div class="sec"><h4>Журнал группы</h4>${j.length ? `<table class="j"><tr><th>Дата</th><th>Занятие</th><th>Итог</th></tr>${j.slice(0, 6).map(e =>
       `<tr><td>${new Date(e.date).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' })}</td><td>${e.kind === 'lab' ? '🔬 ' : ''}${e.title}</td><td>${resultText(e)}</td></tr>`).join('')}</table>` : '<p class="muted">Пока пусто. Запись появится после наклейки или выхода из лаборатории.</p>'}
-      <div class="row"><button class="btn" id="jall" ${j.length ? '' : 'disabled'}>📋 Весь журнал</button><button class="btn" id="csv" ${j.length ? '' : 'disabled'}>⬇ Таблица (Excel)</button></div>
+      <div class="row"><a class="btn" href="journal.html" target="_blank" rel="noopener">📋 Весь журнал</a><button class="btn" id="csv" ${j.length ? '' : 'disabled'}>⬇ Таблица (Excel)</button></div>
       <div class="row"><button class="btn" id="export">⬇ Выгрузка для COR</button><span class="spacer"></span><button class="btn danger" id="clear">🗑 Очистить журнал</button></div>
       <p class="muted">Журнал хранится в этом браузере, без имён детей. Формат выгрузки в COR — предварительный.</p></div>`;
     const sy = RL.Sync.state;
@@ -1099,6 +1105,7 @@ window.RL = window.RL || {};
       case 'clear': if (confirm('Очистить журнал и альбом группы в этом браузере?')) { RL.Journal.clear(); stageKey = ''; refreshPanel(); renderStage(E.state || { screen: 'map' }, E.lesson); } break;
     }
   });
+  panel.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('simdet')) simOpen = e.target.open; }, true);
   panel.addEventListener('input', e => {
     if (e.target.id === 'water') { Snr.sim.water = +e.target.value; $('#wv').textContent = e.target.value + '°'; }
     if (e.target.dataset.stl) { Snr.sim[Snr.channel][e.target.dataset.stl] = +e.target.value; e.target.nextElementSibling.textContent = e.target.value; }
