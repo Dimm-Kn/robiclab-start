@@ -172,7 +172,7 @@ window.RL = window.RL || {};
   const CODEX = {}; ['owlet_half', 'owlet_awake', 'howto_cup', 'howto_probe', 'howto_spot', 'howto_pass', 'why_hand', 'why_soft', 'kitten_sleep', 'kitten_awake', 'cup_bare', 'cup_foil', 'cup_scarf', 'alarm_bell', 'bag_plant', 'bag_empty', 'film_yellow', 'film_red', 'film_blue', 'sprout_0', 'sprout_1', 'sprout_2', 'sprout_3', 'crate', 'frog', 'heart', 'flask', 'pouch_empty', 'pouch_car', 'pouch_apple', 'pouch_book', 'box_still', 'box_tray', 'box_table', 'box_carpet', 'toy_car', 'ramp_low', 'ramp_mid', 'ramp_high', 'cup_water', 'cup_lemon', 'cup_soap', 'cup_apple', 'cup_tea', 'cup_tea_lemon', 'cup_tea_soda', 'cup_tea_sugar', 'cup_milk', 'cup_kefir', 'cup_yogurt', 'cup_ryazhenka'].forEach(n => { const i = new Image(); i.onload = () => { CODEX['img/codex/' + n + '.webp'] = true; stageKey = ''; /* перерисовать экран с новой картинкой */ }; i.src = 'img/codex/' + n + '.webp'; });
   const has = src => !!(src && CODEX[src]);
   // карта без нарисованных героев (Codex): тогда по ней гуляют живые Ася, Тим и Робик
-  let mapEmpty = false; { const i = new Image(); i.onload = () => { mapEmpty = true; if (E.state && E.state.screen === 'map') { stageKey = ''; renderStage(E.state, E.lesson); } }; i.src = 'img/map_empty.jpg'; }
+  let mapEmpty = false; { const i = new Image(); i.onload = () => { mapEmpty = true; if (E.state && E.state.screen === 'map') { stageKey = ''; renderStage(E.state, E.lesson); } }; i.src = 'img/map_empty.jpg?v=30'; }
   // точки прогулки, % сцены: площадь в центре и выходы на дорожки к домикам
   const PLAZA = [[40, 56], [44, 58.5], [49, 59], [54, 58], [58, 56], [47, 54], [52, 54.5]];
   const TRAILS = [[33, 61], [30, 47], [64, 52], [63, 41], [49, 40], [31, 68], [60, 66]];
@@ -261,7 +261,7 @@ window.RL = window.RL || {};
       const album = RL.Journal.album();
       const total = Object.values(album).reduce((a, b) => a + b, 0);
       const live = mapEmpty && RL.Rig && RL.Rig.has('asya');
-      h = `<div class="scr"><div class="bg" style="background-image:url(${live ? 'img/map_empty.jpg' : 'img/map.jpg'})"></div>
+      h = `<div class="scr"><div class="bg" style="background-image:url(${live ? 'img/map_empty.jpg?v=30' : 'img/map.jpg?v=30'})"></div>
         ${live ? actor('asya', HERO.asya, 43.5, 57, 15.5, 'stand') + actor('tim', HERO.tim, 55, 57.5, 15.5, 'stand') + actor('robik', ROBIK.happy, 49, 53, 7.5, 'hover') : ''}${world}
         ${HOUSES.map(x => { const [l, t, w, hh] = x.box; const locked = !x.lesson;
           return `<button class="house ${locked ? 'locked' : 'today'}" data-house="${x.id}" style="left:${l}%;top:${t}%;width:${w}%;height:${hh}%">
@@ -1128,7 +1128,7 @@ window.RL = window.RL || {};
   setInterval(updateLive, 50);
   // экран загрузки: сначала карта и герои, чтобы на медленном интернете не было белых пятен
   function preload(done) {
-    const list = ['img/map_empty.jpg'].concat(...['asya', 'tim', 'robik'].map(n => RL.Rig && RL.Rig.srcs ? RL.Rig.srcs(n) : []));
+    const list = ['img/map_empty.jpg?v=30'].concat(...['asya', 'tim', 'robik'].map(n => RL.Rig && RL.Rig.srcs ? RL.Rig.srcs(n) : []));
     const ov = document.createElement('div'); ov.className = 'loading';
     ov.innerHTML = '<div class="lbrand"><img src="img/logo.svg" alt="робиклаб"></div><div class="lbox wood"><div class="ht plank">Городок Почему</div><img class="lrob" src="img/robik_happy.webp" alt=""><div class="lbar"><i id="lfill"></i></div><div class="ln">Робик открывает ворота…</div></div>';
     stage.appendChild(ov);
