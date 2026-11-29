@@ -1,4 +1,4 @@
-// Игры с наклоном (v38): «Лабиринт», «Снежный шар», «Тихоня».
+// Игры с Робиком (v38–v41): наклон — «Лабиринт», «Снежный шар», «Тихоня»; свет — «Светлячок»; звук — «Птичка-певунья».
 // RL.Tilt — откуда берётся наклон: акселерометр Робика (строка a=x,y,z по USB, в g), сам планшет (вектор силы тяжести)
 // или палец/мышь. Наклон x, y — от −1 до 1 (Робик: 1 ≈ 20°, планшет: 1 ≈ 25°), с мёртвой зоной и мягкой кривой.
 // «Ровно» запоминает текущее положение как ноль. Палец всегда главнее датчиков, пока он на экране.
@@ -89,7 +89,11 @@ RL.ArcSound = (function () {
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.min(0.35, 0.05 + v * 0.3), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.15); },
     creak(v) { const c = ctx(); if (!c) return; const o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime; o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.linearRampToValueAtTime(230, t + 0.25);
       f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 6; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05 * v, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(f).connect(g).connect(c.destination); o.start(t); o.stop(t + 0.32); },
-    wake() { ctx(); }
+    wake() { ctx(); },
+    // нотка песенки: мягкий колокольчик
+    note(f) { const c = ctx(); if (!c) return; const t = c.currentTime;
+      [[1, .22], [2, .06], [3, .03]].forEach(([m, v]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9 / m); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1); }); }
   };
 })();
 
@@ -98,7 +102,7 @@ RL.Arcade = (function () {
   const W = 160, H = 90;                       // логические единицы холста (16:9)
   const IMG = {}; const img = src => { if (!IMG[src]) { const i = new Image(); i.src = src; IMG[src] = i; } return IMG[src]; };
   const ok = i => i && i.complete && i.naturalWidth;
-  const ART = ['img/bg_move_room.jpg', 'img/bg_snow.jpg', 'img/bg_owl_room_empty.jpg', 'img/robik_happy.webp', 'img/robik_sneak.webp', 'img/owlet.webp',
+  const ART = ['img/bg_night_garden.jpg', 'img/bg_sound3_path.jpg', 'img/codex/firefly.webp', 'img/codex/lantern_off.webp', 'img/codex/lantern_on.webp', 'img/codex/bird_up.webp', 'img/codex/bird_down.webp', 'img/codex/note.webp', 'img/bg_move_room.jpg', 'img/bg_snow.jpg', 'img/bg_owl_room_empty.jpg', 'img/robik_happy.webp', 'img/robik_sneak.webp', 'img/owlet.webp',
     'img/codex/owlet_half.webp', 'img/codex/owlet_awake.webp', 'img/codex/maze_ball.webp', 'img/codex/maze_goal.webp', 'img/codex/maze_star.webp', 'img/codex/maze_floor.webp',
     'img/codex/globe_base.webp', 'img/codex/globe_scene.webp', 'img/codex/nest.webp', 'img/codex/snowflake.webp'];
   let cv = null, ctx = null, raf = 0, last = 0, game = null, sc = 1, api = {}, runN = -1, voiceIdle = true;
@@ -494,8 +498,167 @@ RL.Arcade = (function () {
     cdDraw(g);
   }
 
+  // ================= ДАТЧИКИ СВЕТА И ЗВУКА =================
+  // уровень 0…1: палец на экране (выше — больше), иначе прибор (USB или микрофон) по нужному каналу, иначе стрелки/пробел
+  const held = {};
+  addEventListener('keydown', e => { if (/^Arrow| /.test(e.key)) held[e.key] = 1; });
+  addEventListener('keyup', e => { delete held[e.key]; });
+  const LV = {
+    light: v => clamp(Math.log(Math.max(v, 1) / 2) / Math.log(45), 0, 1) * .82 + .08,   // ладошка ≈ 3% → низ, комната ≈ 22% → середина, фонарик ≥ 70% → верх
+    sound: v => clamp((v - 40) / 36, 0, 1) * .86 + .07                                // шёпот ≈ 44 дБ → низ, голос ≈ 60 → середина, громко ≥ 74 → верх
+  };
+  function sensorLevel(g, dt) {
+    const f = T.finger, Sn = RL.Sensor;
+    if (f) { g.src = 'touch'; return clamp((.92 - f[1]) / .8, 0, 1); }
+    if (Sn && Sn.source !== 'sim' && !Sn.lost && Sn.channel === g.ch) {
+      g.src = Sn.source;
+      if (Sn.source === 'mic' && !voiceIdle) return g.lv;   // пока Робик говорит, микрофон слышит его — не считаем
+      return LV[g.ch](Sn.value);
+    }
+    g.src = 'keys';
+    const up = held.ArrowUp || (g.ch === 'sound' && held[' ']), dn = held.ArrowDown;
+    g.kl = clamp((g.kl == null ? .3 : g.kl) + ((up ? 1 : 0) - (dn ? 1 : 0)) * dt * .9 - (g.ch === 'sound' && !up ? dt * .5 : 0), 0, 1);
+    return g.kl;
+  }
+  // сначала договорить вступление, потом подсказка (иначе вторая фраза обрывает первую)
+  function sayAfter(g, text) { g.queue = text; }
+  function queueStep(g) { if (g.queue && voiceIdle && g.t > 1) { say(g.queue); g.queue = null; } }
+  function vmeter(x, y, v, lo, hi, band) {
+    const h = 50; rr(ctx, x - 2.8, y, 5.6, h, 2.8); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = .4; ctx.stroke();
+    if (band) { const b0 = y + h - .9 - band[1] * (h - 1.8), b1 = y + h - .9 - band[0] * (h - 1.8); ctx.fillStyle = 'rgba(255,226,120,.35)'; rr(ctx, x - 2.8, b0, 5.6, b1 - b0, 1.2); ctx.fill(); }
+    const fy = y + h - .9 - clamp(v, 0, 1) * (h - 1.8); ctx.fillStyle = '#ffe17a'; ctx.beginPath(); ctx.arc(x, fy, 2, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a5528'; ctx.lineWidth = .35; ctx.stroke();
+    ctx.font = '4.5px "Segoe UI Emoji",sans-serif'; ctx.fillText(hi, x, y - 4); ctx.fillText(lo, x, y + h + 4);
+  }
+
+  // ---------- «Светлячок»: свет поднимает светлячка, темнота опускает; зажигаем фонарики на трёх высотах ----------
+  const FF = [{ h: .17, x: 74, say: 'Светлячок, вниз — к нижнему фонарику! Закрой Робика ладошкой.', icon: '✋' },
+              { h: .47, x: 98, say: 'Теперь серединка: чуть-чуть прикрой Робика ладошкой.', icon: '🤏' },
+              { h: .85, x: 122, say: 'А теперь высоко! Посвети на Робика фонариком.', icon: '🔦' }];
+  const FF_ORDER = [[0, 1, 2], [2, 0, 1], [1, 2, 0]];
+  const ffY = h => 80 - h * 64;   // высота 0…1 → y сцены
+  function firefly(level = 0) {
+    level = ((level % 3) + 3) % 3;
+    try { RL.Sensor.setChannel('light'); } catch (e) {}
+    const order = FF_ORDER[level];
+    const g = { kind: 'firefly', ch: 'light', level, t: 0, y: .3, vy: 0, x: 40, lv: .3, cur: 0, hold: 0, lit: [], order, band: [.11, .09, .075][level], spark: [], done: 0 };
+    say(level === 0 ? 'Помоги светлячку зажечь фонарики! Закроешь Робика ладошкой — светлячок спустится. Посветишь фонариком — взлетит.' : 'Ещё раз! Фонарики теперь в другом порядке.');
+    sayAfter(g, FF[order[0]].say); eyes('wait');
+    return g;
+  }
+  function fireflyStep(g, dt) {
+    g.t += dt; queueStep(g);
+    if (cdStep(g, dt)) return;
+    g.lv = sensorLevel(g, dt);
+    // полёт: пружина к высоте света + трепыхание; по горизонтали — к текущему фонарику
+    const tgt = g.done ? .6 : g.lv;
+    g.vy += ((tgt - g.y) * 26 - g.vy * 7.5) * dt; g.y += g.vy * dt;
+    const L = !g.done && FF[g.order[g.cur]], tx = L ? L.x - 10 : 80;
+    g.x += (tx - g.x) * (1 - Math.exp(-dt * 1.2));
+    if (Math.random() < dt * 30) g.spark.push({ x: g.x - 3, y: ffY(g.y) + 1 + Math.sin(g.t * 9) * .6, a: 1 });
+    g.spark.forEach(s => { s.a -= dt * 1.4; s.y += dt * 1.5; }); g.spark = g.spark.filter(s => s.a > 0);
+    if (g.done) return;
+    const inBand = Math.abs(g.y - L.h) < g.band && Math.abs(g.lv - L.h) < g.band * 1.3;
+    g.hold = inBand ? g.hold + dt : Math.max(0, g.hold - dt * .8);
+    if (g.hold >= 1.4) {
+      g.lit.push(g.order[g.cur]); g.hold = 0; g.cur++; sfx('chime'); eyes('happy'); g.queue = null;
+      RL.World && RL.World.burst(api.sx(L.x), api.sy(ffY(L.h)), ['✨', '⭐'], 10, 16);
+      if (g.cur >= 3) {
+        g.done = 1; setTimeout(() => { if (alive(g)) { sfx('fanfare'); RL.World && RL.World.confetti(60); } }, 500);
+        say('Весь сад светится! Спасибо, светлячок!');
+        countdown(g, () => { if (alive(g)) game = firefly(g.level + 1); });
+      } else say(FF[g.order[g.cur]].say);
+    }
+  }
+  function fireflyDraw(g) {
+    const bgok = ok(img('img/bg_night_garden.jpg'));
+    backdrop(bgok ? 'img/bg_night_garden.jpg' : 'img/bg_harbor.jpg', 0);
+    // сад светлее от зажжённых фонариков и от самого света
+    ctx.fillStyle = `rgba(8,10,30,${clamp(.5 - g.lit.length * .12 - g.lv * .12, .05, .5)})`; ctx.fillRect(0, 0, W, H);
+    FF.forEach((L, i) => {
+      const lit = g.lit.includes(i), y = ffY(L.h), cur = !g.done && g.order[g.cur] === i, sw = Math.sin(g.t * 1.3 + i) * .04;
+      ctx.strokeStyle = 'rgba(40,30,20,.85)'; ctx.lineWidth = .4; ctx.beginPath(); ctx.moveTo(L.x, 0); ctx.lineTo(L.x + Math.sin(sw) * (y - 6), y - 6); ctx.stroke();
+      if (lit) { const gl = ctx.createRadialGradient(L.x, y, 1, L.x, y, 18); gl.addColorStop(0, 'rgba(255,214,120,.55)'); gl.addColorStop(1, 'rgba(255,214,120,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(L.x, y, 18, 0, 7); ctx.fill(); }
+      if (!sprite(lit ? 'img/codex/lantern_on.webp' : 'img/codex/lantern_off.webp', L.x, y + 1, 9, sw, .55)) { ctx.fillStyle = lit ? '#ffd56a' : '#445'; ctx.beginPath(); ctx.arc(L.x, y, 3, 0, 7); ctx.fill(); }
+      if (cur) {   // куда лететь: мерцающее кольцо, заполняется, пока светлячок держится рядом
+        const rx = L.x - 10, pulse = .5 + .5 * Math.sin(g.t * 4);
+        ctx.strokeStyle = `rgba(255,236,150,${.45 + .4 * pulse})`; ctx.lineWidth = .6; ctx.setLineDash([1.2, 1]); ctx.beginPath(); ctx.arc(rx, y, 5.5, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        if (g.hold > 0) { ctx.strokeStyle = '#ffe17a'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(rx, y, 5.5, -Math.PI / 2, -Math.PI / 2 + g.hold / 1.4 * Math.PI * 2); ctx.stroke(); }
+        ctx.font = '5px "Segoe UI Emoji",sans-serif'; ctx.fillText(L.icon, L.x + 9, y + Math.sin(g.t * 3) * .8);
+      }
+    });
+    // светлячок: след искорок, свечение (сильнее при ярком свете), крылышки трепещут
+    g.spark.forEach(s => { ctx.fillStyle = `rgba(255,240,150,${s.a * .8})`; ctx.beginPath(); ctx.arc(s.x, s.y, .35 + s.a * .3, 0, 7); ctx.fill(); });
+    const fx = g.x, fy = ffY(g.y) + Math.sin(g.t * 2.3) * .8, R = 7 + g.lv * 9;
+    const gl = ctx.createRadialGradient(fx - 2, fy + 1, 0, fx - 2, fy + 1, R); gl.addColorStop(0, `rgba(255,240,140,${.45 + g.lv * .4})`); gl.addColorStop(1, 'rgba(255,240,140,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(fx - 2, fy + 1, R, 0, 7); ctx.fill();
+    const fl = Math.sin(g.t * 40);
+    ctx.fillStyle = 'rgba(220,240,255,.55)'; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = .2;
+    for (const k of [-1, 1]) { ctx.save(); ctx.translate(fx, fy - 2); ctx.rotate(-.6 + k * .25 + fl * .5); ctx.beginPath(); ctx.ellipse(0, -2.4, 1.4, 2.8, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    if (!sprite('img/codex/firefly.webp', fx, fy, 8, clamp(-g.vy * .4, -.4, .4), .5)) { ctx.fillStyle = '#ffd56a'; ctx.beginPath(); ctx.arc(fx, fy, 2, 0, 7); ctx.fill(); }
+    vmeter(150, 18, g.lv, '🌑', '☀️', g.done ? null : [FF[g.order[g.cur]].h - g.band, FF[g.order[g.cur]].h + g.band]);
+    cdDraw(g);
+  }
+
+  // ---------- «Птичка-певунья»: голос поднимает птичку; собираем нотки — получается песенка ----------
+  const BIRD_H = [[.3, .45, .6, .45, .3, .45, .6, .75], [.2, .5, .8, .5, .25, .65, .4, .85], [.15, .7, .3, .85, .5, .2, .75, .45]];
+  const PENTA = [262, 294, 330, 392, 440, 523, 587, 659, 784];
+  const birdY = h => 80 - h * 64;
+  function bird(level = 0) {
+    level = ((level % 3) + 3) % 3;
+    try { RL.Sensor.setChannel('sound'); } catch (e) {}
+    const g = { kind: 'bird', ch: 'sound', level, t: 0, y: .3, vy: 0, lv: .3, scroll: -30, speed: 11, notes: BIRD_H[level].map((h, i) => ({ x: 70 + i * 30, h, got: 0 })), song: [], done: 0, clouds: [], tufts: [] };
+    for (let i = 0; i < 6; i++) g.clouds.push({ x: rnd(0, 200), y: rnd(6, 30), s: rnd(.7, 1.3) });
+    for (let i = 0; i < 14; i++) g.tufts.push({ x: i * 13 + rnd(0, 6) });
+    say(level === 0 ? 'Птичка летит за нотками! Говори тише — она летит низко. Громче — взлетает выше. Спой ей песенку!' : 'Новая песенка! Нотки прячутся то выше, то ниже.');
+    eyes('wait');
+    return g;
+  }
+  function birdStep(g, dt) {
+    g.t += dt;
+    if (cdStep(g, dt)) return;
+    g.lv = sensorLevel(g, dt);
+    g.vy += ((g.lv - g.y) * 14 - g.vy * 5) * dt; g.y = clamp(g.y + g.vy * dt, 0, 1);
+    if (g.done) { if (g.done === 1 && voiceIdle && g.t - g.doneT > 1.2) { g.done = 2; playSong(g); } return; }
+    if (g.t > 1.5 && (voiceIdle || g.scroll > -25)) g.scroll += g.speed * dt;   // ждём, пока Робик объяснит
+    const bx = 40;
+    g.notes.forEach(n => {
+      const sx = n.x - g.scroll;
+      if (!n.got && Math.abs(sx - bx) < 4.5 && Math.abs(g.y - n.h) < .12) {
+        n.got = g.t; const f = PENTA[clamp(Math.round(n.h * 8), 0, 8)]; g.song.push(f); A.note(f); RL.World && RL.World.burst(api.sx(sx), api.sy(birdY(n.h)), ['✨', '🎵'], 6, 12);
+      }
+    });
+    if (g.notes[g.notes.length - 1].x - g.scroll < -10) {
+      g.done = 1; g.doneT = g.t; eyes('happy'); say('Вот какая песенка получилась! Послушай!');
+    }
+  }
+  function playSong(g) {
+    const s = g.song.length ? g.song : [392, 330, 392];
+    s.forEach((f, i) => setTimeout(() => alive(g) && A.note(f), i * 380));
+    setTimeout(() => { if (!alive(g)) return; sfx('success'); RL.World && RL.World.confetti(50); countdown(g, () => { if (alive(g)) game = bird(g.level + 1); }); }, s.length * 380 + 500);
+  }
+  function birdDraw(g) {
+    backdrop('img/bg_sound3_path.jpg', 0);
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(0, 0, W, H);
+    // лёгкие пёрышки-искорки летят навстречу — видно, что птичка летит
+    for (let i = 0; i < 18; i++) { const x = ((i * 37 - g.scroll * (1 + (i % 3) * .4)) % 180 + 180) % 180 - 10, y = 12 + (i * 29 % 66); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(x, y, 1.6 + (i % 3) * .5, .25, 0, 0, 7); ctx.fill(); }
+    // дорожки-подсказки по высоте: тихо — низ, громко — верх
+    for (const [h, lab] of [[.15, '🤫'], [.5, '🙂'], [.85, '📣']]) { ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = .3; ctx.setLineDash([1.5, 2]); ctx.beginPath(); ctx.moveTo(8, birdY(h)); ctx.lineTo(144, birdY(h)); ctx.stroke(); ctx.setLineDash([]); ctx.font = '4px "Segoe UI Emoji",sans-serif'; ctx.fillText(lab, 4.5, birdY(h)); }
+    g.notes.forEach((n, i) => {
+      const sx = n.x - g.scroll; if (sx < -10 || sx > 170) return;
+      const age = n.got ? g.t - n.got : 0; if (age > .5) return;
+      const y = birdY(n.h) + Math.sin(g.t * 2.5 + i) * .8 - age * 20;
+      if (!sprite('img/codex/note.webp', sx, y, 7 * (1 + age), Math.sin(g.t * 2 + i) * .15, .5, 1 - age * 2)) { ctx.font = '7px "Segoe UI Emoji",sans-serif'; ctx.fillText('🎵', sx, y); }
+    });
+    // песенка сверху: собранные нотки
+    g.song.forEach((f, i) => { ctx.font = '4px "Segoe UI Emoji",sans-serif'; ctx.fillText('🎵', 52 + i * 5.5, 8 + (1 - PENTA.indexOf(f) / 8) * 4); });
+    // птичка: машет крыльями, когда набирает высоту, планирует, когда снижается
+    const by = birdY(g.y), flap = g.vy > -.05 ? Math.sin(g.t * (14 + Math.max(0, g.vy) * 20)) > 0 : false;
+    if (!sprite(flap ? 'img/codex/bird_up.webp' : 'img/codex/bird_down.webp', 40, by, 12, clamp(-g.vy * .5, -.5, .5), .55)) { ctx.font = '9px "Segoe UI Emoji",sans-serif'; ctx.fillText('🐦', 40, by); }
+    vmeter(150, 18, g.lv, '🤫', '📣');
+    cdDraw(g);
+  }
+
   // ================= общий цикл =================
-  const STEP = { maze: mazeStep, globe: globeStep, quiet: quietStep }, DRAW = { maze: mazeDraw, globe: globeDraw, quiet: quietDraw };
+  const STEP = { maze: mazeStep, globe: globeStep, quiet: quietStep, firefly: fireflyStep, bird: birdStep }, DRAW = { maze: mazeDraw, globe: globeDraw, quiet: quietDraw, firefly: fireflyDraw, bird: birdDraw };
   function frame(ts) {
     if (!cv || !cv.isConnected) { raf = 0; api.on = false; A.stopRoll(); return; }
     const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
@@ -505,7 +668,10 @@ RL.Arcade = (function () {
     if (game) STEP[game.kind](game, dt);
     ctx.setTransform(sc, 0, 0, sc, 0, 0); ctx.clearRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (game) DRAW[game.kind](game);
-    const note = document.getElementById('arcsrc'), txt = { robik: '🤖 Наклоняй Робика', device: '📱 Наклоняй планшет', touch: '👆 Веди пальцем · ⌨️ стрелки' }[S.source];
+    const sens = game && game.ch, txt = !sens ? { robik: '🤖 Наклоняй Робика', device: '📱 Наклоняй планшет', touch: '👆 Веди пальцем · ⌨️ стрелки' }[S.source]
+      : sens === 'light' ? { serial: '🤖 Закрывай Робика ладошкой или свети фонариком', touch: '👆 Веди пальцем вверх-вниз', keys: '👆 Палец вверх-вниз · ⌨️ стрелки' }[game.src]
+      : { mic: '🎤 Пой в микрофон: тише — ниже, громче — выше', serial: '🤖 Пой Робику: тише — ниже, громче — выше', touch: '👆 Веди пальцем вверх-вниз', keys: '👆 Палец вверх-вниз · ⌨️ пробел — громче' }[game.src];
+    const note = document.getElementById('arcsrc');
     if (note && note.textContent !== txt) note.textContent = txt;
     raf = requestAnimationFrame(frame);
   }
@@ -516,7 +682,7 @@ RL.Arcade = (function () {
     T.pointer(e.pointerId, u, v, ph);
     if (ph === 'down' && game && game.kind === 'globe') S.shake = Math.min(1, S.shake + .3);
   }
-  const NEW = { maze, globe: () => globe(), quiet };
+  const NEW = { maze, globe: () => globe(), quiet, firefly, bird };
   Object.assign(api, {
     on: false,
     sx: x => x / W * 100, sy: y => y / H * 100,       // логические единицы → % сцены (для частиц RL.World)

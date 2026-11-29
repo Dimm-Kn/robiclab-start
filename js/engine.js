@@ -464,7 +464,7 @@ RL.Engine = (function () {
     showMap() { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'map'; S.i = -1; L = null; RL.Voice.say('Это Городок Почему. Здесь в каждом доме живёт своя загадка. Куда пойдём сегодня?', 'narrator'); emit(); },
     // игры с наклоном (js/tilt.js): id — maze | globe | quiet, без id — выбор игры
     arcade(id, level) { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'arcade'; S.arcade = id || null; S.arcLevel = level || 0; S.arcN = (S.arcN || 0) + 1; S.i = -1; L = null;
-      if (!id) RL.Voice.say('Игры с наклоном! Выбирай: лабиринт, снежный шар или тихоня.'); emit(); },
+      if (!id) RL.Voice.say('Игры с Робиком! Выбирай: лабиринт, снежный шар, тихоня, светлячок или птичка.'); emit(); },
     start(lessonId) { saveLab(); L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId); enterStep(0); },
     next() { if (!L) return; if (S.i < L.steps.length - 1) enterStep(S.i + 1); },
     back() { if (!L) return; enterStep(S.i - 1); },

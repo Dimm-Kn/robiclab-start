@@ -285,14 +285,14 @@ window.RL = window.RL || {};
       emit = [{ type: 'dust', x0: 36, x1: 64, y0: 25, y1: 60, rate: 4, color: '255,250,210' }];
     }
     else if (scr === 'arcade') {
-      const GAMES = [['maze', '🟢', 'Лабиринт', 'Докати шарик до домика', 'img/bg_move_room.jpg'], ['globe', '❄️', 'Снежный шар', 'Встряхни — пойдёт снег', 'img/bg_snow.jpg'], ['quiet', '🦉', 'Тихоня', 'Отнеси совёнка, не разбудив', 'img/bg_owl_room_empty.jpg']];
+      const GAMES = [['maze', 'img/codex/maze_ball.webp', 'Лабиринт', 'Докати шарик до домика', 'img/bg_move_room.jpg'], ['globe', 'img/codex/snowflake.webp', 'Снежный шар', 'Встряхни — пойдёт снег', 'img/bg_snow.jpg'], ['quiet', 'img/owlet.webp', 'Тихоня', 'Отнеси совёнка, не разбудив', 'img/bg_owl_room_empty.jpg'], ['firefly', 'img/codex/firefly.webp', 'Светлячок', 'Свет поднимает, темнота опускает', 'img/bg_night_garden.jpg'], ['bird', 'img/codex/bird_up.webp', 'Птичка-певунья', 'Громче — выше, тише — ниже', 'img/bg_sound3_path.jpg']];
       const srcNote = RL.Tilt ? { robik: '🤖 Наклоняй Робика', device: '📱 Наклоняй планшет', touch: '👆 Веди пальцем' }[RL.Tilt.state.source] : '';
       h = S.arcade
         ? `<div class="scr arcade"><canvas class="arcade-cv" id="arccv"></canvas>${world}${hud(S, null)}
             <button class="gbtn arcback" id="arcmenu" title="Другие игры">🎮</button><div class="arcsrc" id="arcsrc">${srcNote}</div></div>`
         : `<div class="scr"><div class="bg" style="background-image:url(img/bg_move_room.jpg)"></div>${actor('robik', ROBIK.happy, 50, 97, 15, 'hover')}${world}${hud(S, null)}
-            <div class="arcmenu">${GAMES.map(([id, ic, name, sub, bg]) => `<button class="arccard" data-arcade="${id}"><span class="ap" style="background-image:url(${bg})"><i>${ic}</i></span><b>${name}</b><small>${sub}</small></button>`).join('')}</div>
-            ${say('Игры с наклоном! Выбирай 🎮')}</div>`;
+            <div class="arcmenu">${GAMES.map(([id, ic, name, sub, bg]) => `<button class="arccard" data-arcade="${id}"><span class="ap" style="background-image:url(${bg})"><img src="${ic}" alt=""></span><b>${name}</b><small>${sub}</small></button>`).join('')}</div>
+            ${say('Игры с Робиком! Выбирай 🎮')}</div>`;
     }
     else if (scr === 'intro') {
       h = `<div class="scr ${sc.night ? 'night' : ''}"><div class="bg" style="background-image:url(${owlBg(sc.bg)})"></div>
@@ -547,6 +547,7 @@ window.RL = window.RL || {};
     if (calm) for (const k in amb) amb[k] *= 0.4;
     RL.Amb.scene(amb);
     // музыка: тема карты, тема домика на занятии, своя — в лаборатории, весёлая — в игре, торжественная — на наклейке
+    if (scr === 'arcade' && S.arcade === 'bird') { RL.Music.play(''); RL.Amb.scene({}); } else   // «Птичка» слушает голос — музыка не мешает
     RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
     lastMood = ''; updateLive(true);
     requestAnimationFrame(() => stage.querySelectorAll('.col').forEach(b => b.style.height = b.dataset.h));
@@ -892,9 +893,9 @@ window.RL = window.RL || {};
         return `<div class="topic ${les ? 'on' : ''}">${x.icon} ${x.name} <small class="muted">· ${x.topic}</small>
         ${les ? `<span class="gos"><button class="go lab" data-lab="${x.lesson}" title="Свободные опыты: мерить что угодно">🔬</button></span>` : '<span class="soon">следующая версия</span>'}</div>
         ${les ? `<div class="lessons">${x.lessons.map((id, k) => { const l = RL.content[id]; return `<button class="lsn ${done.has(id) ? 'done' : ''}" data-start="${id}" title="${l.age} · ${l.minutes} мин">▶ ${k + 1}. ${l.title}${done.has(id) ? ' ✔' : ''}</button>`; }).join('')}</div>` : ''}`; }).join('')}
-        <div class="topic on">🎮 Игры с наклоном <small class="muted">· Робик, планшет или палец</small></div>
-        <div class="lessons"><button class="lsn" data-arcade="maze">▶ Лабиринт</button><button class="lsn" data-arcade="globe">▶ Снежный шар</button><button class="lsn" data-arcade="quiet">▶ Тихоня</button></div>
-        <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button>${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : E.state.arcade === 'quiet' ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
+        <div class="topic on">🎮 Игры с Робиком <small class="muted">· наклон, свет, звук; без прибора — пальцем</small></div>
+        <div class="lessons"><button class="lsn" data-arcade="maze">▶ Лабиринт</button><button class="lsn" data-arcade="globe">▶ Снежный шар</button><button class="lsn" data-arcade="quiet">▶ Тихоня</button><button class="lsn" data-arcade="firefly">▶ Светлячок · свет</button><button class="lsn" data-arcade="bird">▶ Птичка · звук</button></div>
+        <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button><button class="lsn" id="serial">🔌 Робик по USB</button><button class="lsn ${Snr.source === 'mic' ? 'done' : ''}" id="mic" title="Для «Птички»: микрофон компьютера вместо датчика звука">🎤 Микрофон</button>${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : /^(quiet|firefly|bird)$/.test(E.state.arcade) ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
         <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
         <p class="muted">▶ Урок — занятие по сценарию. 🔬 Лаборатория — свободные опыты с тем же датчиком: дети мерят что хотят и сравнивают находки.</p></div>`;
     } else if (L.lab) {

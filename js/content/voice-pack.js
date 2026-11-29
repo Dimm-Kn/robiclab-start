@@ -4823,6 +4823,76 @@ RL.voicePack = {
    "id": "arc_qwin",
    "fx": "robotC",
    "gain": 0.87
+  },
+  "игры с робиком выбирай лабиринт снежный шар тихоня светлячок или птичка": {
+   "file": "audio/vo/arc_menu2.mp3",
+   "who": "robik",
+   "id": "arc_menu2",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "помоги светлячку зажечь фонарики закроешь робика ладошкой светлячок спустится посветишь фонариком взлетит": {
+   "file": "audio/vo/ff_intro.mp3",
+   "who": "robik",
+   "id": "ff_intro",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "еще раз фонарики теперь в другом порядке": {
+   "file": "audio/vo/ff_again.mp3",
+   "who": "robik",
+   "id": "ff_again",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "светлячок вниз к нижнему фонарику закрой робика ладошкой": {
+   "file": "audio/vo/ff_low.mp3",
+   "who": "robik",
+   "id": "ff_low",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "теперь серединка чуть чуть прикрой робика ладошкой": {
+   "file": "audio/vo/ff_mid.mp3",
+   "who": "robik",
+   "id": "ff_mid",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "а теперь высоко посвети на робика фонариком": {
+   "file": "audio/vo/ff_high.mp3",
+   "who": "robik",
+   "id": "ff_high",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "весь сад светится спасибо светлячок": {
+   "file": "audio/vo/ff_done.mp3",
+   "who": "robik",
+   "id": "ff_done",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "птичка летит за нотками говори тише она летит низко громче взлетает выше спой ей песенку": {
+   "file": "audio/vo/bird_intro.mp3",
+   "who": "robik",
+   "id": "bird_intro",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "новая песенка нотки прячутся то выше то ниже": {
+   "file": "audio/vo/bird_again.mp3",
+   "who": "robik",
+   "id": "bird_again",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "вот какая песенка получилась послушай": {
+   "file": "audio/vo/bird_done.mp3",
+   "who": "robik",
+   "id": "bird_done",
+   "fx": "robotC",
+   "gain": 0.6
   }
  }
 };
