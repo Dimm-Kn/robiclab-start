@@ -169,7 +169,7 @@ window.RL = window.RL || {};
   const SLOTS = [[19.9, 27.2], [30.5, 27.2], [41.1, 27.2], [19.9, 46.4], [30.5, 46.4], [41.1, 46.4], [19.9, 65.6], [30.5, 65.6], [41.1, 65.6]];
   const moodOf = eyes => ({ blue: 'cold', warm: 'warm', happy: 'happy', wait: 'wait', loud: 'loud', bright: 'bright' }[eyes] || 'neutral');
   // спрайты из Codex (img/codex): подставляются, только если файл есть
-  const CODEX = {}; ['owlet_half', 'owlet_awake', 'howto_cup', 'howto_probe', 'howto_spot', 'howto_pass', 'why_hand', 'why_soft', 'kitten_sleep', 'kitten_awake', 'cup_bare', 'cup_foil', 'cup_scarf', 'alarm_bell', 'bag_plant', 'bag_empty', 'film_yellow', 'film_red', 'film_blue', 'sprout_0', 'sprout_1', 'sprout_2', 'sprout_3', 'pouch_empty', 'pouch_car', 'pouch_apple', 'pouch_book', 'box_still', 'box_tray', 'box_table', 'box_carpet', 'toy_car', 'ramp_low', 'ramp_mid', 'ramp_high', 'cup_water', 'cup_lemon', 'cup_soap', 'cup_apple', 'cup_tea', 'cup_tea_lemon', 'cup_tea_soda', 'cup_tea_sugar', 'cup_milk', 'cup_kefir', 'cup_yogurt', 'cup_ryazhenka'].forEach(n => { const i = new Image(); i.onload = () => { CODEX['img/codex/' + n + '.webp'] = true; stageKey = ''; /* перерисовать экран с новой картинкой */ }; i.src = 'img/codex/' + n + '.webp'; });
+  const CODEX = {}; ['owlet_half', 'owlet_awake', 'howto_cup', 'howto_probe', 'howto_spot', 'howto_pass', 'why_hand', 'why_soft', 'kitten_sleep', 'kitten_awake', 'cup_bare', 'cup_foil', 'cup_scarf', 'alarm_bell', 'bag_plant', 'bag_empty', 'film_yellow', 'film_red', 'film_blue', 'sprout_0', 'sprout_1', 'sprout_2', 'sprout_3', 'crate', 'frog', 'heart', 'flask', 'pouch_empty', 'pouch_car', 'pouch_apple', 'pouch_book', 'box_still', 'box_tray', 'box_table', 'box_carpet', 'toy_car', 'ramp_low', 'ramp_mid', 'ramp_high', 'cup_water', 'cup_lemon', 'cup_soap', 'cup_apple', 'cup_tea', 'cup_tea_lemon', 'cup_tea_soda', 'cup_tea_sugar', 'cup_milk', 'cup_kefir', 'cup_yogurt', 'cup_ryazhenka'].forEach(n => { const i = new Image(); i.onload = () => { CODEX['img/codex/' + n + '.webp'] = true; stageKey = ''; /* перерисовать экран с новой картинкой */ }; i.src = 'img/codex/' + n + '.webp'; });
   const has = src => !!(src && CODEX[src]);
   // карта без нарисованных героев (Codex): тогда по ней гуляют живые Ася, Тим и Робик
   let mapEmpty = false; { const i = new Image(); i.onload = () => { mapEmpty = true; if (E.state && E.state.screen === 'map') { stageKey = ''; renderStage(E.state, E.lesson); } }; i.src = 'img/map_empty.jpg'; }
@@ -389,13 +389,21 @@ window.RL = window.RL || {};
       // «Найди нужное»: на шкале зелёная полоса раунда, стрелка — показание прибора
       const g = S.game, r = st.rounds[g.round - 1], [a, b] = st.scale || [0, 100];
       const pc = x => Math.max(0, Math.min(100, (x - a) / (b - a) * 100)), l0 = pc(g.lo), l1 = pc(g.hi);
+      // облик игры (v28): heart — сердце бьётся в такт показанию; crane — кран поднимает ящик, пока сила в полосе;
+      // track — бегунок едет по дорожке на расстояние показания, цель — подсвеченный участок; potion — колба меняет цвет с кислинкой
+      const sk = st.skin, im = (src, alt) => has(src) ? `<img src="${src}" alt="">` : `<span>${alt}</span>`;
+      const hook = st.hook || [34, 4];
+      const skin = sk === 'heart' ? `<div class="zheart" id="zheart">${im('img/codex/heart.webp', '❤️')}</div><div class="zpace"><span>🐢 реже</span><span>чаще 🐇</span></div>`
+        : sk === 'crane' ? `<i class="zrope" id="zrope" style="left:${hook[0]}%;top:${hook[1]}%"></i><div class="zcrate" id="zcrate" style="left:${hook[0]}%">${im('img/codex/crate.webp', '📦')}</div>`
+        : sk === 'track' ? `<div class="ztrack"><div class="zgoal" style="left:${l0}%;width:${Math.max(2, l1 - l0)}%"><b>${r.icon}</b></div><div class="zrider ${st.rider && /frog/.test(st.rider) ? 'hop' : ''}" id="zrider">${im(st.rider || 'img/codex/toy_car.webp', st.riderAlt || '🚗')}</div><span class="zstart">🤖</span></div>`
+        : sk === 'potion' ? `<div class="zflask" id="zflask"><div class="zliq" id="zliq"></div>${im('img/codex/flask.webp', '')}<div class="zbub"></div></div><div class="zphscale"><span>🍋</span><span>💧</span><span>🧼</span></div>` : '';
       const guest = st.guest === 'shum' ? actor('shum', 'img/shumozavr.webp', 76, 91, 30, 'stand', 'data-depth="0.4" data-anim="bouncy"') : '';
-      h = `<div class="scr meas ${st.night ? 'night' : ''}"><div class="bg" style="background-image:url(${st.bg})"></div>${react(L, [st.guest ? 30 : 50, 70])}
+      h = `<div class="scr meas ${st.night ? 'night' : ''} ${sk ? 'sk-' + sk : ''}"><div class="bg" style="background-image:url(${st.bg})"></div>${react(L, [st.guest ? 30 : 50, 70])}
         ${(st.items || []).filter(it => has(it.img)).map(it => `<img class="zitem" src="${it.img}" style="left:${it.at[0]}%;top:${it.at[1]}%;height:${it.h}cqw" alt="">`).join('')}
-        ${guest}${st.lamp ? `<div class="lamp" id="zlamp" style="left:${st.lamp[0]}%;top:${st.lamp[1]}%"><div class="ray"></div><div class="glowc"></div></div>` : ''}
+        ${skin}${guest}${st.lamp ? `<div class="lamp" id="zlamp" style="left:${st.lamp[0]}%;top:${st.lamp[1]}%"><div class="ray"></div><div class="glowc"></div></div>` : ''}
         ${st.prop ? `<div class="zprop" style="left:${st.prop.at[0]}%;top:${st.prop.at[1]}%"><span>${(x => /\.webp$/.test(x) ? (has(x) ? `<img src="${x}" alt="">` : (st.prop.alt || [])[Math.min(g.won, st.prop.seq.length - 1)] || '') : x)(st.prop.seq[Math.min(g.won, st.prop.seq.length - 1)])}</span></div>` : ''}
-        ${actor('robik', ROBIK.wait, st.guest ? 30 : st.prop ? 30 : 50, 88, 17, 'hover')}
-        <div class="zcard ${g.phase !== 'play' ? 'done' : ''}" id="zcard"><span class="zi">${g.phase !== 'play' ? '✔' : r.icon}</span><span class="zl">${r.label}</span></div>
+        ${actor('robik', ROBIK.wait, sk ? 12 : st.guest ? 30 : st.prop ? 30 : 50, 88, 17, 'hover')}
+        <div class="zcard ${sk ? 'side' : ''} ${g.phase !== 'play' ? 'done' : ''}" id="zcard"><span class="zi">${g.phase !== 'play' ? '✔' : r.icon}</span><span class="zl">${r.label}</span></div>
         <div class="zrounds">${st.rounds.map((x, k) => `<span class="${k < g.won ? 'on' : k === g.round - 1 ? 'cur' : ''}">${k < g.won ? '⭐' : x.icon}</span>`).join('')}</div>
         ${world}${hud(S, L)}
         ${say(g.phase === 'done' ? 'Всё получилось! 🎉' : g.phase === 'between' ? '✔ ' + r.ok : r.icon + ' ' + r.label + '!')}
@@ -701,6 +709,11 @@ window.RL = window.RL || {};
       const nd = $('#zneedle'); if (nd) nd.style.left = Math.max(0, Math.min(100, (v - a) / (b - a) * 100)) + '%';
       const zh = $('#zhold'); if (zh) zh.style.width = (g.phase === 'play' ? Math.min(1, g.hold / (st.holdSec || 2.5)) : 1) * 100 + '%';
       const zc = $('#zcard'); if (zc) zc.classList.toggle('lit', g.zone === 'ok' || g.phase !== 'play');
+      const lift = g.phase !== 'play' ? 1 : Math.min(1, g.hold / (st.holdSec || 2.5));
+      const zht = $('#zheart'); if (zht) zht.style.setProperty('--dur', (60 / Math.max(40, Math.min(200, v))).toFixed(3) + 's');
+      const zcr = $('#zcrate'); if (zcr) { const hk = st.hook || [34, 4], y = 90 - lift * (54 - hk[1]); zcr.style.top = y + '%'; const rp = $('#zrope'); if (rp) rp.style.height = Math.max(0, y - hk[1] - 25) + '%'; zcr.classList.toggle('sway', g.zone !== 'ok' && g.phase === 'play'); }
+      const zrd = $('#zrider'); if (zrd) { zrd.style.left = Math.max(0, Math.min(100, (v - a) / (b - a) * 100)) + '%'; zrd.classList.toggle('ok', g.zone === 'ok'); }
+      const zlq = $('#zliq'); if (zlq) { const t = Math.max(0, Math.min(14, v)), hue = t < 7 ? t / 7 * 120 : 120 + (t - 7) / 7 * 160; zlq.style.background = `linear-gradient(180deg, hsl(${hue.toFixed(0)} 80% 62%), hsl(${hue.toFixed(0)} 75% 45%))`; zlq.style.height = (40 + lift * 30) + '%'; }
       const zl = $('#zlamp'); if (zl) { zl.style.setProperty('--b', Math.max(0, Math.min(1, v / 85))); zl.classList.toggle('on', v >= 45); }
       const hiMood = { t: 'warm', light: 'bright', sound: 'loud', rh: 'cold' }[L.channel] || CV[L.channel].hiMood;
       if (rob) look(rob, '', g.phase !== 'play' || g.zone === 'ok' ? 'happy' : g.zone === 'high' ? hiMood : 'wait');

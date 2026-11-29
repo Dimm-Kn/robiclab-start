@@ -72,7 +72,7 @@ RL.content['acid-2'] = {
       hint: 'Сравните с простым чаем: лимон сделал число меньше, сода — больше, сахар почти ничего не изменил. Спросите: «Сладкое и кислое — это одно и то же?»'
     },
     {
-      id: 'game', type: 'game', game: 'zone', title: 'Игра «Угадай чай» · 3 загадки', bg: 'img/bg_acid2_tea.jpg',
+      id: 'game', type: 'game', game: 'zone', skin: 'potion', prop: { at: [62, 86], seq: ['img/codex/sprout_0.webp', 'img/codex/sprout_1.webp', 'img/codex/sprout_2.webp', 'img/codex/sprout_3.webp'], alt: ['🌰', '🌱', '🌿', '🪴'] }, title: 'Игра «Угадай чай» · 3 загадки', bg: 'img/bg_acid2_tea.jpg',
       scale: [0, 14], holdSec: 2.5,
       say: 'Я загадаю чай, а вы найдите стаканчик! Подскажите, куда меня опустить.',
       short: '🫖 Найдите нужный чай',

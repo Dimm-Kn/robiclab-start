@@ -71,7 +71,7 @@ RL.content['acid-1'] = {
       hint: 'Сравните с водой: у кислых соков число меньше семи, у мыльной воды — больше. Спросите: «Какие ещё продукты бывают кислыми?»'
     },
     {
-      id: 'game', type: 'game', game: 'zone', title: 'Игра «Волшебная грядка» · 3 ростка', bg: 'img/bg_acid_garden.jpg',
+      id: 'game', type: 'game', game: 'zone', skin: 'potion', prop: { at: [62, 86], seq: ['img/codex/sprout_0.webp', 'img/codex/sprout_1.webp', 'img/codex/sprout_2.webp', 'img/codex/sprout_3.webp'], alt: ['🌰', '🌱', '🌿', '🪴'] }, title: 'Игра «Волшебная грядка» · 3 ростка', bg: 'img/bg_acid_garden.jpg',
       scale: [0, 14], holdSec: 2.5,
       say: 'Каждый росток просит свой полив! Помогите найти стаканчик с нужной кислинкой.',
       short: '🌱 Полив для каждого ростка',

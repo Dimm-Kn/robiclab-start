@@ -71,7 +71,7 @@ RL.content['acid-3'] = {
       hint: 'Сравните с молоком: все кисломолочные продукты кислее, у них число меньше. Спросите: «Что будет с молоком, если оставить его в тепле?»'
     },
     {
-      id: 'game', type: 'game', game: 'zone', title: 'Игра «Найди стаканчик» · 3 загадки', bg: 'img/bg_acid_room.jpg',
+      id: 'game', type: 'game', game: 'zone', skin: 'potion', prop: { at: [62, 86], seq: ['img/codex/sprout_0.webp', 'img/codex/sprout_1.webp', 'img/codex/sprout_2.webp', 'img/codex/sprout_3.webp'], alt: ['🌰', '🌱', '🌿', '🪴'] }, title: 'Игра «Найди стаканчик» · 3 загадки', bg: 'img/bg_acid_room.jpg',
       scale: [3, 8], holdSec: 2.5, tol: 0.2,
       say: 'Ой, я перепутал стаканчики! Помогите найти нужный по кислинке.',
       short: '🥛 Найдите стаканчик по кислинке',
