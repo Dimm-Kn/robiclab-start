@@ -35,9 +35,9 @@ RL.content['move-3'] = {
       short: 'Где дальше? 🪵 🟫 🧺',
       hint: 'Горка и машинка не меняются, меняется только дорожка под колёсами.',
       options: [
-        { key: 'floor',  who: 'tim',  icon: '🪵', label: 'По гладкому полу', say: 'Тим: «По гладкому полу! Там скользко, как на льду!»' },
-        { key: 'carpet', who: 'asya', icon: '🟫', label: 'По ковру',         say: 'Ася: «По ковру! Он мягкий, машинке по нему удобно ехать!»' },
-        { key: 'towel',  who: null,   icon: '🧺', label: 'По полотенцу',     say: 'А может, по полотенцу?' }
+        { key: 'floor',  who: 'tim',  icon: '✨', label: 'По гладкому полу', say: 'Тим: «По гладкому полу! Там скользко, как на льду!»' },
+        { key: 'carpet', who: 'asya', icon: '🧶', label: 'По ковру',         say: 'Ася: «По ковру! Он мягкий, машинке по нему удобно ехать!»' },
+        { key: 'towel',  who: null,   icon: '🛁', label: 'По полотенцу',     say: 'А может, по полотенцу?' }
       ]
     },
     {
@@ -46,9 +46,9 @@ RL.content['move-3'] = {
       average: true,
       conditions: [
         { key: 'start',  icon: '🚗', label: 'У Робика',  baseline: true, say: 'Сначала поставьте машинку прямо передо мной, у самой горки.', short: '🚗 Машинка у Робика', wait: { minChange: 0, stableSec: 2 } },
-        { key: 'floor',  icon: '🪵', label: 'Гладкий пол', say: 'Первая дорожка — гладкий пол. Отпустите машинку с горки!', short: '🪵 По гладкому полу', wait: { minChange: 15, stableSec: 2 } },
-        { key: 'carpet', icon: '🟫', label: 'Ковёр',       say: 'Теперь постелите ковёр у горки. Отпускайте машинку!', short: '🟫 По ковру', wait: { minChange: 15, stableSec: 2 } },
-        { key: 'towel',  icon: '🧺', label: 'Полотенце',   say: 'А теперь — мягкое полотенце. Поехали!', short: '🧺 По полотенцу', wait: { minChange: 10, stableSec: 2 } }
+        { key: 'floor',  icon: '✨', label: 'Гладкий пол', say: 'Первая дорожка — гладкий пол. Отпустите машинку с горки!', short: '🪵 По гладкому полу', wait: { minChange: 15, stableSec: 2 } },
+        { key: 'carpet', icon: '🧶', label: 'Ковёр',       say: 'Теперь постелите ковёр у горки. Отпускайте машинку!', short: '🟫 По ковру', wait: { minChange: 15, stableSec: 2 } },
+        { key: 'towel',  icon: '🛁', label: 'Полотенце',   say: 'А теперь — мягкое полотенце. Поехали!', short: '🧺 По полотенцу', wait: { minChange: 10, stableSec: 2 } }
       ],
       levels: { loud: 140, quiet: 50 },
       reactions: { loud: 'Ого, как далеко укатилась!', mid: 'Проехала немножко…', quiet: 'Застряла совсем близко…', stable: 'Запомнил!' }

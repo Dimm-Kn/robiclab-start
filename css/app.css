@@ -666,3 +666,30 @@ a.btn { color:inherit; text-decoration:none; display:inline-block; }
 .zflask .zbub { position:absolute; left:40%; bottom:30%; width:1.4cqw; height:1.4cqw; border-radius:50%; background:rgba(255,255,255,.7); z-index:1; animation:zbub 1.6s ease-in infinite; }
 @keyframes zbub { 0% { transform:translateY(0); opacity:0; } 20% { opacity:1; } 100% { transform:translateY(-8cqw); opacity:0; } }
 .zphscale { position:absolute; left:50%; bottom:9.6cqw; transform:translateX(-50%); width:46cqw; display:flex; justify-content:space-between; z-index:8; font-size:2.6cqw; }
+.mapgl { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .8s; }
+.mapgl.on { opacity:1; }
+.maplife { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+/* v31: правки по аудиту вёрстки */
+.choices.n3 { gap:2.2cqw; } .choices.n3 .choice { width:17.5cqw; }
+.choice .meter { width:100%; } .choice .votes { max-width:100%; }
+.choices.n3 .clbl { font-size:2.15cqw; overflow-wrap:anywhere; line-height:1.15; }
+.choices.n3 .votes { font-size:1.45cqw; flex-wrap:nowrap; }
+.say { text-wrap:balance; max-width:74cqw; }
+.cond { width:23cqw; } .cond b { white-space:nowrap; min-width:5.5cqw; text-align:right; }
+.house.open { box-shadow:none; animation:none; }
+.house.open:hover { box-shadow:0 0 0 .35cqw rgba(255,255,255,.85); }
+.house.open .labchip { width:3.2cqw; height:3.2cqw; font-size:1.7cqw; opacity:.75; }
+.house.open:hover .labchip { opacity:1; }
+.title-sign { scale:.82; transform-origin:50% 0; }
+.map-say { left:3cqw; bottom:2.2cqw; transform:none; font-size:2.2cqw; }
+.zcard.side { padding:.6cqw 1.8cqw; } .zcard.side .zi { font-size:4.2cqw; } .zcard.side .zl { font-size:2.5cqw; }
+.zpace span { background:rgba(0,0,0,.45); padding:.2cqw 1cqw; border-radius:1cqw; }
+.zflask .zliq { left:24%; right:24%; bottom:9%; border-radius:50% 50% 50% 50% / 30% 30% 70% 70%; max-height:46%; }
+.stk.emo { display:grid; place-items:center; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #fff3d6); border:.5cqw solid #fff;
+  box-shadow:0 .3cqw 0 rgba(0,0,0,.08), 0 0 0 .25cqw rgba(200,160,90,.5); }
+.stk.emo { container-type:inline-size; height:auto; }
+.stk.emo i { font-style:normal; font-size:62cqw; line-height:1; }
+.ctrls button { min-height:40px; font-size:14px; }
+.ctrls button.next { background:#e6f6e4; border-color:#7bbd74; font-weight:700; }
+.btn.danger { color:#b3261e; border-color:#e5a29d; background:#fff5f4; }
+.row .spacer { flex:1; }

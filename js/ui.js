@@ -32,6 +32,13 @@ window.RL = window.RL || {};
   const STEP_ICON = { intro: '🎬', guess: '🤔', measure: '📏', compare: '🏆', game: '🎮', sticker: '📒', lab: '🔬' };
   // уроки домика берутся из контент-пакетов (house), по порядку номеров
   HOUSES.forEach(x => { x.lessons = Object.values(RL.content).filter(l => l.house === x.id).map(l => l.id).sort(); x.lesson = x.lessons[0]; });
+  // домик дня: ближайший непроведённый урок из «Программы на год» (program.html), иначе первый домик с непройденными уроками
+  function todayHouse() {
+    const done = doneLessons(); let dates = {}; try { dates = JSON.parse(localStorage.getItem('rl.plan.dates') || '{}') || {}; } catch (e) {}
+    const next = Object.keys(dates).filter(id => RL.content[id] && !done.has(id)).sort((a, b) => dates[a].localeCompare(dates[b]))[0];
+    if (next) return RL.content[next].house;
+    const h = HOUSES.find(x => x.lessons.length && x.lessons.some(id => !done.has(id))); return h ? h.id : null;
+  }
   const houseOf = lessonId => HOUSES.find(h => h.lessons.includes(lessonId));
   const houseName = lessonId => { const x = houseOf(lessonId); return x ? x.name : ''; };
   const doneLessons = () => new Set(RL.Journal.list().filter(e => e.kind !== 'lab').map(e => e.lesson));
@@ -261,12 +268,12 @@ window.RL = window.RL || {};
       const album = RL.Journal.album();
       const total = Object.values(album).reduce((a, b) => a + b, 0);
       const live = mapEmpty && RL.Rig && RL.Rig.has('asya');
-      h = `<div class="scr"><div class="bg" style="background-image:url(${live ? 'img/map_empty.jpg?v=30' : 'img/map.jpg?v=30'})"></div>
+      h = `<div class="scr"><div class="bg" style="background-image:url(${live ? 'img/map_empty.jpg?v=30' : 'img/map.jpg?v=30'})">${live && RL.MapFX ? '<canvas class="mapgl" id="mapgl"></canvas><canvas class="maplife" id="maplife"></canvas>' : ''}</div>
         ${live ? actor('asya', HERO.asya, 43.5, 57, 15.5, 'stand') + actor('tim', HERO.tim, 55, 57.5, 15.5, 'stand') + actor('robik', ROBIK.happy, 49, 53, 7.5, 'hover') : ''}${world}
-        ${HOUSES.map(x => { const [l, t, w, hh] = x.box; const locked = !x.lesson;
-          return `<button class="house ${locked ? 'locked' : 'today'}" data-house="${x.id}" style="left:${l}%;top:${t}%;width:${w}%;height:${hh}%">
-            ${locked ? '<span class="lock">🔒</span>' : `<span class="arrow">▼</span><span class="labchip" data-lab="${x.lesson}" title="Лаборатория: мерить что угодно">🔬</span>`}
-            <span class="lbl">${x.icon} ${x.name}${album[x.id] ? ' · ' + album[x.id] + '⭐' : ''}</span></button>`; }).join('')}
+        ${(() => { const rec = todayHouse(); return HOUSES.map(x => { const [l, t, w, hh] = x.box; const locked = !x.lesson, today = !locked && x.id === rec;
+          return `<button class="house ${locked ? 'locked' : today ? 'today' : 'open'}" data-house="${x.id}" style="left:${l}%;top:${t}%;width:${w}%;height:${hh}%">
+            ${locked ? '<span class="lock">🔒</span>' : `${today ? '<span class="arrow">▼</span>' : ''}<span class="labchip" data-lab="${x.lesson}" title="Лаборатория: мерить что угодно">🔬</span>`}
+            <span class="lbl">${x.icon} ${x.name}${album[x.id] ? ' · ' + album[x.id] + '⭐' : ''}</span></button>`; }).join(''); })()}
         <div class="title-sign">Городок Почему</div>
         <div class="hud"><button class="gbtn" id="repeat">🔊</button><span class="spacer"></span>
           <div class="pillbox">👦👧 «Солнышко»</div><div class="starbox"><span class="st">📒</span><b>${total}</b></div></div>
@@ -320,8 +327,8 @@ window.RL = window.RL || {};
         ${actor('robik', ROBIK[moodOf(device.eyes)], ms.robik[0], ms.robik[1], 22, 'hover')}
         ${world}${hud(S, L)}${say(S.reaction || 'Мерьте что хотите — я покажу! 🔬')}${gauge(L, ms.meter)}
         <div class="conds lab">
-          <div class="cond rec"><span class="ci">🏔️</span><span>Больше всего</span><b id="recmax">${fmtV(lab.max, L)}</b></div>
-          <div class="cond rec lo"><span class="ci">🕳️</span><span>Меньше всего</span><b id="recmin">${fmtV(lab.min, L)}</b></div>
+          <div class="cond rec"><span class="ci">⬆️</span><span>Больше всего</span><b id="recmax">${fmtV(lab.max, L)}</b></div>
+          <div class="cond rec lo"><span class="ci">⬇️</span><span>Меньше всего</span><b id="recmin">${fmtV(lab.min, L)}</b></div>
           ${show.map((m, k) => `<div class="cond done pin ${k === show.length - 1 && prev.marks !== lab.count ? 'fresh' : ''}"><span class="ci">📌</span><span class="pl">${m.label}</span><b>${fmtV(m.v, L)}</b></div>`).join('')}
           ${show.length ? '' : '<div class="cond hintc"><span class="ci">📌</span><span>Находки появятся здесь</span></div>'}
         </div>
@@ -403,7 +410,7 @@ window.RL = window.RL || {};
         ${skin}${guest}${st.lamp ? `<div class="lamp" id="zlamp" style="left:${st.lamp[0]}%;top:${st.lamp[1]}%"><div class="ray"></div><div class="glowc"></div></div>` : ''}
         ${st.prop ? `<div class="zprop" style="left:${st.prop.at[0]}%;top:${st.prop.at[1]}%"><span>${(x => /\.webp$/.test(x) ? (has(x) ? `<img src="${x}" alt="">` : (st.prop.alt || [])[Math.min(g.won, st.prop.seq.length - 1)] || '') : x)(st.prop.seq[Math.min(g.won, st.prop.seq.length - 1)])}</span></div>` : ''}
         ${actor('robik', ROBIK.wait, sk ? 12 : st.guest ? 30 : st.prop ? 30 : 50, 88, 17, 'hover')}
-        <div class="zcard ${sk ? 'side' : ''} ${g.phase !== 'play' ? 'done' : ''}" id="zcard"><span class="zi">${g.phase !== 'play' ? '✔' : r.icon}</span><span class="zl">${r.label}</span></div>
+        <div class="zcard ${sk ? 'side' : ''} ${g.phase !== 'play' ? 'done' : ''}" id="zcard" ${sk && g.phase !== 'play' ? 'hidden' : ''}><span class="zi">${g.phase !== 'play' ? '✔' : r.icon}</span><span class="zl">${r.label}</span></div>
         <div class="zrounds">${st.rounds.map((x, k) => `<span class="${k < g.won ? 'on' : k === g.round - 1 ? 'cur' : ''}">${k < g.won ? '⭐' : x.icon}</span>`).join('')}</div>
         ${world}${hud(S, L)}
         ${say(g.phase === 'done' ? 'Всё получилось! 🎉' : g.phase === 'between' ? '✔ ' + r.ok : r.icon + ' ' + r.label + '!')}
@@ -493,13 +500,14 @@ window.RL = window.RL || {};
     }
     else if (scr === 'sticker') {
       const n = Math.min(RL.Journal.album()[L.house] || 1, SLOTS.length);
-      const img = (L.sticker && L.sticker.img) || 'img/sticker_fire.webp';
+      const img = L.sticker && L.sticker.img, emo = !img && L.sticker && L.sticker.icon;
+      const stk = (cls, style) => emo ? `<span class="stk emo ${cls}" style="${style}"><i>${emo}</i></span>` : `<img class="stk ${cls}" src="${img || 'img/sticker_fire.webp'}" style="${style}" alt="">`;
       h = `<div class="scr"><div class="bg" style="background-image:url(img/bg_sticker.jpg)"></div>
-        ${SLOTS.slice(0, n - 1).map(([x, y]) => `<img class="stk placed" src="${img}" style="left:${x}%;top:${y}%" alt="">`).join('')}
-        <img class="stk fly" src="${img}" style="--tx:${SLOTS[n - 1][0]}%;--ty:${SLOTS[n - 1][1]}%" alt="">
+        ${SLOTS.slice(0, n - 1).map(([x, y]) => stk('placed', `left:${x}%;top:${y}%`)).join('')}
+        ${stk('fly', `--tx:${SLOTS[n - 1][0]}%;--ty:${SLOTS[n - 1][1]}%`)}
         <div class="note"><div class="nt">Мы узнали!</div><div class="nb">${found(L, S) || st.say.split('!')[0].replace(/^Мы узнали:\s*/, '').replace(/^./, c => c.toUpperCase()) + '!'}</div>
           <div class="nc">${HOUSES.find(x => x.id === L.house).name}: наклейка <b>${n}</b> из 4</div></div>
-        ${actor('robik', ROBIK.happy, 80, 92, 16, 'hover')}
+        ${actor('robik', ROBIK.happy, 91, 96, 13, 'hover')}
         ${world}${hud(S, L)}
         ${holdBtn('tomap', '🗺️', 'home2')}</div>`;
       emit = [{ type: 'dust', x0: 10, x1: 90, y0: 10, y1: 90, rate: 4, color: '255,230,150' }];
@@ -555,7 +563,7 @@ window.RL = window.RL || {};
     if (!S) return;
     const enter = prev.screen !== scr || prev.i !== S.i;
     if (prev.screen !== scr) Sfx.whoosh();
-    if (scr === 'map') mapLife();   /* новые актёры после перерисовки — снова в прогулку */
+    if (scr === 'map') { mapLife(); const mg = $('#mapgl'); if (mg) RL.MapFX.attach(mg, 'img/map_empty.jpg?v=30'); const ml = $('#maplife'); if (ml) RL.MapLife.attach(ml); }   /* новые актёры после перерисовки — снова в прогулку */
     const rob = W.actor('robik');
     if (enter && rob && scr === 'intro') { rob.x = -12; const k = rob.k, c = rob.c; rob.k = 4; rob.c = 4; rob.goto(rob.home.x, rob.home.y); setTimeout(() => { rob.k = k; rob.c = c; }, 4500); }   // Робик сам приходит в кадр под рассказ
     else if (enter && rob) { rob.y -= 18; rob.vy = 20; }                             // Робик «влетает» в кадр
@@ -576,7 +584,7 @@ window.RL = window.RL || {};
       setTimeout(() => {
         Sfx.fanfare(); W.confetti();
         const r = W.actor('robik'); const k = prev.compareWin;
-        if (r && k >= 0) r.goto(prev.compareX[k] + 5.5, 99);
+        if (r) k >= 0 ? r.goto(prev.compareX[k] + 8.5, 84) : r.goto(50, 74);
         const hero = prev.compareWho && W.actor(prev.compareWho);
         const other = prev.compareWho && W.actor(prev.compareWho === 'asya' ? 'tim' : 'asya'); if (other) other.gesture('clap', 3);
         if (!hero) ['asya', 'tim'].forEach(w => W.actor(w) && W.actor(w).gesture('cheer', 2.5));
@@ -876,7 +884,7 @@ window.RL = window.RL || {};
     } else {
       h += `<div class="sec"><h4>Занятие · ${L.title} · ${L.minutes} мин</h4><ul class="steps">${L.steps.map((x, k) =>
         `<li data-go="${k}" class="${k === S.i ? 'cur' : k < S.i ? 'past' : ''}"><span class="n">${k + 1}</span>${x.title}</li>`).join('')}</ul>
-        <div class="ctrls"><button id="p-back">⏮ Назад</button><button id="p-skip">Пропустить ⏭</button>
+        <div class="ctrls"><button id="p-back">⏮ Назад</button><button id="p-skip" class="next">Дальше ⏭</button>
         <button id="p-pause" class="primary" ${Snr.lost ? 'disabled title="Сначала подключите прибор или включите имитацию"' : ''}>${S.paused ? '▶ Продолжить' : '⏸ Пауза для всех'}</button><button id="p-repeat">🔁 Повторить шаг</button>
         <button id="p-map" style="grid-column:span 2">⌂ Завершить и на карту</button></div>
         <p class="keys">← → шаги · Esc — пауза · R — повтор фразы · P — скрыть пульт</p>
@@ -959,7 +967,7 @@ window.RL = window.RL || {};
     h += `<div class="sec"><h4>Журнал группы</h4>${j.length ? `<table class="j"><tr><th>Дата</th><th>Занятие</th><th>Итог</th></tr>${j.slice(0, 6).map(e =>
       `<tr><td>${new Date(e.date).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' })}</td><td>${e.kind === 'lab' ? '🔬 ' : ''}${e.title}</td><td>${resultText(e)}</td></tr>`).join('')}</table>` : '<p class="muted">Пока пусто. Запись появится после наклейки или выхода из лаборатории.</p>'}
       <div class="row"><button class="btn" id="jall" ${j.length ? '' : 'disabled'}>📋 Весь журнал</button><button class="btn" id="csv" ${j.length ? '' : 'disabled'}>⬇ Таблица (Excel)</button></div>
-      <div class="row"><button class="btn" id="export">⬇ Выгрузка для COR</button><button class="btn" id="clear">Очистить</button></div>
+      <div class="row"><button class="btn" id="export">⬇ Выгрузка для COR</button><span class="spacer"></span><button class="btn danger" id="clear">🗑 Очистить журнал</button></div>
       <p class="muted">Журнал хранится в этом браузере, без имён детей. Формат выгрузки в COR — предварительный.</p></div>`;
     const sy = RL.Sync.state;
     h += `<div class="sec"><h4>Сервер</h4>
@@ -1107,6 +1115,10 @@ window.RL = window.RL || {};
   // пробел у новых приборов: самое большое значение из таблицы симулятора, отпустить — первое (опорное)
   function spaceNew(down) { const t = Snr.sim[Snr.channel], ks = Object.keys(t).filter(k => k !== 'state'); if (!ks.length) return;
     Snr.state(Snr.channel, down ? ks.reduce((a, b) => t[b] > t[a] ? b : a) : ks[0]); refreshPanel(); }
+  stage.addEventListener('pointerdown', e => {
+    const mg = $('#mapgl'); if (!mg || !RL.MapFX || e.target.closest('button, .house, .say, .hud')) return;
+    const r = mg.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height; RL.MapFX.tap(u, v) || RL.MapLife.tap(u, v);
+  });
   document.addEventListener('keydown', e => {
     if (e.target.id === 'pinlabel' && e.key === 'Enter') { E.pin(pinDraft); pinDraft = ''; refreshPanel(); return; }
     if (e.target.tagName === 'INPUT') return;
