@@ -10,6 +10,12 @@ float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 float fbm(vec2 p){ float s = 0., a = .5; for (int k = 0; k < 4; k++) { s += a * n(p); p *= 2.03; a *= .5; } return s; }
+// поверхность воды: три системы волн разной длины и направления + мелкая рябь; всё переносится течением f
+float wv(vec2 p, vec2 f, float t){
+  vec2 q = p - f * t;
+  float s = sin(dot(q, vec2(.92, .38))) * .5 + sin(dot(q, vec2(.28, 1.13)) * 1.7 + 1.3) * .3 + sin(dot(q, vec2(-.62, .79)) * 2.6 + 2.1 + t * .7) * .18;
+  return s + (n(q * .8) - .5) * .9 + (n(q * 2.3 + 7.) - .5) * .35;
+}
 void main(){
   vec2 uv = v; vec4 m = texture2D(uMask, uv); float t = uT;
   vec3 c0 = texture2D(uMap, uv).rgb;
@@ -18,15 +24,28 @@ void main(){
   float dark = 1. - dot(c0, vec3(.3, .55, .15));
   float sway = m.g * (.25 + .75 * smoothstep(.45, .72, dark));
   vec2 off = vec2(sin(t * 1.9 + uv.y * 55. + uv.x * 17.) + .6 * sin(t * 3.1 + uv.x * 70.), .35 * cos(t * 1.4 + uv.x * 40.)) * .0011 * sway * gust;
-  // вода: течение (шум) + наклон поверхности от кругов
-  float w = m.r;
+  // вода. m.r — расстояние до берега: 0 на суше, мало у кромки, 1 — далеко от берега
+  float sh = m.r, w = smoothstep(.02, .14, sh);
+  bool sea = uv.x < .3 && uv.y < .62;
+  vec2 P = uv * uAsp * (sea ? 70. : 95.), fl = sea ? vec2(.85, .3) : vec2(1.25, -.05);
+  float e = .12, h0 = wv(P, fl, t), hx = wv(P + vec2(e, 0.), fl, t), hy = wv(P + vec2(0., e), fl, t);
+  vec2 nrm = vec2(hx - h0, hy - h0) / e;                                   // наклон поверхности
   float r0 = texture2D(uRip, uv).r, rx = texture2D(uRip, uv + vec2(uRipPx.x, 0.)).r, ry = texture2D(uRip, uv + vec2(0., uRipPx.y)).r;
-  vec2 grad = vec2(rx - r0, ry - r0) * 18.;
-  vec2 flow = vec2(n(uv * vec2(38., 70.) + vec2(t * .35, t * .05)), n(uv * vec2(55., 42.) - vec2(t * .2, t * .3))) - .5;
-  off += w * (flow * .0035 + grad * .018);
+  vec2 grad = vec2(rx - r0, ry - r0) * 22.;                                // круги от касания
+  vec2 N2 = nrm * .32 + grad;
+  off += w * N2 * .0024;                                                   // преломление: дно и краски под водой колышутся
   vec3 col = texture2D(uMap, uv + off).rgb;
-  float sp = pow(n(uv * vec2(220., 140.) + vec2(t * .9, t * .25)) * n(uv * vec2(160., 260.) - vec2(t * .5, 0.)), 6.) * 9.;
-  col += w * (sp * .8 * vec3(1., .98, .9) + (grad.x - grad.y) * .55);
+  vec3 N = normalize(vec3(-N2, 1.)), Hv = normalize(normalize(vec3(-.35, -.55, .75)) + vec3(0., 0., 1.));
+  float spec = pow(max(dot(N, Hv), 0.), 140.) * 1.6 + pow(max(dot(N, Hv), 0.), 18.) * .12;   // солнечные блики на гребнях
+  float fres = clamp(1. - N.z, 0., 1.);
+  col = mix(col, col * .9 + vec3(.06, .1, .14), w * .25);                // вода чуть глубже и прохладнее
+  col += w * (spec * vec3(1., .97, .88) + fres * 2.2 * vec3(.75, .88, 1.) * .25);
+  // прибой: у кромки пена набегает и откатывается полосами, рвётся на клочья
+  float lap = .5 + .5 * sin(sh * 26. - t * (sea ? 1.6 : 2.4) + n(uv * 70.) * 4.);
+  float near = 1. - smoothstep(.0, sea ? .42 : .3, sh);
+  float foam = near * smoothstep(.62, .9, lap) * smoothstep(.3, .7, n(uv * vec2(300., 210.) + vec2(t * .4, 0.)))
+             + (1. - smoothstep(.04, .16, sh)) * .5 * smoothstep(.55, .8, n(uv * vec2(260., 190.) + vec2(t * .25, -t * .15)));
+  col = mix(col, vec3(1., 1., .98), clamp(foam, 0., 1.) * step(.015, sh) * .85);
   // облака: мягкие тени ползут по земле, лёгкие облачка по небу
   vec2 cuv = uv * uAsp * vec2(2.2, 2.2) + uWind * t;
   float cl = fbm(cuv);
@@ -37,7 +56,7 @@ void main(){
   col += vec3(1., .88, .5) * (.35 + .25 * sin(t * 2.3) + .1 * sin(t * 7.1)) * exp(-d * d * 1400.);
   gl_FragColor = vec4(col, 1.);
 }`;
-  const NX = 192, NY = 108;
+  const NX = 256, NY = 144;
   let gl, prog, cv, raf = 0, t0 = 0, tex = {}, maskData = null, h0, h1, wmask, rip8, lastDrop = 0, ok = null, imgs = null;
 
   function load(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
@@ -70,7 +89,7 @@ void main(){
   function buildWaterGrid() {
     const c = document.createElement('canvas'); c.width = NX; c.height = NY; const x = c.getContext('2d'); x.drawImage(imgs.mask, 0, 0, NX, NY);
     const d = x.getImageData(0, 0, NX, NY).data; wmask = new Float32Array(NX * NY);
-    for (let i = 0; i < NX * NY; i++) wmask[i] = d[i * 4] > 90 ? 1 : 0;
+    for (let i = 0; i < NX * NY; i++) wmask[i] = d[i * 4] > 25 ? 1 : 0;
     const mc = document.createElement('canvas'); mc.width = imgs.mask.width; mc.height = imgs.mask.height; const mx = mc.getContext('2d'); mx.drawImage(imgs.mask, 0, 0);
     maskData = { w: mc.width, h: mc.height, d: mx.getImageData(0, 0, mc.width, mc.height).data };
     h0 = new Float32Array(NX * NY); h1 = new Float32Array(NX * NY);
@@ -93,7 +112,7 @@ void main(){
       const k = 1 - Math.hypot(x, y) / (r + .5); if (k > 0) h1[Y * NX + X] -= power * 2.2 * k;
     }
   }
-  function isWater(u, v) { if (!maskData) return false; const x = Math.floor(u * maskData.w), y = Math.floor(v * maskData.h); return maskData.d[(y * maskData.w + x) * 4] > 110; }
+  function isWater(u, v) { if (!maskData) return false; const x = Math.floor(u * maskData.w), y = Math.floor(v * maskData.h); return maskData.d[(y * maskData.w + x) * 4] > 25; }
   function frame(ts) {
     if (!cv || !cv.isConnected) { raf = 0; return; }
     const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
@@ -113,7 +132,7 @@ void main(){
     async attach(canvas, mapSrc) {
       if (ok === false || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
       try {
-        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=31')]); imgs = { map, mask }; }
+        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=33')]); imgs = { map, mask }; }
         if (canvas !== cv) { cv = canvas; gl = null; }
         if (!gl) { if (!setup(canvas)) { ok = false; return false; } if (!wmask) buildWaterGrid(); else { h0.fill(0); h1.fill(0); } }
         ok = true; canvas.classList.add('on');
@@ -122,7 +141,7 @@ void main(){
       } catch (e) { console.warn('MapFX:', e); ok = false; return false; }
     },
     // касание карты: в воде — круги
-    tap(u, v) { if (ok && isWater(u, v)) { drop(u, v, 1.2, 3); return true; } return false; },
+    tap(u, v) { if (ok && isWater(u, v)) { drop(u, v, 1.4, 3); return true; } return false; },
     isWater,
     // маска (для живности): что в точке — вода, зелень, небо; тёмная зелень — кроны деревьев
     sample(u, v) { if (!maskData) return null; const x = Math.max(0, Math.min(maskData.w - 1, Math.floor(u * maskData.w))), y = Math.max(0, Math.min(maskData.h - 1, Math.floor(v * maskData.h))), i = (y * maskData.w + x) * 4;
