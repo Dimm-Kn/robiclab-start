@@ -627,3 +627,14 @@ a.btn { color:inherit; text-decoration:none; display:inline-block; }
 .citem, .zitem { position:absolute; transform:translate(-50%,-100%); z-index:4; pointer-events:none; filter:drop-shadow(0 .6cqw .7cqw rgba(0,0,0,.3)); }
 .blocker img { height:9cqw; display:block; }
 .zprop img { height:24cqw; display:block; }
+/* v27: новые приборы — пульс, сила, расстояние, кислинка */
+.vu.x .vu-val small { font-size:1.05cqw; }
+.vu.ch-pulse .vu-bars i.on { background:hsl(calc(150 - var(--k) * 11), 80%, 58%); box-shadow:0 0 .8cqw hsla(345, 90%, 62%, calc(var(--k) / 14)); }
+.vu.ch-force .vu-bars i.on { background:hsl(calc(55 - var(--k) * 3.5), 90%, 55%); box-shadow:0 0 .8cqw hsla(30, 95%, 55%, calc(var(--k) / 14)); }
+.vu.ch-dist .vu-bars i.on { background:hsl(calc(160 - var(--k) * 4), 65%, calc(42% + var(--k) * 2%)); }
+.vu.ch-ph .vu-bars i.on { background:hsl(calc(var(--k) * 20), 80%, 56%); }
+.col.x.ch-pulse { background:linear-gradient(90deg, #e2527a, #ff9ab4 55%, #ec6a8c); }
+.col.x.ch-force { background:linear-gradient(90deg, #e0862a, #ffc27a 55%, #ea9a40); }
+.col.x.ch-dist  { background:linear-gradient(90deg, #36a865, #9be8b6 55%, #4cbb78); }
+.col.x.ch-ph    { background:linear-gradient(90deg, #8a55d6, #d2b0ff 55%, #9c6ae0); }
+.col.x.base  { background:linear-gradient(90deg, #8b93a1, #c3c9d2 55%, #9aa1ad); }

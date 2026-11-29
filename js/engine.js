@@ -225,7 +225,7 @@ RL.Engine = (function () {
     let lo = r.lo !== undefined ? r.lo : sc[0], hi = r.hi !== undefined ? r.hi : sc[1], key = r.sim || null;
     if (r.near) {
       const m = L.steps.find(x => x.type === 'measure'), sim = RL.Sensor.sim;
-      const val = k => S.results[k] !== undefined ? S.results[k] : typeof sim[k] === 'number' ? sim[k] : undefined;   // без замера (демо) — значение симулятора
+      const val = k => S.results[k] !== undefined ? S.results[k] : typeof sim[k] === 'number' ? sim[k] : sim[L.channel] && typeof sim[L.channel][k] === 'number' ? sim[L.channel][k] : undefined;   // без замера (демо) — значение симулятора
       key = r.near;
       if (key === 'max' || key === 'min') { const ks = m.conditions.filter(c => !c.baseline && val(c.key) !== undefined).map(c => c.key);
         ks.sort((a, b) => key === 'max' ? val(b) - val(a) : val(a) - val(b)); key = ks[0]; }
@@ -267,6 +267,13 @@ RL.Engine = (function () {
       marks: lab.marks.map(m => ({ label: m.label, v: m.v })), min: lab.min, max: lab.max,
       minutes: Math.max(1, Math.round((Date.now() - S.startedAt) / 60000)) });
   }
+  // канал урока + значения имитации урока (sim: {ключ: число}); у каналов-«состояний» первое значение — опорное
+  function useLesson(X) {
+    RL.Sensor.setChannel(X.channel); if (!X.sim) return;
+    const t = RL.Sensor.sim[X.channel];
+    if (t && typeof t === 'object') { Object.keys(t).forEach(k => { if (k !== 'state') delete t[k]; }); Object.assign(t, X.sim); t.state = Object.keys(X.sim)[0]; }
+    else Object.assign(RL.Sensor.sim, X.sim);
+  }
   const LAB_IDLE = 'Мерьте что хотите — я покажу! 🔬';
   const r1 = v => v === null || v === undefined ? v : Math.round(v * 10) / 10;
 
@@ -278,7 +285,7 @@ RL.Engine = (function () {
     if (st.type === 'lab') {
       const lab = S.lab, now = performance.now(), el = (now - S.condStartedAt) / 1000;
       if (el > 1.5) {   // дать датчику успокоиться после смены канала
-        const v = s.v, eps = L.channel === 't' ? 0.4 : 3;
+        const v = s.v, eps = { t: 0.4, ph: 0.3, force: 0.8, pulse: 4, dist: 5 }[L.channel] || 3;
         if (lab.max === null) { lab.max = lab.min = r1(v); lab.recHi = lab.recLo = v; }
         lab.max = r1(Math.max(lab.max, v)); lab.min = r1(Math.min(lab.min, v));
         if (el > 4 && now - (lab.recAt || 0) > 3000) {
@@ -401,7 +408,7 @@ RL.Engine = (function () {
       const g = S.game, now = performance.now(), dt = g.lastT ? Math.min(0.2, (now - g.lastT) / 1000) : 0; g.lastT = now;
       g.zone = s.v < g.lo ? 'low' : s.v > g.hi ? 'high' : 'ok';
       if (g.zone === 'ok') g.hold += dt; else g.hold = Math.max(0, g.hold - dt * 2);
-      const hiEye = { t: 'warm', light: 'bright', sound: 'loud', rh: 'blue' }[L.channel];
+      const hiEye = { t: 'warm', light: 'bright', sound: 'loud', rh: 'blue', dist: 'happy' }[L.channel] || 'loud';
       RL.Sensor.setDevice({ eyes: g.zone === 'ok' ? 'happy' : g.zone === 'high' ? hiEye : 'wait' });
       if (g.zone !== 'ok' && g.zone !== g.saidZone && now - g.roundAt > 6000 && !RL.Voice.speaking && now - (S.saidAt || 0) > 5000) { S.saidAt = now; RL.Voice.say(st.lines[g.zone]); }
       g.saidZone = g.zone;
@@ -474,7 +481,7 @@ RL.Engine = (function () {
             title: 'Лаборатория · ' + (name || base.title), minutes: 10, age: base.age, conditions: m.conditions,
             steps: [{ type: 'lab', title: 'Свободные опыты', reactions: m.reactions, levels: m.levels, levelEyes: m.levelEyes,
               hint: 'Дети мерят что угодно: ладонь, окно, батарею, свои предметы. Нажмите «Запомнить», когда показание встало, — находка попадёт в ряд, и их можно сравнить. Неожиданное значение — тоже результат.' }] };
-      RL.Sensor.setChannel(L.channel); S = fresh(L.id); S.lab = { min: null, max: null, marks: [], count: 0, rec: null };
+      useLesson(RL.content[lessonId] || L); S = fresh(L.id); S.lab = { min: null, max: null, marks: [], count: 0, rec: null };
       enterStep(0);
     },
     // запомнить текущее показание как находку (не больше 8 на экране)
@@ -489,7 +496,7 @@ RL.Engine = (function () {
     unpin(i) { if (S && S.lab) { S.lab.marks.splice(i, 1); emit(); } },
     resetRecords() { if (S && S.lab) { const v = RL.Sensor.value; Object.assign(S.lab, { min: r1(v), max: r1(v), recHi: v, recLo: v, rec: null }); emit(); } },
     showMap() { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'map'; S.i = -1; L = null; RL.Voice.say('Это Городок Почему. Здесь в каждом доме живёт своя загадка. Куда пойдём сегодня?', 'narrator'); emit(); },
-    start(lessonId) { saveLab(); L = RL.content[lessonId]; RL.Sensor.setChannel(L.channel); S = fresh(lessonId); enterStep(0); },
+    start(lessonId) { saveLab(); L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId); enterStep(0); },
     next() { if (!L) return; if (S.i < L.steps.length - 1) enterStep(S.i + 1); },
     back() { if (!L) return; enterStep(S.i - 1); },
     go(i) { if (!L) return; enterStep(i); },
@@ -511,9 +518,10 @@ RL.Engine = (function () {
     skipNarration() { const st = L && step(); if (st && st.type === 'intro') RL.Voice.say(st.say); },
     // демо-переход сразу к шагу (для показа и проверки вёрстки): ?demo=3
     demo(lessonId, i) {
-      L = RL.content[lessonId]; RL.Sensor.setChannel(L.channel); S = fresh(lessonId);
+      L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId);
       const g = L.steps.find(x => x.type === 'guess'); g.options.forEach((o, k) => S.votes[o.key] = [5, 3, 2][k] || 1);
-      S.results = L.channel === 'sound' ? { open: 74, scarf: 52.4, bubble: 58.1, paper: 64.8 } : L.channel === 'light' ? { open: 92, glass: 67.6, paper: 41.2, card: 5.8 } : L.channel === 'rh' ? { air: 41, towel: 44.2, sponge: 71.5, breath: 86.3 } : { hand: 33.9, water: 22.1 };
+      const simT = RL.Sensor.sim[L.channel], mc = L.steps.find(x => x.type === 'measure');
+      S.results = simT && !['sound', 'light', 'rh'].includes(L.channel) ? Object.fromEntries(mc.conditions.map(c => [c.key, simT[c.key] ?? 0])) : L.channel === 'sound' ? { open: 74, scarf: 52.4, bubble: 58.1, paper: 64.8 } : L.channel === 'light' ? { open: 92, glass: 67.6, paper: 41.2, card: 5.8 } : L.channel === 'rh' ? { air: 41, towel: 44.2, sponge: 71.5, breath: 86.3 } : { hand: 33.9, water: 22.1 };
       award('guess'); if (i > 2) Object.keys(S.results).forEach(k => award('m:' + k));
       enterStep(i); }
   };

@@ -2229,6 +2229,2476 @@
    "text": "Мы узнали: в пакете с цветком воздух становится влажным! Наклейка «Капелька» — в альбом группы.",
    "engine": "qwen3",
    "fx": "robotC"
+  },
+  {
+   "id": "acid1_narr",
+   "who": "narrator",
+   "text": "Теплица. Робик поливает грядку, но одни ростки любят кислый полив, а другие — спокойный, как вода. Как узнать, какой полив кислый?",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid1_intro",
+   "who": "robik",
+   "text": "У меня есть кислинка-метр! Чем меньше число, тем кислее. Около семи — спокойно, как вода. А больше — уже мыльное. Давайте проверим!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_guess",
+   "who": "robik",
+   "text": "В каком стаканчике кислее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_opt_apple",
+   "who": "asya",
+   "text": "Ася: «Яблочный сок! Зелёные яблоки такие кислые, аж морщусь!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid1_opt_lemon",
+   "who": "tim",
+   "text": "Тим: «Лимонный! Лимон кислее всех на свете!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid1_opt_soap",
+   "who": "robik",
+   "text": "А может, мыльная вода?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_c_water",
+   "who": "robik",
+   "text": "Сначала опустите меня в чистую воду.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_c_lemon",
+   "who": "robik",
+   "text": "Теперь — в лимонный сок.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_m_lemon",
+   "who": "robik",
+   "text": "Запомнил! Лимонный сок.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_c_soap",
+   "who": "robik",
+   "text": "Промойте меня водой. А теперь — в мыльную воду.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_m_soap",
+   "who": "robik",
+   "text": "Запомнил! Мыльная вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_c_apple",
+   "who": "robik",
+   "text": "Снова промойте. И последний — яблочный сок.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_m_apple",
+   "who": "robik",
+   "text": "Запомнил! Яблочный сок.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_r_loud",
+   "who": "robik",
+   "text": "Ой, мыльное!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_r_mid",
+   "who": "robik",
+   "text": "Спокойно, как вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_r_quiet",
+   "who": "robik",
+   "text": "Ой, кисло!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_win_lemon",
+   "who": "robik",
+   "text": "Кислее всего лимонный сок! Прав Тим. У него самое маленькое число.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_win_apple",
+   "who": "robik",
+   "text": "Кислее всего яблочный сок! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_win_soap",
+   "who": "robik",
+   "text": "Кислее всего мыльная вода? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Лимонный и яблочный сок почти одинаково кислые.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_game",
+   "who": "robik",
+   "text": "Каждый росток просит свой полив! Помогите найти стаканчик с нужной кислинкой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_g_low",
+   "who": "robik",
+   "text": "Слишком кисло! Попробуйте другой стаканчик.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_g_high",
+   "who": "robik",
+   "text": "Слишком мыльно! Попробуйте другой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_g_done",
+   "who": "robik",
+   "text": "Все ростки политы! Грядка зацвела.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_z0",
+   "who": "robik",
+   "text": "Этот росток любит кислое! Опустите меня в кислый стаканчик.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_zok0",
+   "who": "robik",
+   "text": "Кисленько! Росток доволен.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_z1",
+   "who": "robik",
+   "text": "А этот любит спокойный полив, как вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_zok1",
+   "who": "robik",
+   "text": "Спокойно, как вода! Росток пьёт.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_z2",
+   "who": "robik",
+   "text": "А этот росток — хитрый. Найдите мыльный стаканчик!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_zok2",
+   "who": "robik",
+   "text": "Нашли мыльный! Ура!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid1_sticker",
+   "who": "robik",
+   "text": "Мы узнали: соки бывают кислыми, вода спокойная, а мыльная вода совсем другая! Наклейка «Лимончик» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_narr",
+   "who": "narrator",
+   "text": "Теплица. Робик пьёт чай с друзьями. Вдруг в одной чашке чай стал светлым, а в другой — тёмным. Чай как будто превращается!",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid2_intro",
+   "who": "robik",
+   "text": "Чай-хамелеон! Давайте узнаем, что с ним случилось. Мой кислинка-метр поможет.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_guess",
+   "who": "robik",
+   "text": "Какой чай окажется кислее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_opt_lemon",
+   "who": "asya",
+   "text": "Ася: «С лимоном! Лимон же кислый, мы проверяли!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid2_opt_soda",
+   "who": "tim",
+   "text": "Тим: «С содой! Чай стал совсем тёмный, значит, самый кислый!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid2_opt_sugar",
+   "who": "robik",
+   "text": "А может, с сахаром?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_c_tea",
+   "who": "robik",
+   "text": "Сначала опустите меня в простой чай.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_m_tea",
+   "who": "robik",
+   "text": "Запомнил! Чай.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_c_lemon",
+   "who": "robik",
+   "text": "Теперь — в чай с лимоном. Смотрите, какой он светлый!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_m_lemon",
+   "who": "robik",
+   "text": "Запомнил! С лимоном.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_c_soda",
+   "who": "robik",
+   "text": "Промойте меня. А теперь — в чай с содой. Какой он тёмный!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_m_soda",
+   "who": "robik",
+   "text": "Запомнил! С содой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_c_sugar",
+   "who": "robik",
+   "text": "Снова промойте. И последний — чай с сахаром.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_m_sugar",
+   "who": "robik",
+   "text": "Запомнил! С сахаром.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_r_mid",
+   "who": "robik",
+   "text": "Спокойно, почти как вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_win_lemon",
+   "who": "robik",
+   "text": "Кислее всего чай с лимоном! Права Ася. Лимон добавил кислинки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_win_soda",
+   "who": "robik",
+   "text": "Кислее всего чай с содой! Прав Тим. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_win_sugar",
+   "who": "robik",
+   "text": "Кислее всего чай с сахаром? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Все стаканчики чая почти одинаково кислые.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_game",
+   "who": "robik",
+   "text": "Я загадаю чай, а вы найдите стаканчик! Подскажите, куда меня опустить.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_g_done",
+   "who": "robik",
+   "text": "Все загадки отгаданы! Чай-хамелеон больше не прячется.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_z0",
+   "who": "robik",
+   "text": "Найдите самый кислый чай!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_zok0",
+   "who": "robik",
+   "text": "Кисленько! Это чай с лимоном.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_z1",
+   "who": "robik",
+   "text": "А теперь — простой чай, почти как вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_zok1",
+   "who": "robik",
+   "text": "Нашли простой чай!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_z2",
+   "who": "robik",
+   "text": "И последняя загадка: найдите тёмный мыльный чай.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_zok2",
+   "who": "robik",
+   "text": "Ура! Это чай с содой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid2_sticker",
+   "who": "robik",
+   "text": "Мы узнали: лимон делает чай кислее и светлее, а сода — мыльным и тёмным! Наклейка «Чайничек» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_narr",
+   "who": "narrator",
+   "text": "Теплица. Робик оставил молоко на окне, а утром оно стало густым и кисленьким. Робик удивился: молоко превратилось!",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid3_intro",
+   "who": "robik",
+   "text": "Кефир, йогурт и ряженка тоже сделаны из молока. Какой из них кислее всех? Давайте проверим!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_guess",
+   "who": "robik",
+   "text": "Что окажется кислее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_opt_yogurt",
+   "who": "asya",
+   "text": "Ася: «Йогурт! Он густой, в нём кислинки больше всего!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid3_opt_kefir",
+   "who": "tim",
+   "text": "Тим: «Кефир! Он пахнет кисленько!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "acid3_opt_ryazhenka",
+   "who": "robik",
+   "text": "А может, ряженка?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_c_milk",
+   "who": "robik",
+   "text": "Сначала опустите меня в молоко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_m_milk",
+   "who": "robik",
+   "text": "Запомнил! Молоко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_c_kefir",
+   "who": "robik",
+   "text": "Промойте меня. Теперь — в кефир.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_m_kefir",
+   "who": "robik",
+   "text": "Запомнил! Кефир.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_c_yogurt",
+   "who": "robik",
+   "text": "Снова промойте. А теперь — в йогурт.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_m_yogurt",
+   "who": "robik",
+   "text": "Запомнил! Йогурт.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_c_ryazhenka",
+   "who": "robik",
+   "text": "И последняя — ряженка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_m_ryazhenka",
+   "who": "robik",
+   "text": "Запомнил! Ряженка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_r_quiet",
+   "who": "robik",
+   "text": "Кисленько!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_win_kefir",
+   "who": "robik",
+   "text": "Кислее всего кефир! Прав Тим. Нос не обманул!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_win_yogurt",
+   "who": "robik",
+   "text": "Кислее всего йогурт! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_win_ryazhenka",
+   "who": "robik",
+   "text": "Кислее всего ряженка? Вот это открытие!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Кефир, йогурт и ряженка почти одинаково кислые.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_game",
+   "who": "robik",
+   "text": "Ой, я перепутал стаканчики! Помогите найти нужный по кислинке.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_g_low",
+   "who": "robik",
+   "text": "Кисловато! Попробуйте другой стаканчик.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_g_high",
+   "who": "robik",
+   "text": "Не такой кислый! Попробуйте другой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_g_done",
+   "who": "robik",
+   "text": "Все стаканчики нашлись! Молочная загадка разгадана.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_z0",
+   "who": "robik",
+   "text": "Найдите самый кислый стаканчик!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_zok0",
+   "who": "robik",
+   "text": "Нашли! Здесь кислее всех.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_z1",
+   "who": "robik",
+   "text": "А теперь найдите молоко. Оно почти как вода.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_zok1",
+   "who": "robik",
+   "text": "Точно! Это молоко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_z2",
+   "who": "robik",
+   "text": "И последняя загадка: где ряженка?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_zok2",
+   "who": "robik",
+   "text": "Ура! Вот она, ряженка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "acid3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: из молока получаются кефир, йогурт и ряженка, и они кислее молока! Наклейка «Молочко» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_narr",
+   "who": "narrator",
+   "text": "Дом здоровья. Ася приложила ладошку к груди и услышала: тук-тук, тук-тук. Кто там стучит?",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body1_intro",
+   "who": "robik",
+   "text": "Это стучит сердечко! Оно работает всё время. Давайте узнаем, когда оно стучит быстрее!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_guess",
+   "who": "robik",
+   "text": "Когда сердечко застучит быстрее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_opt_jumps",
+   "who": "asya",
+   "text": "Ася: «После прыжков! Когда я бегаю, сердечко прямо прыгает!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body1_opt_same",
+   "who": "tim",
+   "text": "Тим: «Всегда одинаково! Сердечко как часики, тикает ровно!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body1_opt_after",
+   "who": "robik",
+   "text": "А может, после отдыха?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_c_rest",
+   "who": "robik",
+   "text": "Сначала посидим спокойно. Наденьте меня на пальчик и не шевелитесь.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_m_rest",
+   "who": "robik",
+   "text": "Запомнил! Покой.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_c_jumps",
+   "who": "robik",
+   "text": "Теперь снимите клипсу и сделайте десять прыжков. Считаем вместе! Потом сразу садитесь и надевайте меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_m_jumps",
+   "who": "robik",
+   "text": "Запомнил! После прыжков.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_c_after",
+   "who": "robik",
+   "text": "А теперь отдохнём целую минутку. Сидим тихо и дышим медленно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_m_after",
+   "who": "robik",
+   "text": "Запомнил! После отдыха.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_r_loud",
+   "who": "robik",
+   "text": "Ого, как быстро стучит!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_r_mid",
+   "who": "robik",
+   "text": "Стучит бодренько…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_r_quiet",
+   "who": "robik",
+   "text": "Тук… тук… спокойно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_win_jumps",
+   "who": "robik",
+   "text": "Быстрее всего сердечко стучит после прыжков! Права Ася.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_win_after",
+   "who": "robik",
+   "text": "Быстрее всего стучит после отдыха? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Прав Тим: сердечко стучало почти ровно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_game",
+   "who": "robik",
+   "text": "Робик тоже хочет делать зарядку! Помогите: то разгоним сердечко, то успокоим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_g_low",
+   "who": "robik",
+   "text": "Совсем спокойно! Можно чуть подвигаться.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_g_high",
+   "who": "robik",
+   "text": "Быстро стучит! Посидим и подышим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_g_done",
+   "who": "robik",
+   "text": "Зарядка окончена! Сердечко сильное и отдохнувшее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_z0",
+   "who": "robik",
+   "text": "Сначала посидим спокойно. Дышим медленно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_zok0",
+   "who": "robik",
+   "text": "Спокойно! Сердечко отдыхает.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_z1",
+   "who": "robik",
+   "text": "А теперь зарядка! Немножко попрыгайте и сразу садитесь.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_zok1",
+   "who": "robik",
+   "text": "Бодро! Сердечко разогналось.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_z2",
+   "who": "robik",
+   "text": "А теперь успокоим сердечко. Сидим тихо и дышим медленно-медленно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_zok2",
+   "who": "robik",
+   "text": "Успокоилось! Молодцы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body1_sticker",
+   "who": "robik",
+   "text": "Мы узнали: когда мы двигаемся, сердечко стучит быстрее, а когда отдыхаем, успокаивается! Наклейка «Сердечко» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_narr",
+   "who": "narrator",
+   "text": "Дом здоровья. Тим пришёл с прогулки, и у него замёрзли ручки. Ася говорит: потри ладошки, и станет тепло!",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body2_intro",
+   "who": "robik",
+   "text": "Правда ли ладошки греются, если их потереть? Давайте проверим, я буду мерить!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_guess",
+   "who": "robik",
+   "text": "Когда ладошки окажутся теплее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_opt_rubbed",
+   "who": "tim",
+   "text": "Тим: «После растирания! Я тёр, и ручки согрелись!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body2_opt_palm",
+   "who": "asya",
+   "text": "Ася: «Как есть! Ладошки всегда тёплые, тереть не нужно!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body2_opt_cold",
+   "who": "robik",
+   "text": "А может, после холодного стаканчика?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_c_air",
+   "who": "robik",
+   "text": "Сначала послушаем воздух в комнате. Меня пока никто не держит.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_c_palm",
+   "who": "robik",
+   "text": "Теперь зажмите меня в ладошках. Ничего не делаем, просто держим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_c_rubbed",
+   "who": "robik",
+   "text": "Положите меня на стол. Потрите ладошки десять раз и снова зажмите меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_m_rubbed",
+   "who": "robik",
+   "text": "Запомнил! Растёрли.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_c_cold",
+   "who": "robik",
+   "text": "А теперь коснитесь холодного стаканчика. Чуть-чуть! И сразу зажмите меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_m_cold",
+   "who": "robik",
+   "text": "Запомнил! После льда.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_r_rising",
+   "who": "robik",
+   "text": "Ой, теплеет!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_win_rubbed",
+   "who": "robik",
+   "text": "Теплее всего ладошки после растирания! Прав Тим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_win_palm",
+   "who": "robik",
+   "text": "Теплее всего ладошки как есть! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_win_cold",
+   "who": "robik",
+   "text": "Теплее всего после холодного стаканчика? Вот это открытие! Давайте подумаем, что случилось.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Ладошки были почти одной температуры.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_game",
+   "who": "robik",
+   "text": "Робик замёрз! Согрейте меня ладошками. А потом попробуем остудить.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_g_low",
+   "who": "robik",
+   "text": "Холодно! Подержите меня в ладошках.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_g_high",
+   "who": "robik",
+   "text": "Теплее, чем нужно! Положите меня на стол.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_g_done",
+   "who": "robik",
+   "text": "Робик согрелся и остыл! Ладошки отлично работают.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_z0",
+   "who": "robik",
+   "text": "Потрите ладошки и крепко зажмите меня. Согрейте!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_zok0",
+   "who": "robik",
+   "text": "Тепло! Спасибо, ладошки-грелки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_z1",
+   "who": "robik",
+   "text": "Ой, жарковато! Положите меня на стол и подождите.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_zok1",
+   "who": "robik",
+   "text": "Остыл! Как в комнате.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_z2",
+   "who": "robik",
+   "text": "А теперь снова согрейте меня, просто подержите в ладошках.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_zok2",
+   "who": "robik",
+   "text": "Ура! Мне тепло и уютно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body2_sticker",
+   "who": "robik",
+   "text": "Мы узнали: ладошки тёплые, а если их потереть, становятся ещё теплее! Наклейка «Ладошка» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_narr",
+   "who": "narrator",
+   "text": "Дом здоровья. Вечером мама поёт Тиму колыбельную, и он засыпает. А на празднике все пляшут под весёлую музыку.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body3_intro",
+   "who": "robik",
+   "text": "Интересно, а сердечко слышит музыку? Давайте проверим, как оно стучит под разные песенки!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_guess",
+   "who": "robik",
+   "text": "Под какую песенку сердечко застучит медленнее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_opt_lullaby",
+   "who": "asya",
+   "text": "Ася: «Под колыбельную! Под неё даже сердечко засыпает!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body3_opt_same",
+   "who": "tim",
+   "text": "Тим: «Одинаково! Сердечко внутри, оно музыку не слышит!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "body3_opt_dance",
+   "who": "robik",
+   "text": "А может, под весёлый танец?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_c_sit",
+   "who": "robik",
+   "text": "Сначала просто посидим тихо. Наденьте меня на пальчик.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_m_sit",
+   "who": "robik",
+   "text": "Запомнил! Сидим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_c_lullaby",
+   "who": "robik",
+   "text": "Включите колыбельную. Медленно покачиваемся и дышим тихо-тихо.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_m_lullaby",
+   "who": "robik",
+   "text": "Запомнил! Колыбельная.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_c_dance",
+   "who": "robik",
+   "text": "А теперь снимите клипсу и потанцуйте под весёлую песенку! Потом сразу садитесь и надевайте меня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_m_dance",
+   "who": "robik",
+   "text": "Запомнил! Танец.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_r_quiet",
+   "who": "robik",
+   "text": "Тук… тук… тихонько.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_win_lullaby",
+   "who": "robik",
+   "text": "Медленнее всего сердечко стучит под колыбельную! Права Ася.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_win_dance",
+   "who": "robik",
+   "text": "Медленнее всего стучит после танца? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Прав Тим: под обе песенки сердечко стучало почти ровно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_game",
+   "who": "robik",
+   "text": "Робик будет заказывать, как стучать сердечку. А вы помогайте музыкой и движениями!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_g_low",
+   "who": "robik",
+   "text": "Совсем медленно! Можно чуть подвигаться.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_g_high",
+   "who": "robik",
+   "text": "Быстро стучит! Посидим и подышим под колыбельную.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_g_done",
+   "who": "robik",
+   "text": "Все заказы выполнены! Теперь вы умеете помогать своему сердечку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_z0",
+   "who": "robik",
+   "text": "Первый заказ: быстро! Немножко потанцуйте и сразу садитесь.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_zok0",
+   "who": "robik",
+   "text": "Быстро! Вот это танец.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_z1",
+   "who": "robik",
+   "text": "Второй заказ: медленно. Включаем колыбельную и покачиваемся.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_zok1",
+   "who": "robik",
+   "text": "Медленно! Сердечко отдыхает.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_z2",
+   "who": "robik",
+   "text": "И последний заказ: как обычно. Просто посидите и послушайте тишину.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_zok2",
+   "who": "robik",
+   "text": "Как обычно! Ура, все заказы готовы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "body3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: под тихую песенку сердечко отдыхает, а в весёлом танце стучит быстрее! Наклейка «Нотка» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_narr",
+   "who": "narrator",
+   "text": "Зал силы. Ася и Тим собирают рюкзак в поход. Рюкзак становится всё тяжелее, лямки тянут плечи вниз.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force1_intro",
+   "who": "robik",
+   "text": "Что тянет вниз сильнее всего? Повесьте вещи на мой крючок, и я почувствую!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_guess",
+   "who": "robik",
+   "text": "Что сильнее всего потянет мой крючок вниз?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_opt_apple",
+   "who": "asya",
+   "text": "Ася: «Яблоко! Оно круглое и сочное, внутри много сока!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force1_opt_book",
+   "who": "tim",
+   "text": "Тим: «Книжка! В ней столько страниц!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force1_opt_car",
+   "who": "robik",
+   "text": "А может, машинка? Она же железная!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_c_empty",
+   "who": "robik",
+   "text": "Сначала повесьте на мой крючок пустой мешочек.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_m_empty",
+   "who": "robik",
+   "text": "Запомнил! Пустой мешочек.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_c_car",
+   "who": "robik",
+   "text": "Теперь положите в мешочек машинку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_m_car",
+   "who": "robik",
+   "text": "Запомнил! Машинка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_c_apple",
+   "who": "robik",
+   "text": "Достаньте машинку и положите яблоко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_m_apple",
+   "who": "robik",
+   "text": "Запомнил! Яблоко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_c_book",
+   "who": "robik",
+   "text": "А теперь вместо яблока — книжку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_m_book",
+   "who": "robik",
+   "text": "Запомнил! Книжка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_r_loud",
+   "who": "robik",
+   "text": "Ух, как тянет!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_r_mid",
+   "who": "robik",
+   "text": "Тянет понемножку…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_r_quiet",
+   "who": "robik",
+   "text": "Легко-легко…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_win_book",
+   "who": "robik",
+   "text": "Сильнее всего тянет книжка! Прав Тим. Вот какая тяжёлая!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_win_apple",
+   "who": "robik",
+   "text": "Сильнее всего тянет яблоко! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_win_car",
+   "who": "robik",
+   "text": "Сильнее всего тянет машинка? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Все вещи тянут крючок почти одинаково.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_game",
+   "who": "robik",
+   "text": "Я буду подъёмным краном! Соберите в мешочек груз, какой я попрошу, и повесьте на мой крючок.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_g_low",
+   "who": "robik",
+   "text": "Легковато! Добавьте что-нибудь в мешочек.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_g_high",
+   "who": "robik",
+   "text": "Тяжеловато! Выньте что-нибудь из мешочка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_g_done",
+   "who": "robik",
+   "text": "Все грузы подняты! Отличная работа, строители.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_z0",
+   "who": "robik",
+   "text": "Первый груз — лёгкий. Положите в мешочек что-нибудь лёгкое.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_zok0",
+   "who": "robik",
+   "text": "Лёгкий груз поднят!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_z1",
+   "who": "robik",
+   "text": "Второй груз — средний. Не лёгкий и не тяжёлый.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_zok1",
+   "who": "robik",
+   "text": "Средний груз поехал!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_z2",
+   "who": "robik",
+   "text": "А теперь — тяжёлый груз. Добавьте что-нибудь потяжелее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_zok2",
+   "who": "robik",
+   "text": "Ух! Тяжёлый груз поднят!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force1_sticker",
+   "who": "robik",
+   "text": "Мы узнали: тяжёлые вещи тянут вниз сильнее, чем лёгкие! Наклейка «Рюкзачок» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_narr",
+   "who": "narrator",
+   "text": "Зал силы. Ася растягивает резиночку для волос, а резиночка тянет пальцы обратно. Тим удивляется: она что, сильная?",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force2_intro",
+   "who": "robik",
+   "text": "Давайте проверим, как сильно тянет резиночка. Привяжите её к моему крючку!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_guess",
+   "who": "robik",
+   "text": "Когда резинка потянет мой крючок сильнее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_opt_twopalm",
+   "who": "asya",
+   "text": "Ася: «Когда растянем на две ладошки! Резинке тогда тяжело!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force2_opt_same",
+   "who": "tim",
+   "text": "Тим: «Всегда одинаково! Резинка-то одна и та же!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force2_opt_little",
+   "who": "robik",
+   "text": "А может, когда растянем чуть-чуть?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_c_loose",
+   "who": "robik",
+   "text": "Сначала не тяните. Резинка просто лежит.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_m_loose",
+   "who": "robik",
+   "text": "Запомнил! Не растянута.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_c_little",
+   "who": "robik",
+   "text": "Теперь растяните резинку чуть-чуть, на пальчик.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_m_little",
+   "who": "robik",
+   "text": "Запомнил! Чуть-чуть.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_c_palm",
+   "who": "robik",
+   "text": "А теперь растяните на одну ладошку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_m_palm",
+   "who": "robik",
+   "text": "Запомнил! На ладошку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_c_twopalm",
+   "who": "robik",
+   "text": "И последний раз — на две ладошки. Держите крепко!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_m_twopalm",
+   "who": "robik",
+   "text": "Запомнил! На две ладошки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_r_loud",
+   "who": "robik",
+   "text": "Ух, как сильно тянет!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_r_mid",
+   "who": "robik",
+   "text": "Тянет всё сильнее…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_r_quiet",
+   "who": "robik",
+   "text": "Тянет слабенько…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_win_twopalm",
+   "who": "robik",
+   "text": "Сильнее всего резинка тянет, когда её растянули на две ладошки! Права Ася.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_win_palm",
+   "who": "robik",
+   "text": "Сильнее всего резинка тянет на одной ладошке? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_win_little",
+   "who": "robik",
+   "text": "Сильнее всего резинка тянет чуть-чуть растянутая? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Прав Тим: резинка тянет почти одинаково, как ни растягивай.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_game",
+   "who": "robik",
+   "text": "Теперь растяните резиночку как раз так, как я попрошу. И подержите!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_g_low",
+   "who": "robik",
+   "text": "Слабовато! Растяните чуть дальше.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_g_high",
+   "who": "robik",
+   "text": "Слишком сильно! Отпустите чуть-чуть назад.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_g_done",
+   "who": "robik",
+   "text": "Все задания выполнены! Вы отлично чувствуете резиночку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_z0",
+   "who": "robik",
+   "text": "Сначала растяните резинку совсем чуть-чуть.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_zok0",
+   "who": "robik",
+   "text": "Чуть-чуть! Как раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_z1",
+   "who": "robik",
+   "text": "А теперь — посильнее, примерно на ладошку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_zok1",
+   "who": "robik",
+   "text": "Как раз посередине!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_z2",
+   "who": "robik",
+   "text": "А теперь — сильно! Растяните подальше и держите.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_zok2",
+   "who": "robik",
+   "text": "Ух, сильно! Ура!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force2_sticker",
+   "who": "robik",
+   "text": "Мы узнали: чем сильнее растянешь резинку, тем сильнее она тянет назад! Наклейка «Резиночка» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_narr",
+   "who": "narrator",
+   "text": "Зал силы. Тим катает кубики в коробочке, как на санках. По полу коробочка едет легко, а на ковре будто застревает.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force3_intro",
+   "who": "robik",
+   "text": "Где тянуть коробочку легче, а где труднее? Прицепите её к моему крючку, и я почувствую!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_guess",
+   "who": "robik",
+   "text": "Где мне придётся тянуть коробочку сильнее всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_opt_carpet",
+   "who": "tim",
+   "text": "Тим: «По ковру! Он мохнатый, коробочка цепляется!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force3_opt_table",
+   "who": "asya",
+   "text": "Ася: «По столу! Он твёрдый и большой!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "force3_opt_tray",
+   "who": "robik",
+   "text": "А может, по подносу?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_c_still",
+   "who": "robik",
+   "text": "Сначала прицепите коробочку и не тяните. Пусть постоит.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_m_still",
+   "who": "robik",
+   "text": "Запомнил! Стоит на месте.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_c_tray",
+   "who": "robik",
+   "text": "Теперь медленно тяните коробочку по подносу.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_m_tray",
+   "who": "robik",
+   "text": "Запомнил! Поднос.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_c_table",
+   "who": "robik",
+   "text": "А теперь — по столу. Так же медленно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_c_carpet",
+   "who": "robik",
+   "text": "И последний раз — по ковру.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_m_carpet",
+   "who": "robik",
+   "text": "Запомнил! Ковёр.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_r_loud",
+   "who": "robik",
+   "text": "Ух, тяжело тянуть!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_r_mid",
+   "who": "robik",
+   "text": "Едет, но с трудом…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_r_quiet",
+   "who": "robik",
+   "text": "Легко скользит…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_win_carpet",
+   "who": "robik",
+   "text": "Труднее всего тянуть по ковру! Прав Тим. Ворсинки цепляются!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_win_table",
+   "who": "robik",
+   "text": "Труднее всего тянуть по столу! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_win_tray",
+   "who": "robik",
+   "text": "Труднее всего тянуть по подносу? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Везде тянуть почти одинаково трудно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_game",
+   "who": "robik",
+   "text": "Коробочка поедет по трём дорожкам. Тяните её так ровно, чтобы стрелка не убегала из зелёной полосы!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_g_low",
+   "who": "robik",
+   "text": "Слабовато! Тяните чуть сильнее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_g_high",
+   "who": "robik",
+   "text": "Слишком сильно! Тяните помягче.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_g_done",
+   "who": "robik",
+   "text": "Все дорожки пройдены! Коробочка-санки довольна.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_z0",
+   "who": "robik",
+   "text": "Первая дорожка — гладкий поднос. Тяните тихонько и ровно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_zok0",
+   "who": "robik",
+   "text": "Ровненько! Коробочка доехала.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_z1",
+   "who": "robik",
+   "text": "Вторая дорожка — по столу.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_zok1",
+   "who": "robik",
+   "text": "Отлично! Ровная езда.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_z2",
+   "who": "robik",
+   "text": "И последняя — по ковру. Тут придётся потянуть сильнее!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_zok2",
+   "who": "robik",
+   "text": "Ура! Даже по ковру доехали!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "force3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: по гладкому тянуть легко, а по шершавому трудно! Наклейка «Санки» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_narr",
+   "who": "narrator",
+   "text": "Площадка. Робик строит гоночную трассу. Горку он сделал из доски и книжек, а машинка уже ждёт старта.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move1_intro",
+   "who": "robik",
+   "text": "Я хочу, чтобы машинка укатилась как можно дальше. Какую горку построить? Давайте проверим!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_guess",
+   "who": "robik",
+   "text": "С какой горки машинка укатится дальше всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_opt_high",
+   "who": "tim",
+   "text": "Тим: «С высокой! Она разгонится, как ракета!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move1_opt_same",
+   "who": "asya",
+   "text": "Ася: «Одинаково! Машинка-то одна и та же!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move1_opt_low",
+   "who": "robik",
+   "text": "А может, с низкой?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_c_start",
+   "who": "robik",
+   "text": "Сначала поставьте машинку прямо передо мной, у самой горки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_m_start",
+   "who": "robik",
+   "text": "Запомнил! У Робика.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_c_low",
+   "who": "robik",
+   "text": "Положите под горку одну книжку. Отпустите машинку и подождите, пока она остановится.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_m_low",
+   "who": "robik",
+   "text": "Запомнил! Одна книжка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_c_mid",
+   "who": "robik",
+   "text": "Теперь горка повыше, на двух книжках. Отпускайте!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_m_mid",
+   "who": "robik",
+   "text": "Запомнил! Две книжки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_c_high",
+   "who": "robik",
+   "text": "А теперь самая высокая горка, на трёх книжках. Поехали!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_m_high",
+   "who": "robik",
+   "text": "Запомнил! Три книжки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_r_loud",
+   "who": "robik",
+   "text": "Ого, как далеко укатилась!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_r_mid",
+   "who": "robik",
+   "text": "Укатилась подальше…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_r_quiet",
+   "who": "robik",
+   "text": "Близко-близко…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_win_high",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась с высокой горки! Прав Тим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_win_mid",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась со средней горки? Вот это открытие! Давайте прокатим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_win_low",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась с низкой горки? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Права Ася: машинка укатилась почти одинаково с любой горки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_game",
+   "who": "robik",
+   "text": "На моей трассе есть три парковки: близко, посередине и далеко. Поставьте машинку на нужную парковку!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_g_low",
+   "who": "robik",
+   "text": "Слишком близко! Отвезите машинку подальше.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_g_high",
+   "who": "robik",
+   "text": "Далековато! Подвезите машинку ближе ко мне.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_g_done",
+   "who": "robik",
+   "text": "Все машинки на парковках! Трасса готова к гонкам.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_z0",
+   "who": "robik",
+   "text": "Первая парковка совсем рядом со мной.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_zok0",
+   "who": "robik",
+   "text": "Припарковались! Близко.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_z1",
+   "who": "robik",
+   "text": "А теперь — парковка посередине дорожки.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_z2",
+   "who": "robik",
+   "text": "И последняя парковка — далеко-далеко, у финиша!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_zok2",
+   "who": "robik",
+   "text": "Ура, доехали до финиша!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move1_sticker",
+   "who": "robik",
+   "text": "Мы узнали: чем выше горка, тем сильнее машинка разгоняется и тем дальше катится! Наклейка «Машинка» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_narr",
+   "who": "narrator",
+   "text": "Площадка. На коврике нарисовано болото с кочками. Робик объявляет соревнование лягушат: кто как умеет прыгать.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move2_intro",
+   "who": "robik",
+   "text": "Ква! Сегодня вы лягушата! Давайте узнаем, как прыгнуть дальше всего. Я буду мерить!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_guess",
+   "who": "robik",
+   "text": "Как лягушонок прыгнет дальше всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_opt_swing",
+   "who": "asya",
+   "text": "Ася: «Со взмахом рук! Руки тянут меня вперёд!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move2_opt_oneleg",
+   "who": "tim",
+   "text": "Тим: «На одной ножке! Вся сила в одну ногу, как у кузнечика!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move2_opt_same",
+   "who": "robik",
+   "text": "А может, всё равно одинаково?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_c_line",
+   "who": "robik",
+   "text": "Сначала просто встаньте у черты, носочками к ней. Не прыгаем.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_m_line",
+   "who": "robik",
+   "text": "Запомнил! У черты.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_c_hands",
+   "who": "robik",
+   "text": "Спрячьте руки за спину. Прыгайте двумя ногами вперёд и замрите!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_m_hands",
+   "who": "robik",
+   "text": "Запомнил! Руки за спиной.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_c_swing",
+   "who": "robik",
+   "text": "Вернитесь к черте. Теперь махните руками вперёд и прыгайте двумя ногами!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_m_swing",
+   "who": "robik",
+   "text": "Запомнил! Взмах рук.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_c_oneleg",
+   "who": "robik",
+   "text": "И последний прыжок: на одной ножке. Приземляйтесь на обе ноги и замрите!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_m_oneleg",
+   "who": "robik",
+   "text": "Запомнил! Одна ножка.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_r_loud",
+   "who": "robik",
+   "text": "Ква! Вот это прыжок!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_r_mid",
+   "who": "robik",
+   "text": "Хороший прыжок…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_r_quiet",
+   "who": "robik",
+   "text": "Совсем рядом…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_win_swing",
+   "who": "robik",
+   "text": "Дальше всего прыжок со взмахом рук! Права Ася.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_win_oneleg",
+   "who": "robik",
+   "text": "Дальше всего прыжок на одной ножке! Прав Тим. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_win_hands",
+   "who": "robik",
+   "text": "Дальше всего прыжок с руками за спиной? Вот это открытие! Давайте попрыгаем ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_tie",
+   "who": "robik",
+   "text": "Почти одинаково! Все прыжки получились почти одной длины.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_game",
+   "who": "robik",
+   "text": "На болоте три кочки: у берега, посередине и далеко. Лягушонок, встань на нужную кочку и замри! Можно просто шагать.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_g_low",
+   "who": "robik",
+   "text": "Слишком близко! Отойдите подальше.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_g_high",
+   "who": "robik",
+   "text": "Далековато! Подойдите ближе ко мне.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_g_done",
+   "who": "robik",
+   "text": "Все кочки найдены! Вы настоящие лягушата.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_z0",
+   "who": "robik",
+   "text": "Первая кочка у самого берега, рядом со мной.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_zok0",
+   "who": "robik",
+   "text": "Ква! Лягушонок на кочке у берега.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_z1",
+   "who": "robik",
+   "text": "Теперь перебирайтесь на кочку посередине.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_zok1",
+   "who": "robik",
+   "text": "Есть! Кочка посередине.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_z2",
+   "who": "robik",
+   "text": "И последняя кочка — далеко-далеко, на том краю болота!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_zok2",
+   "who": "robik",
+   "text": "Ура, лягушонок перебрался через болото!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move2_sticker",
+   "who": "robik",
+   "text": "Мы узнали: если махнуть руками, прыжок получается дальше! Наклейка «Лягушонок» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_narr",
+   "who": "narrator",
+   "text": "Площадка. Робик хочет проложить для машинки новую дорожку. Есть гладкий пол, пушистый ковёр и мягкое полотенце.",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move3_intro",
+   "who": "robik",
+   "text": "По какой дорожке машинка уедет дальше всего? Горка будет одна и та же. Давайте проверим!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_guess",
+   "who": "robik",
+   "text": "По какой дорожке машинка укатится дальше всего?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_opt_floor",
+   "who": "tim",
+   "text": "Тим: «По гладкому полу! Там скользко, как на льду!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move3_opt_carpet",
+   "who": "asya",
+   "text": "Ася: «По ковру! Он мягкий, машинке по нему удобно ехать!»",
+   "engine": "qwen3"
+  },
+  {
+   "id": "move3_opt_towel",
+   "who": "robik",
+   "text": "А может, по полотенцу?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_c_floor",
+   "who": "robik",
+   "text": "Первая дорожка — гладкий пол. Отпустите машинку с горки!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_m_floor",
+   "who": "robik",
+   "text": "Запомнил! Гладкий пол.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_c_carpet",
+   "who": "robik",
+   "text": "Теперь постелите ковёр у горки. Отпускайте машинку!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_c_towel",
+   "who": "robik",
+   "text": "А теперь — мягкое полотенце. Поехали!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_r_mid",
+   "who": "robik",
+   "text": "Проехала немножко…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_r_quiet",
+   "who": "robik",
+   "text": "Застряла совсем близко…",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_win_floor",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась по гладкому полу! Прав Тим.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_win_carpet",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась по ковру! Права Ася. Вот это да!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_win_towel",
+   "who": "robik",
+   "text": "Дальше всего машинка укатилась по полотенцу? Вот это открытие! Давайте проверим ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_tie",
+   "who": "robik",
+   "text": "Почти одинаково! По всем дорожкам машинка проехала почти одинаково.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_game",
+   "who": "robik",
+   "text": "Я хочу увидеть друга! Подходите ко мне и отходите, пока не встанете как раз там, где нужно.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_g_low",
+   "who": "robik",
+   "text": "Слишком близко! Сделай шаг назад.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_g_high",
+   "who": "robik",
+   "text": "Далековато! Подойди ко мне поближе.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_g_done",
+   "who": "robik",
+   "text": "Я увидел всех друзей! Спасибо за прогулку.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_z0",
+   "who": "robik",
+   "text": "Подойди ко мне близко, чтобы можно было обняться!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_zok0",
+   "who": "robik",
+   "text": "Привет, друг! Ты совсем рядом.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_z1",
+   "who": "robik",
+   "text": "А теперь отойди подальше и помаши мне рукой!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_zok1",
+   "who": "robik",
+   "text": "Вижу тебя издалека!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_z2",
+   "who": "robik",
+   "text": "И последнее: встань не близко и не далеко, посередине.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_zok2",
+   "who": "robik",
+   "text": "Как раз посередине! Ура!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "move3_sticker",
+   "who": "robik",
+   "text": "Мы узнали: по гладкой дорожке машинка катится далеко, а мягкая и пушистая её тормозит! Наклейка «Дорожка» — в альбом группы.",
+   "engine": "qwen3",
+   "fx": "robotC"
   }
  ]
 }

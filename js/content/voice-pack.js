@@ -2213,6 +2213,2476 @@ RL.voicePack = {
    "id": "weather3_sticker",
    "fx": "robotC",
    "gain": 0.6
+  },
+  "теплица робик поливает грядку но одни ростки любят кислый полив а другие спокойный как вода как узнать какой полив кислый": {
+   "file": "audio/vo/acid1_narr.mp3",
+   "who": "narrator",
+   "id": "acid1_narr",
+   "gain": 0.6
+  },
+  "у меня есть кислинка метр чем меньше число тем кислее около семи спокойно как вода а больше уже мыльное давайте проверим": {
+   "file": "audio/vo/acid1_intro.mp3",
+   "who": "robik",
+   "id": "acid1_intro",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "в каком стаканчике кислее всего": {
+   "file": "audio/vo/acid1_guess.mp3",
+   "who": "robik",
+   "id": "acid1_guess",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "яблочный сок зеленые яблоки такие кислые аж морщусь": {
+   "file": "audio/vo/acid1_opt_apple.mp3",
+   "who": "asya",
+   "id": "acid1_opt_apple",
+   "gain": 1.0
+  },
+  "лимонный лимон кислее всех на свете": {
+   "file": "audio/vo/acid1_opt_lemon.mp3",
+   "who": "tim",
+   "id": "acid1_opt_lemon",
+   "gain": 0.65
+  },
+  "а может мыльная вода": {
+   "file": "audio/vo/acid1_opt_soap.mp3",
+   "who": "robik",
+   "id": "acid1_opt_soap",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "сначала опустите меня в чистую воду": {
+   "file": "audio/vo/acid1_c_water.mp3",
+   "who": "robik",
+   "id": "acid1_c_water",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "теперь в лимонный сок": {
+   "file": "audio/vo/acid1_c_lemon.mp3",
+   "who": "robik",
+   "id": "acid1_c_lemon",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "запомнил лимонный сок": {
+   "file": "audio/vo/acid1_m_lemon.mp3",
+   "who": "robik",
+   "id": "acid1_m_lemon",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "промойте меня водой а теперь в мыльную воду": {
+   "file": "audio/vo/acid1_c_soap.mp3",
+   "who": "robik",
+   "id": "acid1_c_soap",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "запомнил мыльная вода": {
+   "file": "audio/vo/acid1_m_soap.mp3",
+   "who": "robik",
+   "id": "acid1_m_soap",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "снова промойте и последний яблочный сок": {
+   "file": "audio/vo/acid1_c_apple.mp3",
+   "who": "robik",
+   "id": "acid1_c_apple",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "запомнил яблочный сок": {
+   "file": "audio/vo/acid1_m_apple.mp3",
+   "who": "robik",
+   "id": "acid1_m_apple",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "ой мыльное": {
+   "file": "audio/vo/acid1_r_loud.mp3",
+   "who": "robik",
+   "id": "acid1_r_loud",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "спокойно как вода": {
+   "file": "audio/vo/acid1_r_mid.mp3",
+   "who": "robik",
+   "id": "acid1_r_mid",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "ой кисло": {
+   "file": "audio/vo/acid1_r_quiet.mp3",
+   "who": "robik",
+   "id": "acid1_r_quiet",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "кислее всего лимонный сок прав тим у него самое маленькое число": {
+   "file": "audio/vo/acid1_win_lemon.mp3",
+   "who": "robik",
+   "id": "acid1_win_lemon",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "кислее всего яблочный сок права ася вот это да": {
+   "file": "audio/vo/acid1_win_apple.mp3",
+   "who": "robik",
+   "id": "acid1_win_apple",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "кислее всего мыльная вода вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/acid1_win_soap.mp3",
+   "who": "robik",
+   "id": "acid1_win_soap",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "почти одинаково лимонный и яблочный сок почти одинаково кислые": {
+   "file": "audio/vo/acid1_tie.mp3",
+   "who": "robik",
+   "id": "acid1_tie",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "каждый росток просит свой полив помогите найти стаканчик с нужной кислинкой": {
+   "file": "audio/vo/acid1_game.mp3",
+   "who": "robik",
+   "id": "acid1_game",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "слишком кисло попробуйте другой стаканчик": {
+   "file": "audio/vo/acid1_g_low.mp3",
+   "who": "robik",
+   "id": "acid1_g_low",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "слишком мыльно попробуйте другой": {
+   "file": "audio/vo/acid1_g_high.mp3",
+   "who": "robik",
+   "id": "acid1_g_high",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "все ростки политы грядка зацвела": {
+   "file": "audio/vo/acid1_g_done.mp3",
+   "who": "robik",
+   "id": "acid1_g_done",
+   "fx": "robotC",
+   "gain": 0.96
+  },
+  "этот росток любит кислое опустите меня в кислый стаканчик": {
+   "file": "audio/vo/acid1_z0.mp3",
+   "who": "robik",
+   "id": "acid1_z0",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "кисленько росток доволен": {
+   "file": "audio/vo/acid1_zok0.mp3",
+   "who": "robik",
+   "id": "acid1_zok0",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "а этот любит спокойный полив как вода": {
+   "file": "audio/vo/acid1_z1.mp3",
+   "who": "robik",
+   "id": "acid1_z1",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "спокойно как вода росток пьет": {
+   "file": "audio/vo/acid1_zok1.mp3",
+   "who": "robik",
+   "id": "acid1_zok1",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "а этот росток хитрый найдите мыльный стаканчик": {
+   "file": "audio/vo/acid1_z2.mp3",
+   "who": "robik",
+   "id": "acid1_z2",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "нашли мыльный ура": {
+   "file": "audio/vo/acid1_zok2.mp3",
+   "who": "robik",
+   "id": "acid1_zok2",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "мы узнали соки бывают кислыми вода спокойная а мыльная вода совсем другая наклейка лимончик в альбом группы": {
+   "file": "audio/vo/acid1_sticker.mp3",
+   "who": "robik",
+   "id": "acid1_sticker",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "теплица робик пьет чай с друзьями вдруг в одной чашке чай стал светлым а в другой темным чай как будто превращается": {
+   "file": "audio/vo/acid2_narr.mp3",
+   "who": "narrator",
+   "id": "acid2_narr",
+   "gain": 0.67
+  },
+  "чай хамелеон давайте узнаем что с ним случилось мой кислинка метр поможет": {
+   "file": "audio/vo/acid2_intro.mp3",
+   "who": "robik",
+   "id": "acid2_intro",
+   "fx": "robotC",
+   "gain": 0.77
+  },
+  "какой чай окажется кислее всего": {
+   "file": "audio/vo/acid2_guess.mp3",
+   "who": "robik",
+   "id": "acid2_guess",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "с лимоном лимон же кислый мы проверяли": {
+   "file": "audio/vo/acid2_opt_lemon.mp3",
+   "who": "asya",
+   "id": "acid2_opt_lemon",
+   "gain": 0.91
+  },
+  "с содой чай стал совсем темный значит самый кислый": {
+   "file": "audio/vo/acid2_opt_soda.mp3",
+   "who": "tim",
+   "id": "acid2_opt_soda",
+   "gain": 0.79
+  },
+  "а может с сахаром": {
+   "file": "audio/vo/acid2_opt_sugar.mp3",
+   "who": "robik",
+   "id": "acid2_opt_sugar",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "сначала опустите меня в простой чай": {
+   "file": "audio/vo/acid2_c_tea.mp3",
+   "who": "robik",
+   "id": "acid2_c_tea",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "запомнил чай": {
+   "file": "audio/vo/acid2_m_tea.mp3",
+   "who": "robik",
+   "id": "acid2_m_tea",
+   "fx": "robotC",
+   "gain": 0.89
+  },
+  "теперь в чай с лимоном смотрите какой он светлый": {
+   "file": "audio/vo/acid2_c_lemon.mp3",
+   "who": "robik",
+   "id": "acid2_c_lemon",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "запомнил с лимоном": {
+   "file": "audio/vo/acid2_m_lemon.mp3",
+   "who": "robik",
+   "id": "acid2_m_lemon",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "промойте меня а теперь в чай с содой какой он темный": {
+   "file": "audio/vo/acid2_c_soda.mp3",
+   "who": "robik",
+   "id": "acid2_c_soda",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "запомнил с содой": {
+   "file": "audio/vo/acid2_m_soda.mp3",
+   "who": "robik",
+   "id": "acid2_m_soda",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "снова промойте и последний чай с сахаром": {
+   "file": "audio/vo/acid2_c_sugar.mp3",
+   "who": "robik",
+   "id": "acid2_c_sugar",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "запомнил с сахаром": {
+   "file": "audio/vo/acid2_m_sugar.mp3",
+   "who": "robik",
+   "id": "acid2_m_sugar",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "спокойно почти как вода": {
+   "file": "audio/vo/acid2_r_mid.mp3",
+   "who": "robik",
+   "id": "acid2_r_mid",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "кислее всего чай с лимоном права ася лимон добавил кислинки": {
+   "file": "audio/vo/acid2_win_lemon.mp3",
+   "who": "robik",
+   "id": "acid2_win_lemon",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "кислее всего чай с содой прав тим вот это да": {
+   "file": "audio/vo/acid2_win_soda.mp3",
+   "who": "robik",
+   "id": "acid2_win_soda",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "кислее всего чай с сахаром вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/acid2_win_sugar.mp3",
+   "who": "robik",
+   "id": "acid2_win_sugar",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "почти одинаково все стаканчики чая почти одинаково кислые": {
+   "file": "audio/vo/acid2_tie.mp3",
+   "who": "robik",
+   "id": "acid2_tie",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "я загадаю чай а вы найдите стаканчик подскажите куда меня опустить": {
+   "file": "audio/vo/acid2_game.mp3",
+   "who": "robik",
+   "id": "acid2_game",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "все загадки отгаданы чай хамелеон больше не прячется": {
+   "file": "audio/vo/acid2_g_done.mp3",
+   "who": "robik",
+   "id": "acid2_g_done",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "найдите самый кислый чай": {
+   "file": "audio/vo/acid2_z0.mp3",
+   "who": "robik",
+   "id": "acid2_z0",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "кисленько это чай с лимоном": {
+   "file": "audio/vo/acid2_zok0.mp3",
+   "who": "robik",
+   "id": "acid2_zok0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "а теперь простой чай почти как вода": {
+   "file": "audio/vo/acid2_z1.mp3",
+   "who": "robik",
+   "id": "acid2_z1",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "нашли простой чай": {
+   "file": "audio/vo/acid2_zok1.mp3",
+   "who": "robik",
+   "id": "acid2_zok1",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "и последняя загадка найдите темный мыльный чай": {
+   "file": "audio/vo/acid2_z2.mp3",
+   "who": "robik",
+   "id": "acid2_z2",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "ура это чай с содой": {
+   "file": "audio/vo/acid2_zok2.mp3",
+   "who": "robik",
+   "id": "acid2_zok2",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "мы узнали лимон делает чай кислее и светлее а сода мыльным и темным наклейка чайничек в альбом группы": {
+   "file": "audio/vo/acid2_sticker.mp3",
+   "who": "robik",
+   "id": "acid2_sticker",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "теплица робик оставил молоко на окне а утром оно стало густым и кисленьким робик удивился молоко превратилось": {
+   "file": "audio/vo/acid3_narr.mp3",
+   "who": "narrator",
+   "id": "acid3_narr",
+   "gain": 0.64
+  },
+  "кефир йогурт и ряженка тоже сделаны из молока какой из них кислее всех давайте проверим": {
+   "file": "audio/vo/acid3_intro.mp3",
+   "who": "robik",
+   "id": "acid3_intro",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "что окажется кислее всего": {
+   "file": "audio/vo/acid3_guess.mp3",
+   "who": "robik",
+   "id": "acid3_guess",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "йогурт он густой в нем кислинки больше всего": {
+   "file": "audio/vo/acid3_opt_yogurt.mp3",
+   "who": "asya",
+   "id": "acid3_opt_yogurt",
+   "gain": 0.88
+  },
+  "кефир он пахнет кисленько": {
+   "file": "audio/vo/acid3_opt_kefir.mp3",
+   "who": "tim",
+   "id": "acid3_opt_kefir",
+   "gain": 0.65
+  },
+  "а может ряженка": {
+   "file": "audio/vo/acid3_opt_ryazhenka.mp3",
+   "who": "robik",
+   "id": "acid3_opt_ryazhenka",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "сначала опустите меня в молоко": {
+   "file": "audio/vo/acid3_c_milk.mp3",
+   "who": "robik",
+   "id": "acid3_c_milk",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "запомнил молоко": {
+   "file": "audio/vo/acid3_m_milk.mp3",
+   "who": "robik",
+   "id": "acid3_m_milk",
+   "fx": "robotC",
+   "gain": 0.56
+  },
+  "промойте меня теперь в кефир": {
+   "file": "audio/vo/acid3_c_kefir.mp3",
+   "who": "robik",
+   "id": "acid3_c_kefir",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "запомнил кефир": {
+   "file": "audio/vo/acid3_m_kefir.mp3",
+   "who": "robik",
+   "id": "acid3_m_kefir",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "снова промойте а теперь в йогурт": {
+   "file": "audio/vo/acid3_c_yogurt.mp3",
+   "who": "robik",
+   "id": "acid3_c_yogurt",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "запомнил йогурт": {
+   "file": "audio/vo/acid3_m_yogurt.mp3",
+   "who": "robik",
+   "id": "acid3_m_yogurt",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "и последняя ряженка": {
+   "file": "audio/vo/acid3_c_ryazhenka.mp3",
+   "who": "robik",
+   "id": "acid3_c_ryazhenka",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "запомнил ряженка": {
+   "file": "audio/vo/acid3_m_ryazhenka.mp3",
+   "who": "robik",
+   "id": "acid3_m_ryazhenka",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "кисленько": {
+   "file": "audio/vo/acid3_r_quiet.mp3",
+   "who": "robik",
+   "id": "acid3_r_quiet",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "кислее всего кефир прав тим нос не обманул": {
+   "file": "audio/vo/acid3_win_kefir.mp3",
+   "who": "robik",
+   "id": "acid3_win_kefir",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "кислее всего йогурт права ася вот это да": {
+   "file": "audio/vo/acid3_win_yogurt.mp3",
+   "who": "robik",
+   "id": "acid3_win_yogurt",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "кислее всего ряженка вот это открытие": {
+   "file": "audio/vo/acid3_win_ryazhenka.mp3",
+   "who": "robik",
+   "id": "acid3_win_ryazhenka",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "почти одинаково кефир йогурт и ряженка почти одинаково кислые": {
+   "file": "audio/vo/acid3_tie.mp3",
+   "who": "robik",
+   "id": "acid3_tie",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "ой я перепутал стаканчики помогите найти нужный по кислинке": {
+   "file": "audio/vo/acid3_game.mp3",
+   "who": "robik",
+   "id": "acid3_game",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "кисловато попробуйте другой стаканчик": {
+   "file": "audio/vo/acid3_g_low.mp3",
+   "who": "robik",
+   "id": "acid3_g_low",
+   "fx": "robotC",
+   "gain": 0.95
+  },
+  "не такой кислый попробуйте другой": {
+   "file": "audio/vo/acid3_g_high.mp3",
+   "who": "robik",
+   "id": "acid3_g_high",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "все стаканчики нашлись молочная загадка разгадана": {
+   "file": "audio/vo/acid3_g_done.mp3",
+   "who": "robik",
+   "id": "acid3_g_done",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "найдите самый кислый стаканчик": {
+   "file": "audio/vo/acid3_z0.mp3",
+   "who": "robik",
+   "id": "acid3_z0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "нашли здесь кислее всех": {
+   "file": "audio/vo/acid3_zok0.mp3",
+   "who": "robik",
+   "id": "acid3_zok0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "а теперь найдите молоко оно почти как вода": {
+   "file": "audio/vo/acid3_z1.mp3",
+   "who": "robik",
+   "id": "acid3_z1",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "точно это молоко": {
+   "file": "audio/vo/acid3_zok1.mp3",
+   "who": "robik",
+   "id": "acid3_zok1",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "и последняя загадка где ряженка": {
+   "file": "audio/vo/acid3_z2.mp3",
+   "who": "robik",
+   "id": "acid3_z2",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "ура вот она ряженка": {
+   "file": "audio/vo/acid3_zok2.mp3",
+   "who": "robik",
+   "id": "acid3_zok2",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "мы узнали из молока получаются кефир йогурт и ряженка и они кислее молока наклейка молочко в альбом группы": {
+   "file": "audio/vo/acid3_sticker.mp3",
+   "who": "robik",
+   "id": "acid3_sticker",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "дом здоровья ася приложила ладошку к груди и услышала тук тук тук тук кто там стучит": {
+   "file": "audio/vo/body1_narr.mp3",
+   "who": "narrator",
+   "id": "body1_narr",
+   "gain": 0.6
+  },
+  "это стучит сердечко оно работает все время давайте узнаем когда оно стучит быстрее": {
+   "file": "audio/vo/body1_intro.mp3",
+   "who": "robik",
+   "id": "body1_intro",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "когда сердечко застучит быстрее всего": {
+   "file": "audio/vo/body1_guess.mp3",
+   "who": "robik",
+   "id": "body1_guess",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "после прыжков когда я бегаю сердечко прямо прыгает": {
+   "file": "audio/vo/body1_opt_jumps.mp3",
+   "who": "asya",
+   "id": "body1_opt_jumps",
+   "gain": 0.68
+  },
+  "всегда одинаково сердечко как часики тикает ровно": {
+   "file": "audio/vo/body1_opt_same.mp3",
+   "who": "tim",
+   "id": "body1_opt_same",
+   "gain": 0.7
+  },
+  "а может после отдыха": {
+   "file": "audio/vo/body1_opt_after.mp3",
+   "who": "robik",
+   "id": "body1_opt_after",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "сначала посидим спокойно наденьте меня на пальчик и не шевелитесь": {
+   "file": "audio/vo/body1_c_rest.mp3",
+   "who": "robik",
+   "id": "body1_c_rest",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "запомнил покой": {
+   "file": "audio/vo/body1_m_rest.mp3",
+   "who": "robik",
+   "id": "body1_m_rest",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "теперь снимите клипсу и сделайте десять прыжков считаем вместе потом сразу садитесь и надевайте меня": {
+   "file": "audio/vo/body1_c_jumps.mp3",
+   "who": "robik",
+   "id": "body1_c_jumps",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "запомнил после прыжков": {
+   "file": "audio/vo/body1_m_jumps.mp3",
+   "who": "robik",
+   "id": "body1_m_jumps",
+   "fx": "robotC",
+   "gain": 0.92
+  },
+  "а теперь отдохнем целую минутку сидим тихо и дышим медленно": {
+   "file": "audio/vo/body1_c_after.mp3",
+   "who": "robik",
+   "id": "body1_c_after",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "запомнил после отдыха": {
+   "file": "audio/vo/body1_m_after.mp3",
+   "who": "robik",
+   "id": "body1_m_after",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "ого как быстро стучит": {
+   "file": "audio/vo/body1_r_loud.mp3",
+   "who": "robik",
+   "id": "body1_r_loud",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "стучит бодренько": {
+   "file": "audio/vo/body1_r_mid.mp3",
+   "who": "robik",
+   "id": "body1_r_mid",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "тук тук спокойно": {
+   "file": "audio/vo/body1_r_quiet.mp3",
+   "who": "robik",
+   "id": "body1_r_quiet",
+   "fx": "robotC",
+   "gain": 0.83
+  },
+  "быстрее всего сердечко стучит после прыжков права ася": {
+   "file": "audio/vo/body1_win_jumps.mp3",
+   "who": "robik",
+   "id": "body1_win_jumps",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "быстрее всего стучит после отдыха вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/body1_win_after.mp3",
+   "who": "robik",
+   "id": "body1_win_after",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "почти одинаково прав тим сердечко стучало почти ровно": {
+   "file": "audio/vo/body1_tie.mp3",
+   "who": "robik",
+   "id": "body1_tie",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "робик тоже хочет делать зарядку помогите то разгоним сердечко то успокоим": {
+   "file": "audio/vo/body1_game.mp3",
+   "who": "robik",
+   "id": "body1_game",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "совсем спокойно можно чуть подвигаться": {
+   "file": "audio/vo/body1_g_low.mp3",
+   "who": "robik",
+   "id": "body1_g_low",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "быстро стучит посидим и подышим": {
+   "file": "audio/vo/body1_g_high.mp3",
+   "who": "robik",
+   "id": "body1_g_high",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "зарядка окончена сердечко сильное и отдохнувшее": {
+   "file": "audio/vo/body1_g_done.mp3",
+   "who": "robik",
+   "id": "body1_g_done",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "сначала посидим спокойно дышим медленно": {
+   "file": "audio/vo/body1_z0.mp3",
+   "who": "robik",
+   "id": "body1_z0",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "спокойно сердечко отдыхает": {
+   "file": "audio/vo/body1_zok0.mp3",
+   "who": "robik",
+   "id": "body1_zok0",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "а теперь зарядка немножко попрыгайте и сразу садитесь": {
+   "file": "audio/vo/body1_z1.mp3",
+   "who": "robik",
+   "id": "body1_z1",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "бодро сердечко разогналось": {
+   "file": "audio/vo/body1_zok1.mp3",
+   "who": "robik",
+   "id": "body1_zok1",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "а теперь успокоим сердечко сидим тихо и дышим медленно медленно": {
+   "file": "audio/vo/body1_z2.mp3",
+   "who": "robik",
+   "id": "body1_z2",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "успокоилось молодцы": {
+   "file": "audio/vo/body1_zok2.mp3",
+   "who": "robik",
+   "id": "body1_zok2",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "мы узнали когда мы двигаемся сердечко стучит быстрее а когда отдыхаем успокаивается наклейка сердечко в альбом группы": {
+   "file": "audio/vo/body1_sticker.mp3",
+   "who": "robik",
+   "id": "body1_sticker",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "дом здоровья тим пришел с прогулки и у него замерзли ручки ася говорит потри ладошки и станет тепло": {
+   "file": "audio/vo/body2_narr.mp3",
+   "who": "narrator",
+   "id": "body2_narr",
+   "gain": 0.62
+  },
+  "правда ли ладошки греются если их потереть давайте проверим я буду мерить": {
+   "file": "audio/vo/body2_intro.mp3",
+   "who": "robik",
+   "id": "body2_intro",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "когда ладошки окажутся теплее всего": {
+   "file": "audio/vo/body2_guess.mp3",
+   "who": "robik",
+   "id": "body2_guess",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "после растирания я тер и ручки согрелись": {
+   "file": "audio/vo/body2_opt_rubbed.mp3",
+   "who": "tim",
+   "id": "body2_opt_rubbed",
+   "gain": 0.67
+  },
+  "как есть ладошки всегда теплые тереть не нужно": {
+   "file": "audio/vo/body2_opt_palm.mp3",
+   "who": "asya",
+   "id": "body2_opt_palm",
+   "gain": 0.89
+  },
+  "а может после холодного стаканчика": {
+   "file": "audio/vo/body2_opt_cold.mp3",
+   "who": "robik",
+   "id": "body2_opt_cold",
+   "fx": "robotC",
+   "gain": 0.77
+  },
+  "сначала послушаем воздух в комнате меня пока никто не держит": {
+   "file": "audio/vo/body2_c_air.mp3",
+   "who": "robik",
+   "id": "body2_c_air",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "теперь зажмите меня в ладошках ничего не делаем просто держим": {
+   "file": "audio/vo/body2_c_palm.mp3",
+   "who": "robik",
+   "id": "body2_c_palm",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "положите меня на стол потрите ладошки десять раз и снова зажмите меня": {
+   "file": "audio/vo/body2_c_rubbed.mp3",
+   "who": "robik",
+   "id": "body2_c_rubbed",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "запомнил растерли": {
+   "file": "audio/vo/body2_m_rubbed.mp3",
+   "who": "robik",
+   "id": "body2_m_rubbed",
+   "fx": "robotC",
+   "gain": 0.97
+  },
+  "а теперь коснитесь холодного стаканчика чуть чуть и сразу зажмите меня": {
+   "file": "audio/vo/body2_c_cold.mp3",
+   "who": "robik",
+   "id": "body2_c_cold",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "запомнил после льда": {
+   "file": "audio/vo/body2_m_cold.mp3",
+   "who": "robik",
+   "id": "body2_m_cold",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "ой теплеет": {
+   "file": "audio/vo/body2_r_rising.mp3",
+   "who": "robik",
+   "id": "body2_r_rising",
+   "fx": "robotC",
+   "gain": 0.55
+  },
+  "теплее всего ладошки после растирания прав тим": {
+   "file": "audio/vo/body2_win_rubbed.mp3",
+   "who": "robik",
+   "id": "body2_win_rubbed",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "теплее всего ладошки как есть права ася вот это да": {
+   "file": "audio/vo/body2_win_palm.mp3",
+   "who": "robik",
+   "id": "body2_win_palm",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "теплее всего после холодного стаканчика вот это открытие давайте подумаем что случилось": {
+   "file": "audio/vo/body2_win_cold.mp3",
+   "who": "robik",
+   "id": "body2_win_cold",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "почти одинаково ладошки были почти одной температуры": {
+   "file": "audio/vo/body2_tie.mp3",
+   "who": "robik",
+   "id": "body2_tie",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "робик замерз согрейте меня ладошками а потом попробуем остудить": {
+   "file": "audio/vo/body2_game.mp3",
+   "who": "robik",
+   "id": "body2_game",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "холодно подержите меня в ладошках": {
+   "file": "audio/vo/body2_g_low.mp3",
+   "who": "robik",
+   "id": "body2_g_low",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "теплее чем нужно положите меня на стол": {
+   "file": "audio/vo/body2_g_high.mp3",
+   "who": "robik",
+   "id": "body2_g_high",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "робик согрелся и остыл ладошки отлично работают": {
+   "file": "audio/vo/body2_g_done.mp3",
+   "who": "robik",
+   "id": "body2_g_done",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "потрите ладошки и крепко зажмите меня согрейте": {
+   "file": "audio/vo/body2_z0.mp3",
+   "who": "robik",
+   "id": "body2_z0",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "тепло спасибо ладошки грелки": {
+   "file": "audio/vo/body2_zok0.mp3",
+   "who": "robik",
+   "id": "body2_zok0",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "ой жарковато положите меня на стол и подождите": {
+   "file": "audio/vo/body2_z1.mp3",
+   "who": "robik",
+   "id": "body2_z1",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "остыл как в комнате": {
+   "file": "audio/vo/body2_zok1.mp3",
+   "who": "robik",
+   "id": "body2_zok1",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "а теперь снова согрейте меня просто подержите в ладошках": {
+   "file": "audio/vo/body2_z2.mp3",
+   "who": "robik",
+   "id": "body2_z2",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "ура мне тепло и уютно": {
+   "file": "audio/vo/body2_zok2.mp3",
+   "who": "robik",
+   "id": "body2_zok2",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "мы узнали ладошки теплые а если их потереть становятся еще теплее наклейка ладошка в альбом группы": {
+   "file": "audio/vo/body2_sticker.mp3",
+   "who": "robik",
+   "id": "body2_sticker",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "дом здоровья вечером мама поет тиму колыбельную и он засыпает а на празднике все пляшут под веселую музыку": {
+   "file": "audio/vo/body3_narr.mp3",
+   "who": "narrator",
+   "id": "body3_narr",
+   "gain": 0.57
+  },
+  "интересно а сердечко слышит музыку давайте проверим как оно стучит под разные песенки": {
+   "file": "audio/vo/body3_intro.mp3",
+   "who": "robik",
+   "id": "body3_intro",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "под какую песенку сердечко застучит медленнее всего": {
+   "file": "audio/vo/body3_guess.mp3",
+   "who": "robik",
+   "id": "body3_guess",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "под колыбельную под нее даже сердечко засыпает": {
+   "file": "audio/vo/body3_opt_lullaby.mp3",
+   "who": "asya",
+   "id": "body3_opt_lullaby",
+   "gain": 1.0
+  },
+  "одинаково сердечко внутри оно музыку не слышит": {
+   "file": "audio/vo/body3_opt_same.mp3",
+   "who": "tim",
+   "id": "body3_opt_same",
+   "gain": 0.77
+  },
+  "а может под веселый танец": {
+   "file": "audio/vo/body3_opt_dance.mp3",
+   "who": "robik",
+   "id": "body3_opt_dance",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "сначала просто посидим тихо наденьте меня на пальчик": {
+   "file": "audio/vo/body3_c_sit.mp3",
+   "who": "robik",
+   "id": "body3_c_sit",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "запомнил сидим": {
+   "file": "audio/vo/body3_m_sit.mp3",
+   "who": "robik",
+   "id": "body3_m_sit",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "включите колыбельную медленно покачиваемся и дышим тихо тихо": {
+   "file": "audio/vo/body3_c_lullaby.mp3",
+   "who": "robik",
+   "id": "body3_c_lullaby",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "запомнил колыбельная": {
+   "file": "audio/vo/body3_m_lullaby.mp3",
+   "who": "robik",
+   "id": "body3_m_lullaby",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "а теперь снимите клипсу и потанцуйте под веселую песенку потом сразу садитесь и надевайте меня": {
+   "file": "audio/vo/body3_c_dance.mp3",
+   "who": "robik",
+   "id": "body3_c_dance",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "запомнил танец": {
+   "file": "audio/vo/body3_m_dance.mp3",
+   "who": "robik",
+   "id": "body3_m_dance",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "тук тук тихонько": {
+   "file": "audio/vo/body3_r_quiet.mp3",
+   "who": "robik",
+   "id": "body3_r_quiet",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "медленнее всего сердечко стучит под колыбельную права ася": {
+   "file": "audio/vo/body3_win_lullaby.mp3",
+   "who": "robik",
+   "id": "body3_win_lullaby",
+   "fx": "robotC",
+   "gain": 0.55
+  },
+  "медленнее всего стучит после танца вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/body3_win_dance.mp3",
+   "who": "robik",
+   "id": "body3_win_dance",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "почти одинаково прав тим под обе песенки сердечко стучало почти ровно": {
+   "file": "audio/vo/body3_tie.mp3",
+   "who": "robik",
+   "id": "body3_tie",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "робик будет заказывать как стучать сердечку а вы помогайте музыкой и движениями": {
+   "file": "audio/vo/body3_game.mp3",
+   "who": "robik",
+   "id": "body3_game",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "совсем медленно можно чуть подвигаться": {
+   "file": "audio/vo/body3_g_low.mp3",
+   "who": "robik",
+   "id": "body3_g_low",
+   "fx": "robotC",
+   "gain": 0.87
+  },
+  "быстро стучит посидим и подышим под колыбельную": {
+   "file": "audio/vo/body3_g_high.mp3",
+   "who": "robik",
+   "id": "body3_g_high",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "все заказы выполнены теперь вы умеете помогать своему сердечку": {
+   "file": "audio/vo/body3_g_done.mp3",
+   "who": "robik",
+   "id": "body3_g_done",
+   "fx": "robotC",
+   "gain": 0.77
+  },
+  "первый заказ быстро немножко потанцуйте и сразу садитесь": {
+   "file": "audio/vo/body3_z0.mp3",
+   "who": "robik",
+   "id": "body3_z0",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "быстро вот это танец": {
+   "file": "audio/vo/body3_zok0.mp3",
+   "who": "robik",
+   "id": "body3_zok0",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "второй заказ медленно включаем колыбельную и покачиваемся": {
+   "file": "audio/vo/body3_z1.mp3",
+   "who": "robik",
+   "id": "body3_z1",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "медленно сердечко отдыхает": {
+   "file": "audio/vo/body3_zok1.mp3",
+   "who": "robik",
+   "id": "body3_zok1",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "и последний заказ как обычно просто посидите и послушайте тишину": {
+   "file": "audio/vo/body3_z2.mp3",
+   "who": "robik",
+   "id": "body3_z2",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "как обычно ура все заказы готовы": {
+   "file": "audio/vo/body3_zok2.mp3",
+   "who": "robik",
+   "id": "body3_zok2",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "мы узнали под тихую песенку сердечко отдыхает а в веселом танце стучит быстрее наклейка нотка в альбом группы": {
+   "file": "audio/vo/body3_sticker.mp3",
+   "who": "robik",
+   "id": "body3_sticker",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "зал силы ася и тим собирают рюкзак в поход рюкзак становится все тяжелее лямки тянут плечи вниз": {
+   "file": "audio/vo/force1_narr.mp3",
+   "who": "narrator",
+   "id": "force1_narr",
+   "gain": 0.66
+  },
+  "что тянет вниз сильнее всего повесьте вещи на мой крючок и я почувствую": {
+   "file": "audio/vo/force1_intro.mp3",
+   "who": "robik",
+   "id": "force1_intro",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "что сильнее всего потянет мой крючок вниз": {
+   "file": "audio/vo/force1_guess.mp3",
+   "who": "robik",
+   "id": "force1_guess",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "яблоко оно круглое и сочное внутри много сока": {
+   "file": "audio/vo/force1_opt_apple.mp3",
+   "who": "asya",
+   "id": "force1_opt_apple",
+   "gain": 1.0
+  },
+  "книжка в ней столько страниц": {
+   "file": "audio/vo/force1_opt_book.mp3",
+   "who": "tim",
+   "id": "force1_opt_book",
+   "gain": 0.76
+  },
+  "а может машинка она же железная": {
+   "file": "audio/vo/force1_opt_car.mp3",
+   "who": "robik",
+   "id": "force1_opt_car",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "сначала повесьте на мой крючок пустой мешочек": {
+   "file": "audio/vo/force1_c_empty.mp3",
+   "who": "robik",
+   "id": "force1_c_empty",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "запомнил пустой мешочек": {
+   "file": "audio/vo/force1_m_empty.mp3",
+   "who": "robik",
+   "id": "force1_m_empty",
+   "fx": "robotC",
+   "gain": 0.95
+  },
+  "теперь положите в мешочек машинку": {
+   "file": "audio/vo/force1_c_car.mp3",
+   "who": "robik",
+   "id": "force1_c_car",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "запомнил машинка": {
+   "file": "audio/vo/force1_m_car.mp3",
+   "who": "robik",
+   "id": "force1_m_car",
+   "fx": "robotC",
+   "gain": 0.86
+  },
+  "достаньте машинку и положите яблоко": {
+   "file": "audio/vo/force1_c_apple.mp3",
+   "who": "robik",
+   "id": "force1_c_apple",
+   "fx": "robotC",
+   "gain": 0.94
+  },
+  "запомнил яблоко": {
+   "file": "audio/vo/force1_m_apple.mp3",
+   "who": "robik",
+   "id": "force1_m_apple",
+   "fx": "robotC",
+   "gain": 0.78
+  },
+  "а теперь вместо яблока книжку": {
+   "file": "audio/vo/force1_c_book.mp3",
+   "who": "robik",
+   "id": "force1_c_book",
+   "fx": "robotC",
+   "gain": 0.97
+  },
+  "запомнил книжка": {
+   "file": "audio/vo/force1_m_book.mp3",
+   "who": "robik",
+   "id": "force1_m_book",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "ух как тянет": {
+   "file": "audio/vo/force1_r_loud.mp3",
+   "who": "robik",
+   "id": "force1_r_loud",
+   "fx": "robotC",
+   "gain": 0.49
+  },
+  "тянет понемножку": {
+   "file": "audio/vo/force1_r_mid.mp3",
+   "who": "robik",
+   "id": "force1_r_mid",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "легко легко": {
+   "file": "audio/vo/force1_r_quiet.mp3",
+   "who": "robik",
+   "id": "force1_r_quiet",
+   "fx": "robotC",
+   "gain": 0.56
+  },
+  "сильнее всего тянет книжка прав тим вот какая тяжелая": {
+   "file": "audio/vo/force1_win_book.mp3",
+   "who": "robik",
+   "id": "force1_win_book",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "сильнее всего тянет яблоко права ася вот это да": {
+   "file": "audio/vo/force1_win_apple.mp3",
+   "who": "robik",
+   "id": "force1_win_apple",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "сильнее всего тянет машинка вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/force1_win_car.mp3",
+   "who": "robik",
+   "id": "force1_win_car",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "почти одинаково все вещи тянут крючок почти одинаково": {
+   "file": "audio/vo/force1_tie.mp3",
+   "who": "robik",
+   "id": "force1_tie",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "я буду подъемным краном соберите в мешочек груз какой я попрошу и повесьте на мой крючок": {
+   "file": "audio/vo/force1_game.mp3",
+   "who": "robik",
+   "id": "force1_game",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "легковато добавьте что нибудь в мешочек": {
+   "file": "audio/vo/force1_g_low.mp3",
+   "who": "robik",
+   "id": "force1_g_low",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "тяжеловато выньте что нибудь из мешочка": {
+   "file": "audio/vo/force1_g_high.mp3",
+   "who": "robik",
+   "id": "force1_g_high",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "все грузы подняты отличная работа строители": {
+   "file": "audio/vo/force1_g_done.mp3",
+   "who": "robik",
+   "id": "force1_g_done",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "первый груз легкий положите в мешочек что нибудь легкое": {
+   "file": "audio/vo/force1_z0.mp3",
+   "who": "robik",
+   "id": "force1_z0",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "легкий груз поднят": {
+   "file": "audio/vo/force1_zok0.mp3",
+   "who": "robik",
+   "id": "force1_zok0",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "второй груз средний не легкий и не тяжелый": {
+   "file": "audio/vo/force1_z1.mp3",
+   "who": "robik",
+   "id": "force1_z1",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "средний груз поехал": {
+   "file": "audio/vo/force1_zok1.mp3",
+   "who": "robik",
+   "id": "force1_zok1",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "а теперь тяжелый груз добавьте что нибудь потяжелее": {
+   "file": "audio/vo/force1_z2.mp3",
+   "who": "robik",
+   "id": "force1_z2",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "ух тяжелый груз поднят": {
+   "file": "audio/vo/force1_zok2.mp3",
+   "who": "robik",
+   "id": "force1_zok2",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "мы узнали тяжелые вещи тянут вниз сильнее чем легкие наклейка рюкзачок в альбом группы": {
+   "file": "audio/vo/force1_sticker.mp3",
+   "who": "robik",
+   "id": "force1_sticker",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "зал силы ася растягивает резиночку для волос а резиночка тянет пальцы обратно тим удивляется она что сильная": {
+   "file": "audio/vo/force2_narr.mp3",
+   "who": "narrator",
+   "id": "force2_narr",
+   "gain": 0.67
+  },
+  "давайте проверим как сильно тянет резиночка привяжите ее к моему крючку": {
+   "file": "audio/vo/force2_intro.mp3",
+   "who": "robik",
+   "id": "force2_intro",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "когда резинка потянет мой крючок сильнее всего": {
+   "file": "audio/vo/force2_guess.mp3",
+   "who": "robik",
+   "id": "force2_guess",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "когда растянем на две ладошки резинке тогда тяжело": {
+   "file": "audio/vo/force2_opt_twopalm.mp3",
+   "who": "asya",
+   "id": "force2_opt_twopalm",
+   "gain": 0.97
+  },
+  "всегда одинаково резинка то одна и та же": {
+   "file": "audio/vo/force2_opt_same.mp3",
+   "who": "tim",
+   "id": "force2_opt_same",
+   "gain": 0.67
+  },
+  "а может когда растянем чуть чуть": {
+   "file": "audio/vo/force2_opt_little.mp3",
+   "who": "robik",
+   "id": "force2_opt_little",
+   "fx": "robotC",
+   "gain": 0.88
+  },
+  "сначала не тяните резинка просто лежит": {
+   "file": "audio/vo/force2_c_loose.mp3",
+   "who": "robik",
+   "id": "force2_c_loose",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "запомнил не растянута": {
+   "file": "audio/vo/force2_m_loose.mp3",
+   "who": "robik",
+   "id": "force2_m_loose",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "теперь растяните резинку чуть чуть на пальчик": {
+   "file": "audio/vo/force2_c_little.mp3",
+   "who": "robik",
+   "id": "force2_c_little",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "запомнил чуть чуть": {
+   "file": "audio/vo/force2_m_little.mp3",
+   "who": "robik",
+   "id": "force2_m_little",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "а теперь растяните на одну ладошку": {
+   "file": "audio/vo/force2_c_palm.mp3",
+   "who": "robik",
+   "id": "force2_c_palm",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "запомнил на ладошку": {
+   "file": "audio/vo/force2_m_palm.mp3",
+   "who": "robik",
+   "id": "force2_m_palm",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "и последний раз на две ладошки держите крепко": {
+   "file": "audio/vo/force2_c_twopalm.mp3",
+   "who": "robik",
+   "id": "force2_c_twopalm",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "запомнил на две ладошки": {
+   "file": "audio/vo/force2_m_twopalm.mp3",
+   "who": "robik",
+   "id": "force2_m_twopalm",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "ух как сильно тянет": {
+   "file": "audio/vo/force2_r_loud.mp3",
+   "who": "robik",
+   "id": "force2_r_loud",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "тянет все сильнее": {
+   "file": "audio/vo/force2_r_mid.mp3",
+   "who": "robik",
+   "id": "force2_r_mid",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "тянет слабенько": {
+   "file": "audio/vo/force2_r_quiet.mp3",
+   "who": "robik",
+   "id": "force2_r_quiet",
+   "fx": "robotC",
+   "gain": 0.92
+  },
+  "сильнее всего резинка тянет когда ее растянули на две ладошки права ася": {
+   "file": "audio/vo/force2_win_twopalm.mp3",
+   "who": "robik",
+   "id": "force2_win_twopalm",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "сильнее всего резинка тянет на одной ладошке вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/force2_win_palm.mp3",
+   "who": "robik",
+   "id": "force2_win_palm",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "сильнее всего резинка тянет чуть чуть растянутая вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/force2_win_little.mp3",
+   "who": "robik",
+   "id": "force2_win_little",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "почти одинаково прав тим резинка тянет почти одинаково как ни растягивай": {
+   "file": "audio/vo/force2_tie.mp3",
+   "who": "robik",
+   "id": "force2_tie",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "теперь растяните резиночку как раз так как я попрошу и подержите": {
+   "file": "audio/vo/force2_game.mp3",
+   "who": "robik",
+   "id": "force2_game",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "слабовато растяните чуть дальше": {
+   "file": "audio/vo/force2_g_low.mp3",
+   "who": "robik",
+   "id": "force2_g_low",
+   "fx": "robotC",
+   "gain": 0.86
+  },
+  "слишком сильно отпустите чуть чуть назад": {
+   "file": "audio/vo/force2_g_high.mp3",
+   "who": "robik",
+   "id": "force2_g_high",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "все задания выполнены вы отлично чувствуете резиночку": {
+   "file": "audio/vo/force2_g_done.mp3",
+   "who": "robik",
+   "id": "force2_g_done",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "сначала растяните резинку совсем чуть чуть": {
+   "file": "audio/vo/force2_z0.mp3",
+   "who": "robik",
+   "id": "force2_z0",
+   "fx": "robotC",
+   "gain": 0.84
+  },
+  "чуть чуть как раз": {
+   "file": "audio/vo/force2_zok0.mp3",
+   "who": "robik",
+   "id": "force2_zok0",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "а теперь посильнее примерно на ладошку": {
+   "file": "audio/vo/force2_z1.mp3",
+   "who": "robik",
+   "id": "force2_z1",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "как раз посередине": {
+   "file": "audio/vo/force2_zok1.mp3",
+   "who": "robik",
+   "id": "force2_zok1",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "а теперь сильно растяните подальше и держите": {
+   "file": "audio/vo/force2_z2.mp3",
+   "who": "robik",
+   "id": "force2_z2",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "ух сильно ура": {
+   "file": "audio/vo/force2_zok2.mp3",
+   "who": "robik",
+   "id": "force2_zok2",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "мы узнали чем сильнее растянешь резинку тем сильнее она тянет назад наклейка резиночка в альбом группы": {
+   "file": "audio/vo/force2_sticker.mp3",
+   "who": "robik",
+   "id": "force2_sticker",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "зал силы тим катает кубики в коробочке как на санках по полу коробочка едет легко а на ковре будто застревает": {
+   "file": "audio/vo/force3_narr.mp3",
+   "who": "narrator",
+   "id": "force3_narr",
+   "gain": 0.69
+  },
+  "где тянуть коробочку легче а где труднее прицепите ее к моему крючку и я почувствую": {
+   "file": "audio/vo/force3_intro.mp3",
+   "who": "robik",
+   "id": "force3_intro",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "где мне придется тянуть коробочку сильнее всего": {
+   "file": "audio/vo/force3_guess.mp3",
+   "who": "robik",
+   "id": "force3_guess",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "по ковру он мохнатый коробочка цепляется": {
+   "file": "audio/vo/force3_opt_carpet.mp3",
+   "who": "tim",
+   "id": "force3_opt_carpet",
+   "gain": 0.63
+  },
+  "по столу он твердый и большой": {
+   "file": "audio/vo/force3_opt_table.mp3",
+   "who": "asya",
+   "id": "force3_opt_table",
+   "gain": 0.63
+  },
+  "а может по подносу": {
+   "file": "audio/vo/force3_opt_tray.mp3",
+   "who": "robik",
+   "id": "force3_opt_tray",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "сначала прицепите коробочку и не тяните пусть постоит": {
+   "file": "audio/vo/force3_c_still.mp3",
+   "who": "robik",
+   "id": "force3_c_still",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "запомнил стоит на месте": {
+   "file": "audio/vo/force3_m_still.mp3",
+   "who": "robik",
+   "id": "force3_m_still",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "теперь медленно тяните коробочку по подносу": {
+   "file": "audio/vo/force3_c_tray.mp3",
+   "who": "robik",
+   "id": "force3_c_tray",
+   "fx": "robotC",
+   "gain": 0.55
+  },
+  "запомнил поднос": {
+   "file": "audio/vo/force3_m_tray.mp3",
+   "who": "robik",
+   "id": "force3_m_tray",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "а теперь по столу так же медленно": {
+   "file": "audio/vo/force3_c_table.mp3",
+   "who": "robik",
+   "id": "force3_c_table",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "и последний раз по ковру": {
+   "file": "audio/vo/force3_c_carpet.mp3",
+   "who": "robik",
+   "id": "force3_c_carpet",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "запомнил ковер": {
+   "file": "audio/vo/force3_m_carpet.mp3",
+   "who": "robik",
+   "id": "force3_m_carpet",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "ух тяжело тянуть": {
+   "file": "audio/vo/force3_r_loud.mp3",
+   "who": "robik",
+   "id": "force3_r_loud",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "едет но с трудом": {
+   "file": "audio/vo/force3_r_mid.mp3",
+   "who": "robik",
+   "id": "force3_r_mid",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "легко скользит": {
+   "file": "audio/vo/force3_r_quiet.mp3",
+   "who": "robik",
+   "id": "force3_r_quiet",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "труднее всего тянуть по ковру прав тим ворсинки цепляются": {
+   "file": "audio/vo/force3_win_carpet.mp3",
+   "who": "robik",
+   "id": "force3_win_carpet",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "труднее всего тянуть по столу права ася вот это да": {
+   "file": "audio/vo/force3_win_table.mp3",
+   "who": "robik",
+   "id": "force3_win_table",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "труднее всего тянуть по подносу вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/force3_win_tray.mp3",
+   "who": "robik",
+   "id": "force3_win_tray",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "почти одинаково везде тянуть почти одинаково трудно": {
+   "file": "audio/vo/force3_tie.mp3",
+   "who": "robik",
+   "id": "force3_tie",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "коробочка поедет по трем дорожкам тяните ее так ровно чтобы стрелка не убегала из зеленой полосы": {
+   "file": "audio/vo/force3_game.mp3",
+   "who": "robik",
+   "id": "force3_game",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "слабовато тяните чуть сильнее": {
+   "file": "audio/vo/force3_g_low.mp3",
+   "who": "robik",
+   "id": "force3_g_low",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "слишком сильно тяните помягче": {
+   "file": "audio/vo/force3_g_high.mp3",
+   "who": "robik",
+   "id": "force3_g_high",
+   "fx": "robotC",
+   "gain": 0.96
+  },
+  "все дорожки пройдены коробочка санки довольна": {
+   "file": "audio/vo/force3_g_done.mp3",
+   "who": "robik",
+   "id": "force3_g_done",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "первая дорожка гладкий поднос тяните тихонько и ровно": {
+   "file": "audio/vo/force3_z0.mp3",
+   "who": "robik",
+   "id": "force3_z0",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "ровненько коробочка доехала": {
+   "file": "audio/vo/force3_zok0.mp3",
+   "who": "robik",
+   "id": "force3_zok0",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "вторая дорожка по столу": {
+   "file": "audio/vo/force3_z1.mp3",
+   "who": "robik",
+   "id": "force3_z1",
+   "fx": "robotC",
+   "gain": 0.55
+  },
+  "отлично ровная езда": {
+   "file": "audio/vo/force3_zok1.mp3",
+   "who": "robik",
+   "id": "force3_zok1",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "и последняя по ковру тут придется потянуть сильнее": {
+   "file": "audio/vo/force3_z2.mp3",
+   "who": "robik",
+   "id": "force3_z2",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "ура даже по ковру доехали": {
+   "file": "audio/vo/force3_zok2.mp3",
+   "who": "robik",
+   "id": "force3_zok2",
+   "fx": "robotC",
+   "gain": 0.95
+  },
+  "мы узнали по гладкому тянуть легко а по шершавому трудно наклейка санки в альбом группы": {
+   "file": "audio/vo/force3_sticker.mp3",
+   "who": "robik",
+   "id": "force3_sticker",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "площадка робик строит гоночную трассу горку он сделал из доски и книжек а машинка уже ждет старта": {
+   "file": "audio/vo/move1_narr.mp3",
+   "who": "narrator",
+   "id": "move1_narr",
+   "gain": 0.6
+  },
+  "я хочу чтобы машинка укатилась как можно дальше какую горку построить давайте проверим": {
+   "file": "audio/vo/move1_intro.mp3",
+   "who": "robik",
+   "id": "move1_intro",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "с какой горки машинка укатится дальше всего": {
+   "file": "audio/vo/move1_guess.mp3",
+   "who": "robik",
+   "id": "move1_guess",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "с высокой она разгонится как ракета": {
+   "file": "audio/vo/move1_opt_high.mp3",
+   "who": "tim",
+   "id": "move1_opt_high",
+   "gain": 0.7
+  },
+  "одинаково машинка то одна и та же": {
+   "file": "audio/vo/move1_opt_same.mp3",
+   "who": "asya",
+   "id": "move1_opt_same",
+   "gain": 0.93
+  },
+  "а может с низкой": {
+   "file": "audio/vo/move1_opt_low.mp3",
+   "who": "robik",
+   "id": "move1_opt_low",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "сначала поставьте машинку прямо передо мной у самой горки": {
+   "file": "audio/vo/move1_c_start.mp3",
+   "who": "robik",
+   "id": "move1_c_start",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "запомнил у робика": {
+   "file": "audio/vo/move1_m_start.mp3",
+   "who": "robik",
+   "id": "move1_m_start",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "положите под горку одну книжку отпустите машинку и подождите пока она остановится": {
+   "file": "audio/vo/move1_c_low.mp3",
+   "who": "robik",
+   "id": "move1_c_low",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "запомнил одна книжка": {
+   "file": "audio/vo/move1_m_low.mp3",
+   "who": "robik",
+   "id": "move1_m_low",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "теперь горка повыше на двух книжках отпускайте": {
+   "file": "audio/vo/move1_c_mid.mp3",
+   "who": "robik",
+   "id": "move1_c_mid",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "запомнил две книжки": {
+   "file": "audio/vo/move1_m_mid.mp3",
+   "who": "robik",
+   "id": "move1_m_mid",
+   "fx": "robotC",
+   "gain": 0.72
+  },
+  "а теперь самая высокая горка на трех книжках поехали": {
+   "file": "audio/vo/move1_c_high.mp3",
+   "who": "robik",
+   "id": "move1_c_high",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "запомнил три книжки": {
+   "file": "audio/vo/move1_m_high.mp3",
+   "who": "robik",
+   "id": "move1_m_high",
+   "fx": "robotC",
+   "gain": 0.75
+  },
+  "ого как далеко укатилась": {
+   "file": "audio/vo/move1_r_loud.mp3",
+   "who": "robik",
+   "id": "move1_r_loud",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "укатилась подальше": {
+   "file": "audio/vo/move1_r_mid.mp3",
+   "who": "robik",
+   "id": "move1_r_mid",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "близко близко": {
+   "file": "audio/vo/move1_r_quiet.mp3",
+   "who": "robik",
+   "id": "move1_r_quiet",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "дальше всего машинка укатилась с высокой горки прав тим": {
+   "file": "audio/vo/move1_win_high.mp3",
+   "who": "robik",
+   "id": "move1_win_high",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "дальше всего машинка укатилась со средней горки вот это открытие давайте прокатим еще раз": {
+   "file": "audio/vo/move1_win_mid.mp3",
+   "who": "robik",
+   "id": "move1_win_mid",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "дальше всего машинка укатилась с низкой горки вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/move1_win_low.mp3",
+   "who": "robik",
+   "id": "move1_win_low",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "почти одинаково права ася машинка укатилась почти одинаково с любой горки": {
+   "file": "audio/vo/move1_tie.mp3",
+   "who": "robik",
+   "id": "move1_tie",
+   "fx": "robotC",
+   "gain": 0.81
+  },
+  "на моей трассе есть три парковки близко посередине и далеко поставьте машинку на нужную парковку": {
+   "file": "audio/vo/move1_game.mp3",
+   "who": "robik",
+   "id": "move1_game",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "слишком близко отвезите машинку подальше": {
+   "file": "audio/vo/move1_g_low.mp3",
+   "who": "robik",
+   "id": "move1_g_low",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "далековато подвезите машинку ближе ко мне": {
+   "file": "audio/vo/move1_g_high.mp3",
+   "who": "robik",
+   "id": "move1_g_high",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "все машинки на парковках трасса готова к гонкам": {
+   "file": "audio/vo/move1_g_done.mp3",
+   "who": "robik",
+   "id": "move1_g_done",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "первая парковка совсем рядом со мной": {
+   "file": "audio/vo/move1_z0.mp3",
+   "who": "robik",
+   "id": "move1_z0",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "припарковались близко": {
+   "file": "audio/vo/move1_zok0.mp3",
+   "who": "robik",
+   "id": "move1_zok0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "а теперь парковка посередине дорожки": {
+   "file": "audio/vo/move1_z1.mp3",
+   "who": "robik",
+   "id": "move1_z1",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "и последняя парковка далеко далеко у финиша": {
+   "file": "audio/vo/move1_z2.mp3",
+   "who": "robik",
+   "id": "move1_z2",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "ура доехали до финиша": {
+   "file": "audio/vo/move1_zok2.mp3",
+   "who": "robik",
+   "id": "move1_zok2",
+   "fx": "robotC",
+   "gain": 0.88
+  },
+  "мы узнали чем выше горка тем сильнее машинка разгоняется и тем дальше катится наклейка машинка в альбом группы": {
+   "file": "audio/vo/move1_sticker.mp3",
+   "who": "robik",
+   "id": "move1_sticker",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "площадка на коврике нарисовано болото с кочками робик объявляет соревнование лягушат кто как умеет прыгать": {
+   "file": "audio/vo/move2_narr.mp3",
+   "who": "narrator",
+   "id": "move2_narr",
+   "gain": 0.59
+  },
+  "ква сегодня вы лягушата давайте узнаем как прыгнуть дальше всего я буду мерить": {
+   "file": "audio/vo/move2_intro.mp3",
+   "who": "robik",
+   "id": "move2_intro",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "как лягушонок прыгнет дальше всего": {
+   "file": "audio/vo/move2_guess.mp3",
+   "who": "robik",
+   "id": "move2_guess",
+   "fx": "robotC",
+   "gain": 0.92
+  },
+  "со взмахом рук руки тянут меня вперед": {
+   "file": "audio/vo/move2_opt_swing.mp3",
+   "who": "asya",
+   "id": "move2_opt_swing",
+   "gain": 0.7
+  },
+  "на одной ножке вся сила в одну ногу как у кузнечика": {
+   "file": "audio/vo/move2_opt_oneleg.mp3",
+   "who": "tim",
+   "id": "move2_opt_oneleg",
+   "gain": 0.74
+  },
+  "а может все равно одинаково": {
+   "file": "audio/vo/move2_opt_same.mp3",
+   "who": "robik",
+   "id": "move2_opt_same",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "сначала просто встаньте у черты носочками к ней не прыгаем": {
+   "file": "audio/vo/move2_c_line.mp3",
+   "who": "robik",
+   "id": "move2_c_line",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "запомнил у черты": {
+   "file": "audio/vo/move2_m_line.mp3",
+   "who": "robik",
+   "id": "move2_m_line",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "спрячьте руки за спину прыгайте двумя ногами вперед и замрите": {
+   "file": "audio/vo/move2_c_hands.mp3",
+   "who": "robik",
+   "id": "move2_c_hands",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "запомнил руки за спиной": {
+   "file": "audio/vo/move2_m_hands.mp3",
+   "who": "robik",
+   "id": "move2_m_hands",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "вернитесь к черте теперь махните руками вперед и прыгайте двумя ногами": {
+   "file": "audio/vo/move2_c_swing.mp3",
+   "who": "robik",
+   "id": "move2_c_swing",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "запомнил взмах рук": {
+   "file": "audio/vo/move2_m_swing.mp3",
+   "who": "robik",
+   "id": "move2_m_swing",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "и последний прыжок на одной ножке приземляйтесь на обе ноги и замрите": {
+   "file": "audio/vo/move2_c_oneleg.mp3",
+   "who": "robik",
+   "id": "move2_c_oneleg",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "запомнил одна ножка": {
+   "file": "audio/vo/move2_m_oneleg.mp3",
+   "who": "robik",
+   "id": "move2_m_oneleg",
+   "fx": "robotC",
+   "gain": 0.79
+  },
+  "ква вот это прыжок": {
+   "file": "audio/vo/move2_r_loud.mp3",
+   "who": "robik",
+   "id": "move2_r_loud",
+   "fx": "robotC",
+   "gain": 0.76
+  },
+  "хороший прыжок": {
+   "file": "audio/vo/move2_r_mid.mp3",
+   "who": "robik",
+   "id": "move2_r_mid",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "совсем рядом": {
+   "file": "audio/vo/move2_r_quiet.mp3",
+   "who": "robik",
+   "id": "move2_r_quiet",
+   "fx": "robotC",
+   "gain": 0.8
+  },
+  "дальше всего прыжок со взмахом рук права ася": {
+   "file": "audio/vo/move2_win_swing.mp3",
+   "who": "robik",
+   "id": "move2_win_swing",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "дальше всего прыжок на одной ножке прав тим вот это да": {
+   "file": "audio/vo/move2_win_oneleg.mp3",
+   "who": "robik",
+   "id": "move2_win_oneleg",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "дальше всего прыжок с руками за спиной вот это открытие давайте попрыгаем еще раз": {
+   "file": "audio/vo/move2_win_hands.mp3",
+   "who": "robik",
+   "id": "move2_win_hands",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "почти одинаково все прыжки получились почти одной длины": {
+   "file": "audio/vo/move2_tie.mp3",
+   "who": "robik",
+   "id": "move2_tie",
+   "fx": "robotC",
+   "gain": 0.69
+  },
+  "на болоте три кочки у берега посередине и далеко лягушонок встань на нужную кочку и замри можно просто шагать": {
+   "file": "audio/vo/move2_game.mp3",
+   "who": "robik",
+   "id": "move2_game",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "слишком близко отойдите подальше": {
+   "file": "audio/vo/move2_g_low.mp3",
+   "who": "robik",
+   "id": "move2_g_low",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "далековато подойдите ближе ко мне": {
+   "file": "audio/vo/move2_g_high.mp3",
+   "who": "robik",
+   "id": "move2_g_high",
+   "fx": "robotC",
+   "gain": 0.95
+  },
+  "все кочки найдены вы настоящие лягушата": {
+   "file": "audio/vo/move2_g_done.mp3",
+   "who": "robik",
+   "id": "move2_g_done",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "первая кочка у самого берега рядом со мной": {
+   "file": "audio/vo/move2_z0.mp3",
+   "who": "robik",
+   "id": "move2_z0",
+   "fx": "robotC",
+   "gain": 0.89
+  },
+  "ква лягушонок на кочке у берега": {
+   "file": "audio/vo/move2_zok0.mp3",
+   "who": "robik",
+   "id": "move2_zok0",
+   "fx": "robotC",
+   "gain": 0.88
+  },
+  "теперь перебирайтесь на кочку посередине": {
+   "file": "audio/vo/move2_z1.mp3",
+   "who": "robik",
+   "id": "move2_z1",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "есть кочка посередине": {
+   "file": "audio/vo/move2_zok1.mp3",
+   "who": "robik",
+   "id": "move2_zok1",
+   "fx": "robotC",
+   "gain": 0.9
+  },
+  "и последняя кочка далеко далеко на том краю болота": {
+   "file": "audio/vo/move2_z2.mp3",
+   "who": "robik",
+   "id": "move2_z2",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "ура лягушонок перебрался через болото": {
+   "file": "audio/vo/move2_zok2.mp3",
+   "who": "robik",
+   "id": "move2_zok2",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "мы узнали если махнуть руками прыжок получается дальше наклейка лягушонок в альбом группы": {
+   "file": "audio/vo/move2_sticker.mp3",
+   "who": "robik",
+   "id": "move2_sticker",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "площадка робик хочет проложить для машинки новую дорожку есть гладкий пол пушистый ковер и мягкое полотенце": {
+   "file": "audio/vo/move3_narr.mp3",
+   "who": "narrator",
+   "id": "move3_narr",
+   "gain": 0.58
+  },
+  "по какой дорожке машинка уедет дальше всего горка будет одна и та же давайте проверим": {
+   "file": "audio/vo/move3_intro.mp3",
+   "who": "robik",
+   "id": "move3_intro",
+   "fx": "robotC",
+   "gain": 0.62
+  },
+  "по какой дорожке машинка укатится дальше всего": {
+   "file": "audio/vo/move3_guess.mp3",
+   "who": "robik",
+   "id": "move3_guess",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "по гладкому полу там скользко как на льду": {
+   "file": "audio/vo/move3_opt_floor.mp3",
+   "who": "tim",
+   "id": "move3_opt_floor",
+   "gain": 0.62
+  },
+  "по ковру он мягкий машинке по нему удобно ехать": {
+   "file": "audio/vo/move3_opt_carpet.mp3",
+   "who": "asya",
+   "id": "move3_opt_carpet",
+   "gain": 0.71
+  },
+  "а может по полотенцу": {
+   "file": "audio/vo/move3_opt_towel.mp3",
+   "who": "robik",
+   "id": "move3_opt_towel",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "первая дорожка гладкий пол отпустите машинку с горки": {
+   "file": "audio/vo/move3_c_floor.mp3",
+   "who": "robik",
+   "id": "move3_c_floor",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "запомнил гладкий пол": {
+   "file": "audio/vo/move3_m_floor.mp3",
+   "who": "robik",
+   "id": "move3_m_floor",
+   "fx": "robotC",
+   "gain": 0.92
+  },
+  "теперь постелите ковер у горки отпускайте машинку": {
+   "file": "audio/vo/move3_c_carpet.mp3",
+   "who": "robik",
+   "id": "move3_c_carpet",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "а теперь мягкое полотенце поехали": {
+   "file": "audio/vo/move3_c_towel.mp3",
+   "who": "robik",
+   "id": "move3_c_towel",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "проехала немножко": {
+   "file": "audio/vo/move3_r_mid.mp3",
+   "who": "robik",
+   "id": "move3_r_mid",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "застряла совсем близко": {
+   "file": "audio/vo/move3_r_quiet.mp3",
+   "who": "robik",
+   "id": "move3_r_quiet",
+   "fx": "robotC",
+   "gain": 0.92
+  },
+  "дальше всего машинка укатилась по гладкому полу прав тим": {
+   "file": "audio/vo/move3_win_floor.mp3",
+   "who": "robik",
+   "id": "move3_win_floor",
+   "fx": "robotC",
+   "gain": 0.82
+  },
+  "дальше всего машинка укатилась по ковру права ася вот это да": {
+   "file": "audio/vo/move3_win_carpet.mp3",
+   "who": "robik",
+   "id": "move3_win_carpet",
+   "fx": "robotC",
+   "gain": 0.59
+  },
+  "дальше всего машинка укатилась по полотенцу вот это открытие давайте проверим еще раз": {
+   "file": "audio/vo/move3_win_towel.mp3",
+   "who": "robik",
+   "id": "move3_win_towel",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "почти одинаково по всем дорожкам машинка проехала почти одинаково": {
+   "file": "audio/vo/move3_tie.mp3",
+   "who": "robik",
+   "id": "move3_tie",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "я хочу увидеть друга подходите ко мне и отходите пока не встанете как раз там где нужно": {
+   "file": "audio/vo/move3_game.mp3",
+   "who": "robik",
+   "id": "move3_game",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "слишком близко сделай шаг назад": {
+   "file": "audio/vo/move3_g_low.mp3",
+   "who": "robik",
+   "id": "move3_g_low",
+   "fx": "robotC",
+   "gain": 0.74
+  },
+  "далековато подойди ко мне поближе": {
+   "file": "audio/vo/move3_g_high.mp3",
+   "who": "robik",
+   "id": "move3_g_high",
+   "fx": "robotC",
+   "gain": 0.7
+  },
+  "я увидел всех друзей спасибо за прогулку": {
+   "file": "audio/vo/move3_g_done.mp3",
+   "who": "robik",
+   "id": "move3_g_done",
+   "fx": "robotC",
+   "gain": 0.73
+  },
+  "подойди ко мне близко чтобы можно было обняться": {
+   "file": "audio/vo/move3_z0.mp3",
+   "who": "robik",
+   "id": "move3_z0",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "привет друг ты совсем рядом": {
+   "file": "audio/vo/move3_zok0.mp3",
+   "who": "robik",
+   "id": "move3_zok0",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "а теперь отойди подальше и помаши мне рукой": {
+   "file": "audio/vo/move3_z1.mp3",
+   "who": "robik",
+   "id": "move3_z1",
+   "fx": "robotC",
+   "gain": 0.61
+  },
+  "вижу тебя издалека": {
+   "file": "audio/vo/move3_zok1.mp3",
+   "who": "robik",
+   "id": "move3_zok1",
+   "fx": "robotC",
+   "gain": 0.87
+  },
+  "и последнее встань не близко и не далеко посередине": {
+   "file": "audio/vo/move3_z2.mp3",
+   "who": "robik",
+   "id": "move3_z2",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "как раз посередине ура": {
+   "file": "audio/vo/move3_zok2.mp3",
+   "who": "robik",
+   "id": "move3_zok2",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "мы узнали по гладкой дорожке машинка катится далеко а мягкая и пушистая ее тормозит наклейка дорожка в альбом группы": {
+   "file": "audio/vo/move3_sticker.mp3",
+   "who": "robik",
+   "id": "move3_sticker",
+   "fx": "robotC",
+   "gain": 0.56
   }
  }
 };

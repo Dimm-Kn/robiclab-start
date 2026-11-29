@@ -1,8 +1,8 @@
 // Драйвер устройств + сервис датчиков.
-// Каналы: t — температура (°C), sound — громкость (дБ, условные).
+// Каналы: t — температура (°C), sound — громкость (дБ, условные), light, rh, pulse (уд/мин), force (Н), dist (см), ph.
 // Источники: симулятор (по умолчанию), USB через Web Serial, микрофон компьютера (только канал звука).
 // Формат строки от прошивки (предположение, сверить с протоколом РобикЛаб):
-//   t=23.4   s=61.0   l=55   h=48   или   {"ch":"t","v":23.4} / {"ch":"sound","v":61}
+//   t=23.4   s=61.0   l=55   h=48   p=95   f=3.2   d=120   ph=6.8   или   {"ch":"t","v":23.4} / {"ch":"sound","v":61}
 // Команды на датчик (глаза, вибрация) уходят строками: eyes=warm, vib=1
 window.RL = window.RL || {};
 
@@ -12,7 +12,11 @@ RL.Sensor = (function () {
     t:     { unit: '°C', stable: 0.3, trend: 0.15, smooth: 0.35, start: 23 },
     sound: { unit: 'дБ', stable: 6,   trend: 4,    smooth: 0.25, start: 36 },
     light: { unit: '%',  stable: 5,   trend: 4,    smooth: 0.3,  start: 22 },
-    rh:    { unit: '%',  stable: 1.5, trend: 1.5,    smooth: 0.3,  start: 41 }
+    rh:    { unit: '%',  stable: 1.5, trend: 1.5,    smooth: 0.3,  start: 41 },
+    pulse: { unit: 'уд/мин', stable: 4, trend: 3, smooth: 0.2, start: 92, tau: 2.2, tauDown: 6, noise: 1.5 },   // пульс: разгоняется быстро, успокаивается медленно
+    force: { unit: 'Н',  stable: 0.6, trend: 0.8, smooth: 0.35, start: 0, tau: 0.25, noise: 0.15 },             // силомер с крючком
+    dist:  { unit: 'см', stable: 3,   trend: 6,   smooth: 0.35, start: 15, tau: 0.6, noise: 0.8 },               // рулетка (ультразвук)
+    ph:    { unit: 'pH', stable: 0.15, trend: 0.15, smooth: 0.3, start: 7, tau: 0.9, noise: 0.04 }              // кислинка-метр
   };
   const listeners = new Set();
   const deviceListeners = new Set();
@@ -31,9 +35,16 @@ RL.Sensor = (function () {
     room: 23, hand: 34, water: 22, table: 23, window: 19, radiator: 30.5, floor: 21, fresh: 40, bare: 31, foil: 33.5, scarf: 36, tau: 1.6, holding: null,                   // температура
     sound: { quiet: 36, open: 74, scarf: 52, bubble: 58, paper: 65, noise: 80, whisper: 44, voice: 60, clap: 73, stomp: 67, near: 76, mid: 64, far: 50, state: 'quiet' },  // громкость
     light: { dark: 3, room: 22, open: 92, glass: 68, paper: 41, card: 6, window: 86, lamp: 66, corner: 17, under: 6, yellow: 74, red: 38, blue: 24, state: 'room' },         // яркость, %
+    pulse: { rest: 92, state: 'rest' }, force: { none: 0, state: 'none' }, dist: { start: 15, state: 'start' }, ph: { water: 7, state: 'water' },   // новые каналы: значения уроков добавляются ниже
     rh:    { room: 41, air: 41, towel: 44, sponge: 72, breath: 87, coldcup: 46, plant: 55, warmcup: 79, emptybag: 44, plantbag: 68, state: 'room' }                // влажность, %
   };
   function simTick(dt) {
+    const C = CH[channel];
+    if (C.tau) {                                  // каналы-«состояния»: значение плывёт к значению текущего состояния
+      const t = sim[channel], target = t[t.state] ?? CH[channel].start, up = target > raw;
+      raw += (target - raw) * (1 - Math.exp(-dt / (up || !C.tauDown ? C.tau : C.tauDown)));
+      return Math.max(0, raw + (Math.random() - 0.5) * 2 * C.noise);
+    }
     if (channel === 'rh') {                       // влажность: растёт быстро (дыхание), уходит медленно
       const target = sim.rh[sim.rh.state] ?? sim.rh.room, up = target > raw;
       raw += (target - raw) * (1 - Math.exp(-dt / (up ? 0.9 : 3)));
@@ -56,7 +67,7 @@ RL.Sensor = (function () {
   }
 
   // ---------- Web Serial ----------
-  let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null };
+  let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
   async function connectSerial() {
     if (!('serial' in navigator)) throw new Error('Браузер не поддерживает Web Serial. Нужен Chrome или Edge.');
     port = await navigator.serial.requestPort();
@@ -91,8 +102,8 @@ RL.Sensor = (function () {
   function parseLine(line) {
     if (!line) return;
     try { if (line[0] === '{') { const o = JSON.parse(line); if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
-    const m = line.match(/^(t|s|l|h)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
-    if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh' }[m[1].toLowerCase()]] = +m[2];
+    const m = line.match(/^(ph|t|s|l|h|p|f|d)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
+    if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh', p: 'pulse', f: 'force', d: 'dist', ph: 'ph' }[m[1].toLowerCase()]] = +m[2];
     if (m || line[0] === '{') { lastSerialAt = performance.now(); if (lost && lost.reason === 'silent') { lost = null; emitDevice(); } }
   }
   function send(cmd) {
@@ -186,6 +197,8 @@ RL.Sensor = (function () {
     sound(state) { sim.sound.state = state; },
     light(state) { sim.light.state = state; },
     rh(state) { sim.rh.state = state; },
+    state(ch, st) { if (sim[ch] && typeof sim[ch] === 'object') sim[ch].state = st; },   // любой канал-«состояние»
+    chan: ch => CH[ch],
     connectSerial, connectMic, disconnectMic, setDevice,
     // калибровка: точка = текущее показание прибора + значение эталона; третья точка заменяет ближайшую
     get raw() { return rawDev; },
