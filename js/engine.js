@@ -10,7 +10,7 @@ RL.Voice = (function () {
   if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = pick; }
   const speaker = who => document.dispatchEvent(new CustomEvent('rl:speaker', { detail: who }));
   const PITCH = { robik: 1.25, asya: 1.45, tim: 1.05, narrator: 0.9 };
-  const norm = t => (t || '').replace(/^(Ася|Тим):\s*/, '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"“”.,!?…:;—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = t => (t || '').replace(/^(Алиса|Тим):\s*/, '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"“”.,!?…:;—–-]/g, ' ').replace(/\s+/g, ' ').trim();
   const pack = () => (RL.voicePack && RL.voicePack.lines) || {};
   // металлический отзвук для Робика: короткая гребёнчатая задержка (только при http/https)
   function robotize(audio) {
@@ -52,7 +52,7 @@ RL.Voice = (function () {
   }
   function tts(part, fallback) {
     if (!('speechSynthesis' in window) || !voice) { fallback(); return; }
-    const u = new SpeechSynthesisUtterance(part.text.replace(/[«»]/g, '').replace(/^(Ася|Тим):\s*/, ''));
+    const u = new SpeechSynthesisUtterance(part.text.replace(/[«»]/g, '').replace(/^(Алиса|Тим):\s*/, ''));
     u.lang = 'ru-RU'; u.rate = 0.95; u.pitch = PITCH[part.who] || 1.15; u.voice = voice;
     u.onend = playNext; u.onerror = playNext;
     speechSynthesis.speak(u);

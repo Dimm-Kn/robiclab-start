@@ -1,7 +1,7 @@
 // Скелетная 2D-анимация героев («куклы на шарнирах»), без библиотек.
 // Герой собран из частей (туловище, голова, плечо, предплечье, антенна), каждая вращается вокруг своего сустава.
 // Позу задают слои: дыхание и покачивание → настроение → речь → жест. Суставы догоняют позу пружиной,
-// поэтому движения плавные и с инерцией. Ася и Тим моргают и открывают рот (накладки из картинок),
+// поэтому движения плавные и с инерцией. Алиса и Тим моргают и открывают рот (накладки из картинок),
 // у Робика лицо — экран: глаза и рот рисуются кодом и меняются по настроению.
 // Описание частей и суставов — js/content/rigs.js (собирает img/rig_cut.py).
 window.RL = window.RL || {};
@@ -47,7 +47,7 @@ RL.Rig = (function () {
     bright:  { L: { up: 12 }, R: { up: 165 }, face: 'bright' }        // ярко: щурится и прикрывает экран рукой
   };
 
-  function create(name, canvas) {
+  function create(name, canvas, prev) {
     const S = specs[name], ctx = canvas.getContext('2d');
     const k = S.scale || 1;
     canvas.width = Math.round(S.w * k); canvas.height = Math.round(S.h * k);
@@ -74,6 +74,12 @@ RL.Rig = (function () {
       gesture(g, dur = 1.6, opt = {}) { if (GESTURES[g]) { r.gest = g; r.gT = 0; r.gDur = dur; r.gOpt = opt; } },
       draw
     };
+    r._s = { cur, vel };   // состояние суставов: для плавного перехода при перерисовке и для отладки
+    r._name = name;
+    if (prev && prev._name === name && prev._s) {
+      Object.assign(cur, prev._s.cur); Object.assign(vel, prev._s.vel);
+      ['gest', 'gT', 'gDur', 'gOpt', 'blinkAt', 'blink', 'mouth', 'mouthT', 'look', 'peek', 'peekV'].forEach(k => { if (prev[k] !== undefined) r[k] = prev[k]; });
+    }
 
     // целевая поза из слоёв
     function target(t, a) {
@@ -136,12 +142,14 @@ RL.Rig = (function () {
       r.blink = Math.max(0, r.blink - dt);
       r.peekV += (r.peek - r.peekV) * Math.min(1, dt * 5);
       // рот: открывается слогами, пока герой говорит (ритм ~5 слогов в секунду)
-      r.mouth = a.talk > 0.3 ? (Math.sin(t * 31 + a.phase) + Math.sin(t * 17)) > 0.3 ? 1 : 0 : 0;
+      r.mouthT = (r.mouthT || 0) + dt;
+      const wantMouth = a.talk > 0.3 && (Math.sin(t * 31 + a.phase) + Math.sin(t * 17)) > 0.3 ? 1 : 0;
+      if (wantMouth !== r.mouth && (r.mouthT >= 0.07 || (!wantMouth && a.talk <= 0.3))) { r.mouth = wantMouth; r.mouthT = 0; }
       // пружины суставов к целевой позе
       const p = target(t, a);
       bob = Math.abs(Math.cos(a.walkPh || 0)) * (a.walkAmt || 0) * S.h * 0.01;
       S.parts.forEach(q => {
-        const want = angleOf(p, q.id) * D, kk = q.joint === 'antenna' ? 90 : 60, cc = q.joint === 'antenna' ? 5 : 12;
+        const want = angleOf(p, q.id) * D, kk = q.joint === 'antenna' ? 90 : 42, cc = q.joint === 'antenna' ? 5 : 12.3;   // суставы: почти критическое затухание — без рывка и без дребезга
         vel[q.id] += (kk * (want - cur[q.id]) - cc * vel[q.id]) * dt; cur[q.id] += vel[q.id] * dt;
       });
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);

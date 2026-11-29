@@ -722,3 +722,5 @@ a.btn { color:inherit; text-decoration:none; display:inline-block; }
 .arcmenu .arccard .ap img { width:42%; max-height:80%; object-fit:contain; filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.45)); }
 .arcmenu .arccard b { font-size:2cqw; } .arcmenu .arccard small { font-size:1.2cqw; }
 .arcmenu .arccard .ap i { font-size:4.6cqw; }
+/* v43: перерисовка того же экрана — без повторной анимации появления */
+.scr.still { animation:none; }

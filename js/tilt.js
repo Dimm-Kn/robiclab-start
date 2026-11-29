@@ -264,7 +264,7 @@ RL.Arcade = (function () {
   }
   // подложка уровня (войлок, бортики с тенью и фаской, лунка) рисуется один раз в отдельный холст
   function bakeMaze(g) {
-    const K = 10, c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const x = c.getContext('2d'); x.scale(K, K);
+    const K = 8, c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const x = c.getContext('2d'); x.scale(K, K);
     const bw = g.C * g.c, bh = g.R * g.c, X = v => g.ox + v * g.c, Y = v => g.oy + v * g.c;
     x.save(); x.filter = 'blur(2.2px)'; x.fillStyle = 'rgba(0,0,0,.55)'; rr(x, g.ox + .6, g.oy + 2, bw, bh, 2.5); x.fill(); x.restore();
     const fl = img('img/codex/maze_floor.webp');
@@ -338,7 +338,8 @@ RL.Arcade = (function () {
   }
   const colX = (g, i) => g.cx - g.R + (i + .5) * (2 * g.R / NB);
   const colOf = (g, x) => clamp(Math.floor((x - (g.cx - g.R)) / (2 * g.R / NB)), 0, NB - 1);
-  const ground = (g, x) => { const d = Math.sqrt(Math.max(0, g.R * g.R - (x - g.cx) ** 2)); return Math.min(g.cy + d * .985, g.floor) - g.hm[colOf(g, x)]; };
+  const hmAt = (g, x) => { const f = clamp((x - (g.cx - g.R)) / (2 * g.R / NB) - .5, 0, NB - 1), i = Math.floor(f), k = f - i; return g.hm[i] * (1 - k) + g.hm[Math.min(NB - 1, i + 1)] * k; };   // сугроб гладкий, без ступенек
+  const ground = (g, x) => { const d = Math.sqrt(Math.max(0, g.R * g.R - (x - g.cx) ** 2)); return Math.min(g.cy + d * .985, g.floor) - hmAt(g, x); };
   const psi = (x, y, t) => Math.sin(x * .21 + t * .9) * Math.cos(y * .17 - t * .7) + .6 * Math.sin((x + y) * .13 - t * .5) + .4 * Math.cos(x * .31 - y * .27 + t * 1.1);
   function globeStep(g, dt) {
     g.t += dt; const sh = S.shake, e = .5;
@@ -540,7 +541,7 @@ RL.Arcade = (function () {
     level = ((level % 3) + 3) % 3;
     try { RL.Sensor.setChannel('light'); } catch (e) {}
     const order = FF_ORDER[level];
-    const g = { kind: 'firefly', ch: 'light', level, t: 0, y: .3, vy: 0, x: 40, lv: .3, cur: 0, hold: 0, lit: [], order, band: [.11, .09, .075][level], spark: [], done: 0 };
+    const g = { kind: 'firefly', ch: 'light', level, t: 0, y: .3, vy: 0, x: 40, vx: 0, lv: .3, cur: 0, hold: 0, lit: [], order, band: [.11, .09, .075][level], spark: [], done: 0 };
     say(level === 0 ? 'Помоги светлячку зажечь фонарики! Закроешь Робика ладошкой — светлячок спустится. Посветишь фонариком — взлетит.' : 'Ещё раз! Фонарики теперь в другом порядке.');
     sayAfter(g, FF[order[0]].say); eyes('wait');
     return g;
@@ -553,7 +554,7 @@ RL.Arcade = (function () {
     const tgt = g.done ? .6 : g.lv;
     g.vy += ((tgt - g.y) * 26 - g.vy * 7.5) * dt; g.y += g.vy * dt;
     const L = !g.done && FF[g.order[g.cur]], tx = L ? L.x - 10 : 80;
-    g.x += (tx - g.x) * (1 - Math.exp(-dt * 1.2));
+    g.vx += ((tx - g.x) * 2.2 - g.vx * 2.9) * dt; g.x += g.vx * dt;   // перелёт к фонарику: мягкий разгон и торможение
     if (Math.random() < dt * 30) g.spark.push({ x: g.x - 3, y: ffY(g.y) + 1 + Math.sin(g.t * 9) * .6, a: 1 });
     g.spark.forEach(s => { s.a -= dt * 1.4; s.y += dt * 1.5; }); g.spark = g.spark.filter(s => s.a > 0);
     if (g.done) return;
@@ -686,7 +687,7 @@ RL.Arcade = (function () {
   Object.assign(api, {
     on: false,
     sx: x => x / W * 100, sy: y => y / H * 100,       // логические единицы → % сцены (для частиц RL.World)
-    preload() { ART.forEach(img); },
+    preload() { ART.forEach(src => { const i = img(src); if (i.decode && !i._dec) { i._dec = 1; i.decode().catch(() => {}); } }); },   // распаковать заранее — без заминки на первом кадре
     // id — maze | globe | quiet; n — номер запуска (новый n — игра с начала); level — с какого уровня
     attach(canvas, id, n, level) {
       if (!canvas) return;

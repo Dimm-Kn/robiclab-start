@@ -31,14 +31,15 @@ RL.World = (function () {
       shiver: 0, talk: 0, lean: 0, depth: +(d.depth || 0.5)
     };
     // скелетный герой (canvas с data-rig): суставы, моргание, речь, жесты — js/rig.js
-    if (d.rig && RL.Rig && RL.Rig.has(d.rig)) { a.rig = RL.Rig.create(d.rig, el); a.rig.mood = d.mood || 'neutral'; }
+    if (d.rig && RL.Rig && RL.Rig.has(d.rig)) { a.rig = RL.Rig.create(d.rig, el, prevState && prevState.rig); a.rig.mood = d.mood || 'neutral'; }
     a.gesture = (g, dur, opt) => { if (a.rig) a.rig.gesture(g, dur, opt); };
     // смена «костюма» (совёнок спит → приоткрыл глаз → проснулся): другой скелет на том же холсте
-    a.setRig = (n) => { if (RL.Rig.has(n)) { a.rig = RL.Rig.create(n, el); a.rigName = n; } };
+    a.setRig = (n) => { if (RL.Rig.has(n)) { a.rig = RL.Rig.create(n, el, a.rig); a.rigName = n; } };
     if (prevState) Object.assign(a, { x: prevState.x, y: prevState.y, vx: prevState.vx, vy: prevState.vy, jump: prevState.jump, jv: prevState.jv, sq: prevState.sq, sv: prevState.sv,
-                                      wx: prevState.wx, wy: prevState.wy, wspeed: prevState.wspeed, walkAmt: prevState.walkAmt, walkPh: prevState.walkPh });   // перерисовка сцены не сбивает шаг
-    a.hop = (power = 1) => { if (a.jump > -0.01) { a.jv = -1.6 * power; a.sq = -0.18 * power; a.sv = 0; } };
-    a.poke = (dx = 0, dy = -1) => { a.vx += dx; a.vy += dy; a.sq = 0.12; };
+                                      wx: prevState.wx, wy: prevState.wy, wspeed: prevState.wspeed, walkAmt: prevState.walkAmt, walkPh: prevState.walkPh, wv: prevState.wv,
+                                      gx: prevState.gx, gy: prevState.gy, phase: prevState.phase, lean: prevState.lean, talk: prevState.talk, shiver: prevState.shiver, rot: prevState.rot, beatT: prevState.beatT, beatPh: prevState.beatPh, extraRot: prevState.extraRot, extraSq: prevState.extraSq });   // перерисовка сцены не сбивает шаг
+    a.hop = (power = 1) => { if (a.jump > -0.01) { a.jv = -1.6 * power; a.sv -= 2.6 * power; } };
+    a.poke = (dx = 0, dy = -1) => { a.vx += dx; a.vy += dy; a.sv += 1.8; };
     a.goto = (x, y) => { a.tx = x; a.ty = y; };
     a.goHome = () => { a.tx = a.home.x; a.ty = a.home.y; };
     // пешком: ровным шагом к точке x (для стоящих героев), ноги шагают сами
@@ -54,23 +55,23 @@ RL.World = (function () {
 
   function stepActor(a, dt) {
     if (a.wx !== undefined) {
-      const st = a.wspeed * dt;
-      if (a.wy !== undefined) {   // по карте: прямо к точке, вглубь сцены шаг короче (y в % высоты, сцена 16:9)
-        const dx = a.wx - a.x, dy = (a.wy - a.y) * 0.5625, dist = Math.hypot(dx, dy);
-        if (dist <= st) { a.x = a.wx; a.y = a.ty = a.wy; a.wx = a.wy = undefined; }
-        else { a.x += dx / dist * st; a.y += dy / dist * st / 0.5625; a.ty = a.y; a.vx = dx / dist * a.wspeed * 0.25; }
-      } else {
-        const d = a.wx - a.x;
-        if (Math.abs(d) <= st) { a.x = a.wx; a.wx = undefined; } else { a.x += Math.sign(d) * st; a.vx = Math.sign(d) * a.wspeed * 0.25; }
-      }
-    } else if (a.mode === 'stand') a.vx *= 0.8;
+      // по карте (wy задан) — прямо к точке, вглубь сцены шаг короче (y в % высоты, сцена 16:9); иначе — только вбок
+      const dx = a.wx - a.x, dy = a.wy !== undefined ? (a.wy - a.y) * 0.5625 : 0, dist = Math.hypot(dx, dy), acc = a.wspeed / 0.3;
+      a.wv = Math.min(a.wspeed, (a.wv || 0) + acc * dt, Math.sqrt(2 * acc * dist));
+      const st = a.wv * dt;
+      if (dist <= Math.max(st, 0.03)) { a.x = a.wx; if (a.wy !== undefined) a.y = a.ty = a.wy; a.wx = a.wy = undefined; a.wv = 0; }
+      else { a.x += dx / dist * st; if (a.wy !== undefined) { a.y += dy / dist * st / 0.5625; a.ty = a.y; } a.vx = dx / dist * a.wv * 0.25; }
+    } else if (a.mode === 'stand') a.vx *= Math.exp(-dt * 13);
     const moving = a.wx !== undefined || Math.abs(a.vx) > 3;
     a.walkAmt += ((moving ? 1 : 0) - a.walkAmt) * Math.min(1, dt * 6);
-    a.walkPh += dt * 7.5 * a.walkAmt;   // ~2,4 шага в секунду — темп ребёнка
+    a.walkPh += dt * 7.5 * a.walkAmt * (a.wx !== undefined && a.wspeed ? Math.max(0.4, (a.wv || 0) / a.wspeed) : 1);   // ~2,4 шага в секунду — темп ребёнка
     // пружина к цели (для hover и walk), у stand — только «ноги на месте»
     if (a.mode === 'hover' || a.mode === 'walk') {
-      const ax = a.k * (a.tx - a.x) - a.c * a.vx;
-      const ay = a.k * (a.ty - a.y) - a.c * a.vy;
+      // цель «перетекает» к новой точке (~0,18 с): полёт начинается мягко, без рывка пружины
+      if (a.gx === undefined) { a.gx = a.tx; a.gy = a.ty; }
+      const kf = 1 - Math.exp(-dt / 0.18); a.gx += (a.tx - a.gx) * kf; a.gy += (a.ty - a.gy) * kf;
+      const ax = a.k * (a.gx - a.x) - a.c * a.vx;
+      const ay = a.k * (a.gy - a.y) - a.c * a.vy;
       a.vx += ax * dt; a.vy += ay * dt;
       a.x += a.vx * dt; a.y += a.vy * dt;
     }
@@ -78,7 +79,7 @@ RL.World = (function () {
     if (a.jump < 0 || a.jv !== 0) {
       a.jv += 9.5 * dt; a.jump += a.jv * dt * 10;
       if (a.jump >= 0) {                           // приземление: сжать, если сильно ударился
-        if (a.jv > 0.6) { a.sq = Math.min(0.22, a.jv * 0.09); a.sv = 0; }
+        if (a.jv > 0.6) a.sv += Math.min(3, a.jv * 1.2);
         a.jump = 0; a.jv = a.jv > 1.2 ? -a.jv * 0.28 : 0;   // небольшой отскок
       }
     }
@@ -110,7 +111,7 @@ RL.World = (function () {
     } else if (a.anim === 'gentle') {
       // переминается с ноги на ногу, при разговоре кивает; фонарь в руке тёплый и мерцает
       a.extraRot = (Math.sin(t * 1.15 + a.phase) * 1.8 + (talking ? Math.sin(t * 5.5) * 2.2 : 0)) * (a.rig ? 0.35 : 1);   // у скелета кивает голова, телом — едва
-      a.extraSq = talking && !a.rig ? Math.abs(Math.sin(t * 5.5)) * 0.025 : 0;
+      a.extraSq = talking && !a.rig ? Math.sin(t * 5.5) ** 2 * 0.025 : 0;
       if (a.beatT > (talking ? 0.12 : 0.3)) {
         a.beatT = 0; const z = sizeOf(a);
         P({ kind: 'glow', x: a.x + z.w * (a.rig ? 0.43 : 0.55) + rnd(-0.5, 0.5), y: a.y + a.jump - z.h * (a.rig ? 0.33 : 0.53) + rnd(-0.7, 0.7), vx: rnd(-0.6, 0.6), vy: rnd(-2.5, -0.8), life: rnd(1, 1.8), size: rnd(0.35, 0.7), color: '255,200,110', sway: 0.5 });
@@ -121,9 +122,9 @@ RL.World = (function () {
   function drawActor(a, dt) {
     if (a.rig) a.rig.draw(t, dt, a);
     const br = Math.sin(t * 2.1 + a.phase) * 0.012 * a.breathe;                // дыхание
-    const talkBob = a.rig ? 0 : a.talk * Math.abs(Math.sin(t * 11 + a.phase)) * 0.035;   // у скелетных героев речь — в суставах     // покачивание в такт речи
+    const talkBob = a.rig ? 0 : a.talk * Math.sin(t * 11 + a.phase) ** 2 * 0.035;   // у скелетных героев речь — в суставах     // покачивание в такт речи
     const hoverBob = a.mode === 'hover' ? Math.sin(t * 1.7 + a.phase) * 1.1 : 0;
-    const shake = a.shiver ? (Math.random() - 0.5) * a.shiver : 0;
+    const shake = a.shiver ? (Math.sin(t * 43 + a.phase) * 0.6 + Math.sin(t * 61 + a.phase * 2) * 0.4) * 0.5 * a.shiver : 0;   // дрожь ≈ 7–10 Гц, гладкая
     const ps = a.persp ? a.persp(a.y) : 1;   // перспектива: дальше — меньше
     const sy = (1 + br + a.sq * -1 + talkBob + a.extraSq) * ps, sx = (1 - br * 0.5 + a.sq * 0.7) * ps;
     if (a.persp) a.el.style.zIndex = 3 + Math.round(a.y / 10);
@@ -250,6 +251,7 @@ RL.World = (function () {
       stage = stageEl;
       const prev = new Map(actors); actors.clear();
       stage.querySelectorAll('[data-actor]').forEach(el => { const keep = scene.keep && prev.get(el.dataset.actor); actors.set(el.dataset.actor, makeActor(el, keep)); });
+      if (scene.keep) actors.forEach(a => drawActor(a, 0));   // перерисовка экрана: новый элемент сразу в той же позе, без кадра «в исходной точке»
       cv = stage.querySelector('canvas.world'); ctx = cv ? cv.getContext('2d') : null; W = H = 1;
       emitters = (scene.emitters || []).map(e => Object.assign({ acc: 0 }, e));
       floorY = scene.floor || 92;

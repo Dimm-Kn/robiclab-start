@@ -179,7 +179,7 @@ window.RL = window.RL || {};
   // спрайты из Codex (img/codex): подставляются, только если файл есть
   const CODEX = {}; ['owlet_half', 'owlet_awake', 'howto_cup', 'howto_probe', 'howto_spot', 'howto_pass', 'why_hand', 'why_soft', 'kitten_sleep', 'kitten_awake', 'cup_bare', 'cup_foil', 'cup_scarf', 'alarm_bell', 'bag_plant', 'bag_empty', 'film_yellow', 'film_red', 'film_blue', 'sprout_0', 'sprout_1', 'sprout_2', 'sprout_3', 'crate', 'frog', 'heart', 'flask', 'pouch_empty', 'pouch_car', 'pouch_apple', 'pouch_book', 'box_still', 'box_tray', 'box_table', 'box_carpet', 'toy_car', 'ramp_low', 'ramp_mid', 'ramp_high', 'cup_water', 'cup_lemon', 'cup_soap', 'cup_apple', 'cup_tea', 'cup_tea_lemon', 'cup_tea_soda', 'cup_tea_sugar', 'cup_milk', 'cup_kefir', 'cup_yogurt', 'cup_ryazhenka'].forEach(n => { const i = new Image(); i.onload = () => { CODEX['img/codex/' + n + '.webp'] = true; stageKey = ''; /* перерисовать экран с новой картинкой */ }; i.src = 'img/codex/' + n + '.webp'; });
   const has = src => !!(src && CODEX[src]);
-  // карта без нарисованных героев (Codex): тогда по ней гуляют живые Ася, Тим и Робик
+  // карта без нарисованных героев (Codex): тогда по ней гуляют живые Алиса, Тим и Робик
   let mapEmpty = false; { const i = new Image(); i.onload = () => { mapEmpty = true; if (E.state && E.state.screen === 'map') { stageKey = ''; renderStage(E.state, E.lesson); } }; i.src = 'img/map_empty.jpg?v=36'; }
   // точки прогулки, % сцены: площадь в центре и выходы на дорожки к домикам
   const PLAZA = [[40, 56], [44, 58.5], [49, 59], [54, 58], [58, 56], [47, 54], [52, 54.5]];
@@ -534,9 +534,15 @@ window.RL = window.RL || {};
     if (S && S.lostPause) h += `<div class="pause lost"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_think.webp" alt=""><div><b>Ой, прибор!</b><small>Он перестал отвечать. Ждём педагога…</small></div></div></div>`;
     else if (S && S.paused) h += `<div class="pause"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_sneak.webp" alt=""><div><b>Пауза</b><small>Ждём педагога…</small></div></div></div>`;
     h += `<div class="subs" id="subs">${RL.Voice.last || ''}</div>`;
+    // тот же экран перерисовывается: значки, что уже были (звёзды раундов, страницы, галочки, корона, наклейка), не «выпрыгивают» заново
+    const POP = ['.rounds span', '.zrounds span', '.bpages i', '.rhythm i', '.cond .check', '.crown', '.zprop span', '.note', '.stk', '.hero-st'];
+    const sig = el => Array.prototype.indexOf.call(el.parentNode.children, el) + '|' + el.outerHTML.slice(0, 160);
+    if (!keep) window.__votesShown = {};
+    const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
     stage.innerHTML = h;
+    if (oldPop) POP.forEach((sel, i) => stage.querySelectorAll(sel).forEach(el => { if (oldPop[i].has(sig(el))) el.style.animation = 'none'; }));
     stage.classList.toggle('nosubs', !subsOn);
-    if (keep) stage.querySelectorAll('.say').forEach(s => s.classList.add('still'));
+    if (keep) stage.querySelectorAll('.say, .scr').forEach(s => s.classList.add('still'));   // тот же экран: без повторного «появления» (вспышки и зума)
     // живой фон домика (v37): растения, вода, огонь, свет — WebGL-слой и частицы фона
     const sbg = scr !== 'map' && RL.SceneFX && stage.querySelector('.scr > .bg');
     if (sbg) { const url = (/url\(["']?([^"')]+)/.exec(sbg.style.backgroundImage) || [])[1]; if (url && RL.SceneFX.attach(sbg, url)) emit = emit.concat(RL.SceneFX.emitters(url)); }
@@ -590,7 +596,7 @@ window.RL = window.RL || {};
     const rob = W.actor('robik');
     if (enter && rob && scr === 'intro') { rob.x = -12; const k = rob.k, c = rob.c; rob.k = 4; rob.c = 4; rob.goto(rob.home.x, rob.home.y); setTimeout(() => { rob.k = k; rob.c = c; }, 4500); }   // Робик сам приходит в кадр под рассказ
     else if (enter && rob) { rob.y -= 18; rob.vy = 20; }                             // Робик «влетает» в кадр
-    // Ася и Тим приходят на экран пешком: из-за края к своему месту, потом машут
+    // Алиса и Тим приходят на экран пешком: из-за края к своему месту, потом машут
     if ((scr === 'guess' || scr === 'compare') && enter) ['asya', 'tim'].forEach((w, k) => { const a = W.actor(w); if (!a || !a.rig) return;
       const home = a.x; a.x = home + (w === 'asya' ? -22 : 22); a.walkTo(home, 15);
       if (scr === 'guess') setTimeout(() => a.gesture('wave', 1.6), 1300 + k * 200); });
@@ -670,7 +676,7 @@ window.RL = window.RL || {};
     // голоса: звёзды над карточками
     if (S && S.screen === 'guess') {
       const total = Object.values(S.votes).reduce((a, b) => a + b, 0);
-      document.querySelectorAll('[data-votes]').forEach(el => { const n = S.votes[el.dataset.votes] || 0; if (+el.dataset.n !== n) { el.dataset.n = n; el.innerHTML = n ? '<i>⭐</i>'.repeat(n) : '<em>нет голосов</em>'; } });
+      document.querySelectorAll('[data-votes]').forEach(el => { const n = S.votes[el.dataset.votes] || 0; if (+el.dataset.n !== n) { const was = el.dataset.n !== undefined ? +el.dataset.n : Math.min(n, (window.__votesShown || {})[el.dataset.votes] || 0); el.dataset.n = n; (window.__votesShown = window.__votesShown || {})[el.dataset.votes] = n; el.innerHTML = n ? '<i style="animation:none">⭐</i>'.repeat(Math.min(was, n)) + '<i>⭐</i>'.repeat(Math.max(0, n - was)) : '<em>нет голосов</em>'; } });
       document.querySelectorAll('[data-meter]').forEach(el => el.style.width = (total ? (S.votes[el.dataset.meter] || 0) / total * 100 : 0) + '%');
     }
     const re = $('#saytext'); if (re && S && S.screen === 'measure' && S.reaction && re.textContent !== S.reaction) re.textContent = S.reaction;
