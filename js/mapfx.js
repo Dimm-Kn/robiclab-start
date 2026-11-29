@@ -30,10 +30,12 @@ void main(){
   vec2 P = uv * uAsp * (sea ? 70. : 95.), fl = sea ? vec2(.85, .3) : vec2(1.25, -.05);
   float e = .12, h0 = wv(P, fl, t), hx = wv(P + vec2(e, 0.), fl, t), hy = wv(P + vec2(0., e), fl, t);
   vec2 nrm = vec2(hx - h0, hy - h0) / e;                                   // наклон поверхности
+  float far = sea ? smoothstep(.188, .34, uv.y) : 1.;                      // у горизонта волны мельче и ровнее (перспектива)
+  nrm *= .25 + .75 * far;
   float r0 = texture2D(uRip, uv).r, rx = texture2D(uRip, uv + vec2(uRipPx.x, 0.)).r, ry = texture2D(uRip, uv + vec2(0., uRipPx.y)).r;
   vec2 grad = vec2(rx - r0, ry - r0) * 22.;                                // круги от касания
   vec2 N2 = nrm * .32 + grad;
-  off += w * N2 * .0024;                                                   // преломление: дно и краски под водой колышутся
+  off += w * N2 * .0024 * far;                                                   // преломление: дно и краски под водой колышутся
   vec3 col = texture2D(uMap, uv + off).rgb;
   vec3 N = normalize(vec3(-N2, 1.)), Hv = normalize(normalize(vec3(-.35, -.55, .75)) + vec3(0., 0., 1.));
   float spec = pow(max(dot(N, Hv), 0.), 140.) * 1.6 + pow(max(dot(N, Hv), 0.), 18.) * .12;   // солнечные блики на гребнях
@@ -44,7 +46,7 @@ void main(){
   float lap = .5 + .5 * sin(sh * 26. - t * (sea ? 1.6 : 2.4) + n(uv * 70.) * 4.);
   float near = 1. - smoothstep(.0, sea ? .42 : .3, sh);
   float foam = near * smoothstep(.62, .9, lap) * smoothstep(.3, .7, n(uv * vec2(300., 210.) + vec2(t * .4, 0.)))
-             + (1. - smoothstep(.04, .16, sh)) * .5 * smoothstep(.55, .8, n(uv * vec2(260., 190.) + vec2(t * .25, -t * .15)));
+             + (1. - smoothstep(.04, .16, sh)) * .3 * smoothstep(.55, .8, n(uv * vec2(260., 190.) + vec2(t * .25, -t * .15)));
   col = mix(col, vec3(1., 1., .98), clamp(foam, 0., 1.) * step(.015, sh) * .85);
   // облака: мягкие тени ползут по земле, лёгкие облачка по небу
   vec2 cuv = uv * uAsp * vec2(2.2, 2.2) + uWind * t;
@@ -132,7 +134,7 @@ void main(){
     async attach(canvas, mapSrc) {
       if (ok === false || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
       try {
-        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=33')]); imgs = { map, mask }; }
+        if (!imgs) { const [map, mask] = await Promise.all([load(mapSrc), load('img/map_mask.png?v=34')]); imgs = { map, mask }; }
         if (canvas !== cv) { cv = canvas; gl = null; }
         if (!gl) { if (!setup(canvas)) { ok = false; return false; } if (!wmask) buildWaterGrid(); else { h0.fill(0); h1.fill(0); } }
         ok = true; canvas.classList.add('on');
@@ -158,47 +160,82 @@ RL.MapLife = (function () {
   const wind = t => .018 + .022 * Math.max(0, Math.sin(t * .45)) ** 3;                // как порывы в шейдере, доля ширины в секунду
   const CHIMNEY = [.117, .505];                                                          // труба Дома тепла на карте
   const FLOWERS = [[.36, .36], [.55, .35], [.62, .44], [.3, .52], [.68, .62], [.86, .6], [.47, .86], [.22, .3]];
-  function flock(t) {
-    const dir = Math.random() < .5 ? 1 : -1, y0 = rnd(.05, .17), n = 5 + Math.floor(Math.random() * 4);
-    birds = Array.from({ length: n }, (_, k) => ({ x: dir > 0 ? -.05 - k * .02 * Math.random() : 1.05 + k * .02 * Math.random(), y: y0 + rnd(-.03, .03),
-      vx: dir * rnd(.05, .07), vy: rnd(-.005, .005), ph: Math.random() * 6, dir }));
+  // спрайты Codex: чайка (4 фазы взмаха, вид сбоку, клювом вправо) и махаон (4 положения крыльев, вид сверху, головой вверх)
+  const SPR = { gull: [], fly: [] }, TINTS = [0, 150, 290];      // бабочки трёх окрасок: жёлтая, голубая, розовая
+  function loadSprites() {
+    for (let k = 0; k < 4; k++) {
+      const g = new Image(); g.src = 'img/codex/gull_' + k + '.webp'; SPR.gull[k] = g;
+      const f = new Image(); f.onload = () => { SPR.fly[k] = TINTS.map(h => { if (!h) return f; const c = document.createElement('canvas'); c.width = f.width; c.height = f.height;
+        const x = c.getContext('2d'); x.filter = `hue-rotate(${h}deg) saturate(1.15)`; x.drawImage(f, 0, 0); return c; }); }; f.src = 'img/codex/butterfly_' + k + '.webp';
+    }
   }
-  function stepBirds(dt) {
+  // ---- чайки: стайка; взмахи сменяются парением, при наборе высоты машут чаще, в повороте кренятся
+  function flock(t) {
+    const dir = Math.random() < .5 ? 1 : -1, y0 = rnd(.06, .16), n = 3 + Math.floor(Math.random() * 3);
+    birds = Array.from({ length: n }, (_, k) => { const z = rnd(.65, 1.1);
+      return { x: dir > 0 ? -.06 - k * rnd(.02, .05) : 1.06 + k * rnd(.02, .05), y: y0 + rnd(-.035, .035), vx: dir * rnd(.045, .06) * (.8 + z * .25), vy: 0,
+               z, dir, ph: rnd(0, 4), flap: rnd(1.5, 3), glide: 0, bank: 0 }; });
+  }
+  function stepBirds(dt, t) {
     birds.forEach(b => {
       let cx2 = 0, cy = 0, ax = 0, ay = 0, sx = 0, sy = 0, n = 0;
       birds.forEach(o => { if (o === b) return; const dx = o.x - b.x, dy = (o.y - b.y) * 1.78, d = Math.hypot(dx, dy);
-        if (d < .12) { cx2 += o.x; cy += o.y; ax += o.vx; ay += o.vy; n++; if (d < .025) { sx -= dx / (d + 1e-4); sy -= dy / (d + 1e-4); } } });
-      if (n) { b.vx += ((cx2 / n - b.x) * .6 + (ax / n - b.vx) * .8) * dt; b.vy += ((cy / n - b.y) * .6 + (ay / n - b.vy) * .8) * dt; }
-      b.vx += sx * .004 * dt * 60; b.vy += sy * .004 * dt * 60;
-      b.vy += (.11 - b.y) * .05 * dt;                                                    // держатся неба
-      const sp = Math.hypot(b.vx, b.vy), want = .06; b.vx *= 1 + (want / sp - 1) * .05; b.vy *= 1 + (want / sp - 1) * .05;
+        if (d < .14) { cx2 += o.x; cy += o.y; ax += o.vx; ay += o.vy; n++; if (d < .035) { sx -= dx / (d + 1e-4); sy -= dy / (d + 1e-4); } } });
+      if (n) { b.vx += ((cx2 / n - b.x) * .4 + (ax / n - b.vx) * .6) * dt; b.vy += ((cy / n - b.y) * .4 + (ay / n - b.vy) * .6) * dt; }
+      b.vx += sx * .003 * dt * 60; b.vy += sy * .003 * dt * 60;
+      b.vy += Math.sin(t * .7 + b.ph) * .004 * dt + (.11 - b.y) * .03 * dt;     // восходящие потоки и «держимся неба»
+      const sp = Math.hypot(b.vx, b.vy), want = .05 * (.8 + b.z * .25); b.vx *= 1 + (want / sp - 1) * .04; b.vy *= 1 + (want / sp - 1) * .04;
       if (Math.sign(b.vx) !== b.dir) b.vx = b.dir * .02;
-      b.x += b.vx * dt; b.y += b.vy * dt; b.ph += dt * (9 + 3 * Math.sin(b.x * 30));
+      // режим: машем (кадры 0-3 по кругу) или парим (кадр 1 — крылья раскинуты); вверх — машем чаще
+      if (b.glide > 0) { b.glide -= dt; if (b.glide <= 0) b.flap = rnd(1.2, 2.4); }
+      else { b.flap -= dt; b.ph += dt * (7 + (b.vy < -.003 ? 3 : 0)); if (b.flap <= 0) b.glide = rnd(1.5, 3.5); }
+      b.bank += ((-b.vy * b.dir) * 6 - b.bank) * Math.min(1, dt * 3);               // крен в повороте
+      b.x += b.vx * dt; b.y += b.vy * dt + (b.glide > 0 ? 0 : Math.sin(b.ph * 2) * .0006);   // на взмахе тело чуть подбрасывает
     });
-    birds = birds.filter(b => b.x > -.12 && b.x < 1.12);
+    birds = birds.filter(b => b.x > -.15 && b.x < 1.15);
   }
   function drawBird(b) {
-    const x = b.x * W, y = b.y * H, s = W * .015, f = Math.sin(b.ph);
-    cx.save(); cx.translate(x, y); cx.scale(b.dir, 1); cx.strokeStyle = 'rgba(45,38,50,.9)'; cx.lineWidth = Math.max(1.6, W * .0024); cx.lineCap = 'round';
-    cx.beginPath(); cx.moveTo(-s, -f * s * .7); cx.quadraticCurveTo(-s * .45, -s * .35 - f * s * .25, 0, 0); cx.quadraticCurveTo(s * .45, -s * .35 - f * s * .25, s, -f * s * .7); cx.stroke(); cx.restore();
+    const fr = b.glide > 0 ? 1 : Math.floor(((b.ph / (Math.PI * 2)) % 1 + 1) % 1 * 4), im = SPR.gull[fr];
+    const w = W * .05 * b.z;
+    cx.save(); cx.translate(b.x * W, b.y * H); cx.scale(b.dir, 1); cx.rotate(Math.max(-.35, Math.min(.35, b.bank)));
+    cx.globalAlpha = .75 + .25 * b.z;
+    if (im && im.complete && im.naturalWidth) cx.drawImage(im, -w / 2, -w * im.naturalHeight / im.naturalWidth / 2, w, w * im.naturalHeight / im.naturalWidth);
+    cx.restore();
   }
+  // ---- бабочки: частые взмахи, на взмахе подбрасывает; садятся на цветы и медленно раскрывают крылья; тень на земле
+  const FLAP = [0, 1, 3, 2, 3, 1];                                             // раскрыты → поднимаются → почти сложены → обратно
   function stepFlies(dt, t) {
-    while (flies.length < 4) { const p = FLOWERS[Math.floor(Math.random() * FLOWERS.length)]; flies.push({ x: p[0], y: p[1], hx: p[0], hy: p[1], a: rnd(0, 6), ph: rnd(0, 6), hue: [48, 300, 200, 20][flies.length % 4], life: rnd(15, 30) }); }
+    while (flies.length < 5) { const p = FLOWERS[Math.floor(Math.random() * FLOWERS.length)];
+      flies.push({ x: p[0] + rnd(-.03, .03), y: p[1] + rnd(-.03, .03), z: .03, vx: 0, vy: 0, a: rnd(0, 6), ph: rnd(0, 6), tint: flies.length % 3, sit: 0, target: null, life: rnd(25, 45), s: rnd(.85, 1.15) }); }
     flies.forEach(f => {
-      f.a += (Math.sin(t * 1.3 + f.ph) + rnd(-1, 1)) * dt * 2.2;                         // блуждание
-      f.x += Math.cos(f.a) * .018 * dt + (f.hx - f.x) * .25 * dt + wind(t) * .15 * dt; f.y += Math.sin(f.a) * .025 * dt + (f.hy - f.y) * .25 * dt;
-      f.ph += dt * 14; f.life -= dt;
+      f.life -= dt;
+      if (f.sit > 0) {                                                         // сидит на цветке
+        f.sit -= dt; f.z += (0 - f.z) * Math.min(1, dt * 6); f.ph += dt * 1.3;
+        if (f.sit <= 0) { f.vy = -.05; f.target = null; }
+        return;
+      }
+      if (!f.target || Math.random() < dt * .15) { const p = FLOWERS[Math.floor(Math.random() * FLOWERS.length)]; f.target = [p[0] + rnd(-.04, .04), p[1] + rnd(-.03, .03)]; }
+      const dx = f.target[0] - f.x, dy = f.target[1] - f.y, d = Math.hypot(dx, dy);
+      f.ph += dt * 15;                                                          // ~15 взмахов в секунду
+      const beat = Math.max(0, Math.sin(f.ph));                                // подъёмная сила — на взмахе вниз
+      f.vx += (dx / (d + 1e-3) * .05 + rnd(-.25, .25)) * dt + wind(t) * .25 * dt;
+      f.vy += (dy / (d + 1e-3) * .05 + rnd(-.25, .25)) * dt - beat * .02 * dt;
+      f.vx *= 1 - 1.8 * dt; f.vy *= 1 - 1.8 * dt;                              // сопротивление воздуха — полёт рывками
+      f.x += f.vx * dt; f.y += f.vy * dt; f.z += ((.025 + beat * .01) - f.z) * Math.min(1, dt * 4);
+      const sp = Math.hypot(f.vx, f.vy); if (sp > .004) { const ta = Math.atan2(f.vy, f.vx) + Math.PI / 2, df = ((ta - f.a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; f.a += df * Math.min(1, dt * 5); }
+      if (d < .012 && Math.random() < dt * 2) f.sit = rnd(2.5, 6);              // присела на цветок
     });
-    flies = flies.filter(f => f.life > 0);
+    flies = flies.filter(f => f.life > 0 || f.sit > 0);
   }
   function drawFly(f) {
-    const x = f.x * W, y = f.y * H, s = W * .009, o = Math.abs(Math.sin(f.ph)) * .85 + .15, fade = Math.min(1, f.life / 2);
-    cx.save(); cx.translate(x, y); cx.globalAlpha = fade; cx.fillStyle = `hsl(${f.hue} 85% 62%)`; cx.strokeStyle = 'rgba(70,40,30,.6)'; cx.lineWidth = 1;
-    [-1, 1].forEach(side => { cx.beginPath(); cx.ellipse(side * s * .55 * o, -s * .2, s * .6 * o, s * .75, side * .3, 0, 7); cx.fill(); cx.stroke();
-      cx.beginPath(); cx.ellipse(side * s * .4 * o, s * .45, s * .4 * o, s * .45, -side * .3, 0, 7); cx.fill(); });
-    cx.fillStyle = '#4a3020'; cx.fillRect(-s * .08, -s * .5, s * .16, s * 1.2); cx.restore();
+    const frames = SPR.fly; let k;
+    if (f.sit > 0) { const o = .5 + .5 * Math.sin(f.ph); k = o > .75 ? 0 : o > .45 ? 1 : o > .2 ? 3 : 2; } else k = FLAP[Math.floor(f.ph / (Math.PI * 2) * FLAP.length) % FLAP.length];
+    const im = frames[k] && frames[k][f.tint]; if (!im) return;
+    const w = W * .028 * f.s, h = w * im.height / im.width, x = f.x * W, y = f.y * H, alt = f.z * H;
+    cx.save(); cx.globalAlpha = Math.min(1, (f.life > 0 ? f.life : 1) / 1.5);
+    cx.fillStyle = 'rgba(30,40,20,.18)'; cx.beginPath(); cx.ellipse(x + alt * .5, y + alt, w * .32 * (k === 2 ? .4 : 1), w * .14, 0, 0, 7); cx.fill();   // тень на земле
+    cx.translate(x, y); cx.rotate(f.a); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.restore();
   }
-  // лист: сила тяжести, сопротивление воздуха (скорость стремится к ветру), «маятник» — лист раскачивается и кружится
   function leafAt(u, v, n = 6) { for (let k = 0; k < n; k++) leaves.push({ x: u + rnd(-.015, .015), y: v + rnd(-.01, .01), vx: rnd(-.01, .01), vy: rnd(-.005, .01), a: rnd(0, 6), w: rnd(2, 4), ph: rnd(0, 6),
     ground: v + rnd(.06, .12), hue: [95, 55, 35, 20][Math.floor(Math.random() * 4)] + rnd(-8, 8), life: 9 }); }
   function stepLeaves(dt, t) {
@@ -229,15 +266,15 @@ RL.MapLife = (function () {
     const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1);
     if (Math.round(r.width * dpr) !== cv.width) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
     W = cv.width; H = cv.height; cx.clearRect(0, 0, W, H);
-    tBird -= dt; if (tBird <= 0 && !birds.length) { flock(t); tBird = rnd(8, 16); }
+    tBird -= dt; if (tBird <= 0 && !birds.length) { flock(t); tBird = rnd(6, 12); }
     tLeaf -= dt; if (tLeaf <= 0) { tLeaf = rnd(5, 9); const s = RL.MapFX.sample; for (let k = 0; k < 30; k++) { const u = rnd(.05, .95), v = rnd(.25, .9), m = s && s(u, v); if (m && m.green > .9) { leafAt(u, v, 1); break; } } }
-    stepPuffs(dt, t); stepBirds(dt); stepFlies(dt, t); stepLeaves(dt, t);
+    stepPuffs(dt, t); stepBirds(dt, t); stepFlies(dt, t); stepLeaves(dt, t);
     puffs.forEach(drawPuff); leaves.forEach(drawLeaf); flies.forEach(drawFly); birds.forEach(drawBird);
     raf = requestAnimationFrame(frame);
   }
   return {
-    attach(canvas) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; cv = canvas; cx = canvas.getContext('2d'); if (!raf) raf = requestAnimationFrame(frame); },
+    attach(canvas) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (!SPR.gull.length) loadSprites(); cv = canvas; cx = canvas.getContext('2d'); if (!raf) raf = requestAnimationFrame(frame); },
     // касание: по зелени — с дерева сыплются листья, бабочки рядом вспархивают
-    tap(u, v) { const m = RL.MapFX.sample && RL.MapFX.sample(u, v); if (m && m.green > .6 && !m.water) { leafAt(u, v, 7); flies.forEach(f => { const d = Math.hypot(f.x - u, f.y - v); if (d < .1) { f.a = Math.atan2(f.y - v, f.x - u); f.hx += (f.x - u) * 1.5; f.hy += (f.y - v) * 1.5; } }); return true; } return false; }
+    tap(u, v) { const m = RL.MapFX.sample && RL.MapFX.sample(u, v); if (m && m.green > .6 && !m.water) { leafAt(u, v, 7); flies.forEach(f => { const d = Math.hypot(f.x - u, f.y - v); if (d < .12) { f.sit = 0; f.target = [f.x + (f.x - u) * 2, f.y + (f.y - v) * 2]; f.vx += (f.x - u) / (d + .01) * .06; f.vy += (f.y - v) / (d + .01) * .06; } }); return true; } return false; }
   };
 })();
