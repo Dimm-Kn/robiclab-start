@@ -861,7 +861,7 @@ window.RL = window.RL || {};
         return `<div class="topic ${les ? 'on' : ''}">${x.icon} ${x.topic}
         ${les ? `<span class="gos"><button class="go lab" data-lab="${x.lesson}" title="Свободные опыты: мерить что угодно">🔬</button></span>` : '<span class="soon">следующая версия</span>'}</div>
         ${les ? `<div class="lessons">${x.lessons.map((id, k) => { const l = RL.content[id]; return `<button class="lsn ${done.has(id) ? 'done' : ''}" data-start="${id}" title="${l.age} · ${l.minutes} мин">▶ ${k + 1}. ${l.title}${done.has(id) ? ' ✔' : ''}</button>`; }).join('')}</div>` : ''}`; }).join('')}
-        <div class="row"><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
+        <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
         <p class="muted">▶ Урок — занятие по сценарию. 🔬 Лаборатория — свободные опыты с тем же датчиком: дети мерят что хотят и сравнивают находки.</p></div>`;
     } else if (L.lab) {
       h += `<div class="sec"><h4>${L.title}</h4>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Программа на год — РобикЛаб.Старт</title>
+<link rel="icon" href="img/logo_mark.svg">
+<style>
+  :root { --ink:#3a2a1a; --brown:#5a3212; --plank:#9b5f30; --plank-d:#4a2810; --parch:#fff8ea; --line:#ecdcc0; --accent:#e98a3c; --teal:#1a8f8a; --muted:#7a6650; --ok:#3f9a3a; --late:#c8502a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3e6cc; color:var(--ink); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:linear-gradient(#b8783f, #8a5126); border-bottom:4px solid var(--plank-d); padding:10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header img { height:30px; background:#fff; border-radius:8px; padding:3px 6px; }
+  header h1 { margin:0; font:900 20px "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; color:#fff3d6; text-shadow:0 2px 0 var(--plank-d); flex:1; min-width:200px; }
+  header a, button { font:700 14px "Segoe UI", sans-serif; padding:6px 12px; border-radius:10px; border:2px solid var(--plank-d); background:#fff4dc; color:var(--brown); cursor:pointer; box-shadow:0 3px 0 var(--plank-d); text-decoration:none; white-space:nowrap; }
+  button:active, header a:active { transform:translateY(2px); box-shadow:0 1px 0 var(--plank-d); }
+  main { max-width:1000px; margin:0 auto; padding:14px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+  .box { background:var(--parch); border:3px solid var(--plank-d); border-radius:16px; margin:0 0 18px; box-shadow:0 6px 0 #6e4220; overflow:hidden; }
+  .box > h2 { margin:0; padding:10px 18px; background:linear-gradient(#c0814a, #8f5329); color:#fff3d6; font:900 19px "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; text-shadow:0 2px 0 var(--plank-d); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .box > h2 small { font:600 13px "Segoe UI", sans-serif; color:#ffe2b0; text-shadow:none; flex:1; }
+  .box > h2 button { box-shadow:0 2px 0 var(--plank-d); padding:3px 10px; font-size:13px; }
+  .pad { padding:12px 18px; }
+  .muted { color:var(--muted); font-size:14px; }
+  /* прогресс */
+  .prog { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .big { font:900 40px "Segoe UI Black", sans-serif; color:var(--brown); line-height:1; }
+  .bar { flex:1; min-width:200px; height:16px; border-radius:9px; background:#ecdcc0; overflow:hidden; border:2px solid #c9a46a; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg, #7cc36a, #3f9a3a); }
+  .houses { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; margin-top:12px; }
+  .house { background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:6px 10px; display:flex; align-items:center; gap:8px; min-width:0; }
+  .house b { flex:1; min-width:0; font-size:14px; }
+  .dots { display:flex; gap:3px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3d3b5; } .dots i.on { background:var(--ok); }
+  /* настройки */
+  .set { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .set label { display:flex; gap:6px; align-items:center; font-size:14px; }
+  input[type=date], select { font:inherit; padding:3px 6px; border:1.5px solid #c9a46a; border-radius:8px; background:#fff; color:var(--ink); }
+  /* неделя */
+  .week { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr); gap:14px; }
+  .wl { display:flex; flex-direction:column; gap:8px; }
+  .wl .row { grid-template-columns:72px minmax(0, 1fr); }
+  .check { list-style:none; margin:0; padding:0; }
+  .check li { display:flex; gap:8px; align-items:flex-start; padding:4px 0; border-bottom:1px dashed var(--line); }
+  .check li input { margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--teal); }
+  .check li.done span { color:var(--muted); text-decoration:line-through; }
+  .check li small { display:block; color:var(--muted); font-size:12px; }
+  .tip { margin-top:8px; padding:6px 10px; background:#fff3dc; border-left:4px solid var(--accent); border-radius:6px; font-size:14px; }
+  /* план */
+  .month h3 { margin:0; padding:8px 18px; background:#f7ead2; border-top:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:.7px; color:var(--plank); }
+  .row { display:grid; grid-template-columns:96px minmax(0, 1fr) auto; gap:12px; align-items:center; padding:8px 18px; border-top:1px dashed var(--line); }
+  .row img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; border:2px solid #c9a46a; display:block; }
+  .row .t { min-width:0; }
+  .row .t b { font-size:16px; color:var(--brown); }
+  .row .t .meta { font-size:13px; color:var(--muted); }
+  .row .act { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .row .act a { font-size:13px; padding:4px 9px; box-shadow:0 2px 0 var(--plank-d); border:2px solid var(--plank-d); border-radius:9px; background:#fff4dc; color:var(--brown); text-decoration:none; white-space:nowrap; }
+  .row .act a.go { background:#dff3df; }
+  .st { font-size:13px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .st.ok { background:#dff3df; color:var(--ok); } .st.late { background:#fde4d8; color:var(--late); } .st.soon { background:#fff0c2; color:#8a6200; } .st.plan { background:#efe6d6; color:var(--muted); }
+  .row.done { background:#f3fbf0; }
+  @media (max-width:700px) {
+    .week { grid-template-columns:1fr; }
+    .row { grid-template-columns:72px minmax(0, 1fr); }
+    .row .act { grid-column:1 / -1; justify-content:flex-start; }
+  }
+  @media print {
+    header, .noprint, .row .act a, .set { display:none !important; }
+    body { background:#fff; } .box { box-shadow:none; border-width:2px; break-inside:auto; }
+    body.print-week #plan, body.print-week #progress { display:none; }
+    .row { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<header><img src="img/logo.svg" alt="робиклаб"><h1>Программа на год · Городок Почему</h1>
+  <a href="cards.html">📄 Карточки</a><a href="index.html">🗺️ К карте</a></header>
+<main>
+  <section class="box" id="progress"><h2>Как идёт год<small id="grp"></small></h2><div class="pad" id="progbody"></div></section>
+  <section class="box" id="week"><h2>На этой неделе<small id="wrange"></small><button class="noprint" id="pweek">🖨 Печать списка</button></h2><div class="pad" id="weekbody"></div></section>
+  <section class="box" id="plan"><h2>План по месяцам<small>одно занятие в неделю; дату любого урока можно поменять</small><button class="noprint" id="pplan">🖨 Печать плана</button></h2>
+    <div class="pad set noprint">
+      <label>Начало года <input type="date" id="start"></label>
+      <label>День занятий <select id="wday"><option value="1">понедельник</option><option value="2">вторник</option><option value="3">среда</option><option value="4">четверг</option><option value="5">пятница</option></select></label>
+      <label>Порядок <select id="order"><option value="round">по кругу домиков</option><option value="house">домик за домиком</option></select></label>
+      <button id="reset">↺ Расставить даты заново</button>
+      <button id="shift">⏩ Перенести пропущенные вперёд</button>
+    </div>
+    <div id="planbody"></div></section>
+  <p class="muted">Отметка «проведено» ставится сама, когда урок пройден до наклейки на этом компьютере. План и галочки хранятся в этом браузере.</p>
+</main>
+<script src="js/content/lesson-heat-1.js?v=29"></script>
+<script src="js/content/lesson-heat-2.js?v=29"></script>
+<script src="js/content/lesson-heat-3.js?v=29"></script>
+<script src="js/content/lesson-light-1.js?v=29"></script>
+<script src="js/content/lesson-light-2.js?v=29"></script>
+<script src="js/content/lesson-light-3.js?v=29"></script>
+<script src="js/content/lesson-sound-1.js?v=29"></script>
+<script src="js/content/lesson-sound-2.js?v=29"></script>
+<script src="js/content/lesson-sound-3.js?v=29"></script>
+<script src="js/content/lesson-weather-1.js?v=29"></script>
+<script src="js/content/lesson-weather-2.js?v=29"></script>
+<script src="js/content/lesson-weather-3.js?v=29"></script>
+<script src="js/content/lesson-body-1.js?v=29"></script>
+<script src="js/content/lesson-body-2.js?v=29"></script>
+<script src="js/content/lesson-body-3.js?v=29"></script>
+<script src="js/content/lesson-force-1.js?v=29"></script>
+<script src="js/content/lesson-force-2.js?v=29"></script>
+<script src="js/content/lesson-force-3.js?v=29"></script>
+<script src="js/content/lesson-move-1.js?v=29"></script>
+<script src="js/content/lesson-move-2.js?v=29"></script>
+<script src="js/content/lesson-move-3.js?v=29"></script>
+<script src="js/content/lesson-acid-1.js?v=29"></script>
+<script src="js/content/lesson-acid-2.js?v=29"></script>
+<script src="js/content/lesson-acid-3.js?v=29"></script>
+<script>
+// Программа на год: план занятий по неделям, что уже проведено (из журнала), что подготовить на этой неделе.
+// Всё собирается из контент-пакетов уроков; план, даты и галочки — в localStorage этого браузера.
+const HOUSES = [['heat', '🔥', 'Дом тепла'], ['light', '💡', 'Маяк света'], ['sound', '🔔', 'Башня звуков'], ['weather', '⛅', 'Метеостанция'],
+                ['body', '❤️', 'Дом здоровья'], ['force', '💪', 'Зал силы'], ['move', '🛝', 'Площадка'], ['acid', '🍋', 'Теплица']];
+const H = Object.fromEntries(HOUSES.map(([id, i, n]) => [id, { icon: i, name: n }]));
+const ALL = Object.values(RL.content);
+const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const MON = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = s => { const d = parse(s); return d.getDate() + ' ' + ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'][d.getMonth()]; };
+const today = new Date(); today.setHours(0, 0, 0, 0);
+
+// настройки года: начало — 1 сентября текущего учебного года
+const yearStart = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1;
+let cfg = Object.assign({ start: `${yearStart}-09-01`, wday: 2, order: 'round' }, load('rl.plan.cfg', {}));
+let dates = load('rl.plan.dates', {});           // id → 'YYYY-MM-DD' (поставленные вручную или расставленные)
+let checks = load('rl.plan.checks', {});         // 'id|номер пункта' → true
+
+function order() {
+  const by = h => ALL.filter(l => l.house === h).sort((a, b) => a.id.localeCompare(b.id));
+  if (cfg.order === 'house') return HOUSES.flatMap(([h]) => by(h));
+  const out = []; for (let n = 0; n < 3; n++) HOUSES.forEach(([h]) => { const l = by(h)[n]; if (l) out.push(l); }); return out;
+}
+// раз в неделю в выбранный день; новогодние каникулы (с 29 декабря по 10 января) пропускаем
+function autoDates() {
+  const d = parse(cfg.start); while (d.getDay() !== +cfg.wday) d.setDate(d.getDate() + 1);
+  const out = {};
+  order().forEach(l => {
+    while ((d.getMonth() === 11 && d.getDate() >= 29) || (d.getMonth() === 0 && d.getDate() <= 10)) d.setDate(d.getDate() + 7);
+    out[l.id] = iso(d); d.setDate(d.getDate() + 7);
+  });
+  return out;
+}
+// непроведённые уроки — заново раз в неделю, начиная с ближайшего дня занятий; проведённые не трогаем
+function shiftMissed() {
+  const done = doneMap(), d = new Date(today); while (d.getDay() !== +cfg.wday) d.setDate(d.getDate() + 1);
+  ALL.filter(l => !done[l.id]).sort((a, b) => dates[a.id].localeCompare(dates[b.id])).forEach(l => {
+    while ((d.getMonth() === 11 && d.getDate() >= 29) || (d.getMonth() === 0 && d.getDate() <= 10)) d.setDate(d.getDate() + 7);
+    dates[l.id] = iso(d); d.setDate(d.getDate() + 7);
+  });
+  save('rl.plan.dates', dates); render();
+}
+function ensureDates() { const a = autoDates(); ALL.forEach(l => { if (!dates[l.id]) dates[l.id] = a[l.id]; }); save('rl.plan.dates', dates); }
+
+// проведено: уроки из журнала (до наклейки), последняя дата
+function doneMap() {
+  const m = {}; load('rl.journal', []).forEach(e => { if (e.kind !== 'lab' && e.lesson && RL.content[e.lesson]) { const d = e.date.slice(0, 10); if (!m[e.lesson] || m[e.lesson] < d) m[e.lesson] = d; } });
+  return m;
+}
+function status(l, done) {
+  if (done[l.id]) return ['ok', '✔ проведено ' + fmt(done[l.id])];
+  const d = parse(dates[l.id]), days = Math.round((d - today) / 864e5);
+  if (days < 0) return ['late', 'пропущено · было ' + fmt(dates[l.id])];
+  if (days <= 7) return ['soon', days === 0 ? 'сегодня' : 'через ' + days + ' дн.'];
+  return ['plan', fmt(dates[l.id])];
+}
+
+function renderProgress(done) {
+  const n = ALL.filter(l => done[l.id]).length;
+  document.getElementById('progbody').innerHTML = `<div class="prog"><div class="big">${n}<span class="muted" style="font-size:18px"> из ${ALL.length}</span></div>
+    <div class="bar"><i style="width:${n / ALL.length * 100}%"></i></div></div>
+    <div class="houses">${HOUSES.map(([h, i, name]) => { const ls = ALL.filter(l => l.house === h);
+      return `<div class="house"><span>${i}</span><b>${name}</b><span class="dots">${ls.map(l => `<i class="${done[l.id] ? 'on' : ''}" title="${esc(l.title)}"></i>`).join('')}</span></div>`; }).join('')}</div>`;
+}
+
+function rowHTML(l, done, small) {
+  const [cls, txt] = status(l, done);
+  return `<div class="row ${done[l.id] ? 'done' : ''}"><img src="img/thumb/${l.id}.webp" alt="" loading="lazy">
+    <div class="t"><b>${esc(l.title)}</b><div class="meta">${H[l.house].icon} ${H[l.house].name} · ${esc(l.age)} · ${l.minutes} мин</div>
+      ${small ? '' : `<div class="meta">${esc((l.card || {}).goal || '')}</div>`}</div>
+    ${small ? `<div style="grid-column:2"><span class="st ${cls}">${txt}</span></div>` : `<div class="act"><span class="st ${cls}">${txt}</span>
+      <input type="date" value="${dates[l.id]}" data-date="${l.id}" class="noprint" title="Дата занятия">
+      <a class="go" href="index.html?lesson=${l.id}">▶ Начать</a><a href="cards.html#${l.id}">📄 Карточка</a></div>`}</div>`;
+}
+
+function renderPlan(done) {
+  const ls = ALL.slice().sort((a, b) => dates[a.id].localeCompare(dates[b.id]) || a.id.localeCompare(b.id));
+  let html = '', cur = '';
+  ls.forEach(l => { const d = parse(dates[l.id]), key = d.getFullYear() + '-' + d.getMonth();
+    if (key !== cur) { if (cur) html += '</div>'; cur = key; html += `<div class="month"><h3>${MON[d.getMonth()]} ${d.getFullYear()}</h3>`; }
+    html += rowHTML(l, done); });
+  document.getElementById('planbody').innerHTML = html + (cur ? '</div>' : '');
+}
+
+// неделя: уроки с датой от сегодня до +7 дней, иначе — два ближайших непроведённых
+function renderWeek(done) {
+  const end = new Date(today); end.setDate(end.getDate() + 7);
+  let ls = ALL.filter(l => !done[l.id] && parse(dates[l.id]) >= today && parse(dates[l.id]) <= end);
+  let note = '';
+  if (!ls.length) { ls = ALL.filter(l => !done[l.id]).sort((a, b) => dates[a.id].localeCompare(dates[b.id])).slice(0, 2); note = 'На этой неделе по плану занятий нет — вот ближайшие.'; }
+  document.getElementById('wrange').textContent = `${today.getDate()} ${MON[today.getMonth()].slice(0, 3)} — ${end.getDate()} ${MON[end.getMonth()].slice(0, 3)}`;
+  if (!ls.length) { document.getElementById('weekbody').innerHTML = '<p>Все уроки проведены. Отличный год! 🎉</p>'; return; }
+  // заранее: пункты, где сказано «за … минут», «заранее», «накануне»
+  const early = /заранее|накануне|за \d|минут до/i;
+  const items = ls.flatMap(l => ((l.card || {}).prep || []).map((t, k) => ({ id: l.id + '|' + k, t, l })));
+  const tips = items.filter(x => early.test(x.t));
+  document.getElementById('weekbody').innerHTML = `${note ? `<p class="muted">${note}</p>` : ''}<div class="week">
+    <div class="wl">${ls.map(l => rowHTML(l, done, true)).join('')}</div>
+    <div><ul class="check">${items.map(x => `<li class="${checks[x.id] ? 'done' : ''}"><input type="checkbox" data-chk="${x.id}" ${checks[x.id] ? 'checked' : ''}><span>${esc(x.t)}<small>${H[x.l.house].icon} ${esc(x.l.title)}</small></span></li>`).join('')}</ul>
+      ${tips.length ? `<div class="tip">⏰ Подготовить заранее: ${tips.map(x => esc(x.t)).join('; ')}</div>` : ''}</div></div>`;
+}
+
+function render() { const done = doneMap(); renderProgress(done); renderWeek(done); renderPlan(done);
+  document.getElementById('start').value = cfg.start; document.getElementById('wday').value = cfg.wday; document.getElementById('order').value = cfg.order; }
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.date && t.value) { dates[t.dataset.date] = t.value; save('rl.plan.dates', dates); render(); }
+  if (t.dataset.chk) { if (t.checked) checks[t.dataset.chk] = true; else delete checks[t.dataset.chk]; save('rl.plan.checks', checks); t.closest('li').classList.toggle('done', t.checked); }
+  if (['start', 'wday', 'order'].includes(t.id) && t.value) { cfg[t.id] = t.value; save('rl.plan.cfg', cfg); dates = autoDates(); save('rl.plan.dates', dates); render(); }
+});
+document.getElementById('shift').onclick = shiftMissed;
+document.getElementById('reset').onclick = () => { dates = autoDates(); save('rl.plan.dates', dates); render(); };
+document.getElementById('pweek').onclick = () => { document.body.classList.add('print-week'); print(); document.body.classList.remove('print-week'); };
+document.getElementById('pplan').onclick = () => print();
+ensureDates(); render();
+</script>
+</body>
+</html>
