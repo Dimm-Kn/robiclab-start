@@ -259,7 +259,7 @@ window.RL = window.RL || {};
   let stageKey = '', prev = {};
   function renderStage(S, L) {
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
-    const key = JSON.stringify([S && S.screen, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
+    const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
       S && S.game && [S.game.round, S.game.rounds, S.game.between, S.game.won, S.game.done, S.game.phase, S.game.beat, S.game.count, S.game.pages, S.game.need, S.game.lo], S && S.paused, S && S.lostPause, Snr.source,
       S && S.lab && S.lab.marks.map(m => m.n)]);
     if (key === stageKey) return; stageKey = key;
@@ -279,10 +279,20 @@ window.RL = window.RL || {};
             ${locked ? '<span class="lock">🔒</span>' : `${today ? '<span class="arrow">▼</span>' : ''}<span class="labchip" data-lab="${x.lesson}" title="Лаборатория: мерить что угодно">🔬</span>`}
             <span class="lbl">${x.icon} ${x.name}${album[x.id] ? ' · ' + album[x.id] + '⭐' : ''}</span></button>`; }).join(''); })()}
         <div class="title-sign">Городок Почему</div>
-        <div class="hud"><button class="gbtn" id="repeat">🔊</button><span class="spacer"></span>
+        <div class="hud"><button class="gbtn" id="repeat">🔊</button><button class="gbtn arcbtn" id="arcade" title="Игры с наклоном">🎮</button><span class="spacer"></span>
           <div class="pillbox">👦👧 «Солнышко»</div><div class="starbox"><span class="st">📒</span><b>${total}</b></div></div>
         <div class="say map-say"><img src="img/robik_happy.webp" alt=""><span>Куда пойдём сегодня?</span></div><div class="brand"><img src="img/logo.svg" alt="робиклаб"></div></div>`;
       emit = [{ type: 'dust', x0: 36, x1: 64, y0: 25, y1: 60, rate: 4, color: '255,250,210' }];
+    }
+    else if (scr === 'arcade') {
+      const GAMES = [['maze', '🟢', 'Лабиринт', 'Докати шарик до домика', 'img/bg_move_room.jpg'], ['globe', '❄️', 'Снежный шар', 'Встряхни — пойдёт снег', 'img/bg_snow.jpg'], ['quiet', '🦉', 'Тихоня', 'Отнеси совёнка, не разбудив', 'img/bg_owl_room_empty.jpg']];
+      const srcNote = RL.Tilt ? { robik: '🤖 Наклоняй Робика', device: '📱 Наклоняй планшет', touch: '👆 Веди пальцем' }[RL.Tilt.state.source] : '';
+      h = S.arcade
+        ? `<div class="scr arcade"><canvas class="arcade-cv" id="arccv"></canvas>${world}${hud(S, null)}
+            <button class="gbtn arcback" id="arcmenu" title="Другие игры">🎮</button><div class="arcsrc" id="arcsrc">${srcNote}</div></div>`
+        : `<div class="scr"><div class="bg" style="background-image:url(img/bg_move_room.jpg)"></div>${actor('robik', ROBIK.happy, 50, 97, 15, 'hover')}${world}${hud(S, null)}
+            <div class="arcmenu">${GAMES.map(([id, ic, name, sub, bg]) => `<button class="arccard" data-arcade="${id}"><span class="ap" style="background-image:url(${bg})"><i>${ic}</i></span><b>${name}</b><small>${sub}</small></button>`).join('')}</div>
+            ${say('Игры с наклоном! Выбирай 🎮')}</div>`;
     }
     else if (scr === 'intro') {
       h = `<div class="scr ${sc.night ? 'night' : ''}"><div class="bg" style="background-image:url(${owlBg(sc.bg)})"></div>
@@ -346,9 +356,12 @@ window.RL = window.RL || {};
       const cvx = CV[L.channel], max = cvx ? Math.max(...vals) * 1.15 || 1 : Math.max(L.channel === 'sound' ? 80 : L.channel === 'light' || L.channel === 'rh' ? 100 : 40, ...vals);
       const X = n === 2 ? [30, 70] : n === 3 ? [30, 50, 70] : [28, 42.7, 57.3, 72];
       const winOpt = g.options.find(o => o.key === S.winner);
+      const none = conds.every(c => S.results[c.key] == null);
       h = `<div class="scr"><div class="bg" style="background-image:url(img/bg_compare.jpg)"></div>
         ${actor('asya', HERO.asya, 11, 92, 27, 'stand')}${actor('tim', HERO.tim, 89, 92, 27, 'stand')}
-        ${conds.map((c, k) => { const win = S.winner === c.key || (S.winner === 'tie' && !c.baseline);
+        ${conds.map((c, k) => { const miss = S.results[c.key] == null;   // не измеряли: пунктирный столбик с вопросом, без короны
+          if (miss) return `<div class="podium n${n}" style="left:${X[k]}%"><div class="col miss" data-h="${n > 2 ? 7 : 6}cqw"><span class="num">?</span></div><div class="pico">${c.icon}</div></div>`;
+          const win = !none && (S.winner === c.key || (S.winner === 'tie' && !c.baseline));
           const snd = L.channel === 'sound';
           // для звука победитель — самый низкий столбик: над ним спит совёнок, а не корона
           const top = win ? (snd && st.rule === 'min' ? '<div class="crown owl"><img src="img/owlet.webp" alt=""><span>z</span></div>' : '<div class="crown">👑</div>') : '';
@@ -358,10 +371,10 @@ window.RL = window.RL || {};
             <div class="col ${cvx ? 'x ch-' + L.channel : snd ? 's' : wet ? 'r' : lit ? 'l' : vals[k] >= 26 ? 'h' : 'w'} ${c.baseline ? 'base' : ''} ${win ? 'win' : ''}" data-h="${(vals[k] / max) * (n > 2 ? 19 : 17)}cqw">${top}${loud}<span class="num">${num(vals[k], L.channel)}${snd || lit || cvx ? '' : '°'}</span></div>
             <div class="pico">${c.icon}</div></div>`; }).join('')}
         ${actor('robik', ROBIK.happy, 50, 40, 12, 'hover')}
-        ${world}${hud(S, L)}${say(S.winner === 'tie' ? (st.tieShort || st.tie) : ((st.winShort && st.winShort[S.winner]) || st.win[S.winner]))}
+        ${world}${hud(S, L)}${none ? say('Сначала измерим — потом сравним! 📏') : say(S.winner === 'tie' ? (st.tieShort || st.tie) : ((st.winShort && st.winShort[S.winner]) || st.win[S.winner]))}
         ${cvx ? `<div class="unitnote"><span>${cvx.up}</span><span>${cvx.down}</span></div>` : L.channel === 'sound' ? '<div class="unitnote"><span>🔊 выше — громче</span><span>🤫 ниже — тише</span></div>' : L.channel === 'light' ? '<div class="unitnote"><span>☀️ выше — светлее</span><span>🌑 ниже — темнее</span></div>' : L.channel === 'rh' ? '<div class="unitnote"><span>💧 выше — влажнее</span><span>☀️ ниже — суше</span></div>' : ''}${holdBtn('next', '▶')}</div>`;
       floor = 88;
-      prev.compareX = X; prev.compareWin = conds.findIndex(c => c.key === S.winner); prev.compareWho = winOpt && winOpt.who;
+      prev.compareX = X; prev.compareWin = none ? -1 : conds.findIndex(c => c.key === S.winner); prev.compareWho = !none && winOpt && winOpt.who;
     }
     else if (scr === 'game' && S.game.kind === 'kitten') {
       // «Грелка для котёнка»: греем Робика, потом он лежит у котёнка, а экран считает, сколько держится тепло
@@ -570,6 +583,8 @@ window.RL = window.RL || {};
     if (!S) return;
     const enter = prev.screen !== scr || prev.i !== S.i;
     if (prev.screen !== scr) Sfx.whoosh();
+    if (scr === 'arcade' && !S.arcade && RL.Arcade) RL.Arcade.preload();
+    if (scr === 'arcade' && S.arcade && RL.Arcade) RL.Arcade.attach($('#arccv'), S.arcade, S.arcN, S.arcLevel); else if (RL.Arcade && RL.Arcade.on && scr !== 'arcade') RL.Arcade.stop();
     if (scr === 'map') { mapLife(); const mg = $('#mapgl'); if (mg) RL.MapFX.attach(mg, 'img/map_empty.jpg?v=36'); const ml = $('#maplife'); if (ml) RL.MapLife.attach(ml); }   /* новые актёры после перерисовки — снова в прогулку */
     const rob = W.actor('robik');
     if (enter && rob && scr === 'intro') { rob.x = -12; const k = rob.k, c = rob.c; rob.k = 4; rob.c = 4; rob.goto(rob.home.x, rob.home.y); setTimeout(() => { rob.k = k; rob.c = c; }, 4500); }   // Робик сам приходит в кадр под рассказ
@@ -581,7 +596,8 @@ window.RL = window.RL || {};
     const nres = Object.keys(S.results || {}).length;
     if (scr === 'measure' && nres > (prev.results || 0) && prev.screen === 'measure') { Sfx.success(); W.burst(16, 30, ['⭐', '✨', '🌟'], 14); rob && rob.hop(1); }
     if (scr === 'lab' && S.lab.count > (prev.marks || 0) && prev.screen === 'lab') { Sfx.success(); W.burst(86, 40, ['📌', '✨', '⭐'], 12); if (rob) { rob.hop(1); rob.gesture('nod', 1.2); } }
-    if (scr === 'compare' && enter) {
+    if (scr === 'compare' && enter && !stage.querySelector('.col:not(.miss)')) { const r = W.actor('robik'); if (r) { r.goto(50, 74); r.gesture && r.gesture('think', 2); } }
+    else if (scr === 'compare' && enter) {
       const cst = L.steps[S.i], why = cst.why && cst.why[S.winner];
       if (why) setTimeout(() => {
         const sy = stage.querySelector('.say'); if (!sy || E.state.screen !== 'compare') return;
@@ -854,7 +870,7 @@ window.RL = window.RL || {};
   function refreshPanel() { panelKey = ''; renderPanel(E.state, E.lesson); }
   function renderPanel(S, L) {
     const j = RL.Journal.list();
-    const key = JSON.stringify([S && S.screen, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.votes, S && S.paused,
+    const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.votes, S && S.paused,
       j.length, Snr.lost && Snr.lost.reason, S && S.lab && S.lab.marks.map(m => m.n), Snr.sim.light.state, Snr.sim.rh.state, Snr.sim.holding, Snr.sim.sound.state, Snr.source, Snr.channel, Snr.calPoints, RL.Voice.muted, subsOn, autopilot, S && S.game && S.game.round]);
     if (key === panelKey) return; panelKey = key;
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
@@ -876,6 +892,9 @@ window.RL = window.RL || {};
         return `<div class="topic ${les ? 'on' : ''}">${x.icon} ${x.name} <small class="muted">· ${x.topic}</small>
         ${les ? `<span class="gos"><button class="go lab" data-lab="${x.lesson}" title="Свободные опыты: мерить что угодно">🔬</button></span>` : '<span class="soon">следующая версия</span>'}</div>
         ${les ? `<div class="lessons">${x.lessons.map((id, k) => { const l = RL.content[id]; return `<button class="lsn ${done.has(id) ? 'done' : ''}" data-start="${id}" title="${l.age} · ${l.minutes} мин">▶ ${k + 1}. ${l.title}${done.has(id) ? ' ✔' : ''}</button>`; }).join('')}</div>` : ''}`; }).join('')}
+        <div class="topic on">🎮 Игры с наклоном <small class="muted">· Робик, планшет или палец</small></div>
+        <div class="lessons"><button class="lsn" data-arcade="maze">▶ Лабиринт</button><button class="lsn" data-arcade="globe">▶ Снежный шар</button><button class="lsn" data-arcade="quiet">▶ Тихоня</button></div>
+        <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button>${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : E.state.arcade === 'quiet' ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
         <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
         <p class="muted">▶ Урок — занятие по сценарию. 🔬 Лаборатория — свободные опыты с тем же датчиком: дети мерят что хотят и сравнивают находки.</p></div>`;
     } else if (L.lab) {
@@ -1031,6 +1050,7 @@ window.RL = window.RL || {};
   // ---------- события ----------
   stage.addEventListener('click', e => {
     const lb = e.target.closest('[data-lab]'); if (lb) { Sfx.tap(); E.startLab(lb.dataset.lab, houseName(lb.dataset.lab)); return; }
+    const ag = e.target.closest('[data-arcade], #arcade, #arcmenu'); if (ag) { Sfx.tap(); if (RL.Tilt) RL.Tilt.ask(); E.arcade(ag.dataset.arcade || null); return; }
     const hm = e.target.closest('#hmenu');
     if (hm) { const c = e.target.closest('[data-start]'); if (c) { Sfx.tap(); E.start(c.dataset.start); } else if (e.target === hm || e.target.id === 'hclose') hm.remove(); return; }
     const t = e.target.closest('button, [data-vote]'); if (!t) return;
@@ -1063,6 +1083,11 @@ window.RL = window.RL || {};
   panel.addEventListener('click', async e => {
     const t = e.target.closest('button, li'); if (!t) return;
     if (t.dataset.start) E.start(t.dataset.start);
+    if (t.dataset.arcade) E.arcade(t.dataset.arcade);
+    if (t.id === 'p-level' && RL.Tilt) RL.Tilt.recenter();
+    if (t.id === 'p-flip' && RL.Tilt) { RL.Tilt.setFlip(!RL.Tilt.state.flip); t.classList.toggle('done', RL.Tilt.state.flip); }
+    if (t.id === 'p-again' && E.state) E.arcade(E.state.arcade, RL.Arcade && RL.Arcade.level() || 0);
+    if (t.dataset.arclevel !== undefined && E.state) E.arcade(E.state.arcade, +t.dataset.arclevel);
     if (t.dataset.lab) E.startLab(t.dataset.lab, houseName(t.dataset.lab));
     if (t.dataset.unpin !== undefined) E.unpin(+t.dataset.unpin);
     if (t.dataset.go !== undefined) E.go(+t.dataset.go);

@@ -135,9 +135,10 @@ RL.Engine = (function () {
     if (st.type === 'compare') {
       const m = L.steps.find(x => x.type === 'measure');
       const cand = {}; m.conditions.filter(c => !c.baseline).forEach(c => { if (S.results[c.key] !== undefined) cand[c.key] = S.results[c.key]; });
-      S.winner = RL.Check.compare(cand, st.rule, st.tolerance);
-      RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 });
-      RL.Voice.say(S.winner === 'tie' ? st.tie : st.win[S.winner]);
+      const none = !m.conditions.some(c => S.results[c.key] !== undefined);   // педагог перешёл к диаграмме, не измерив
+      S.winner = none ? null : RL.Check.compare(cand, st.rule, st.tolerance);
+      RL.Sensor.setDevice({ eyes: none ? 'wait' : 'happy', vibrate: none ? 0 : 1 });
+      RL.Voice.say(none ? 'Сначала измерим — потом сравним!' : S.winner === 'tie' ? st.tie : st.win[S.winner]);
     }
     if (st.type === 'game' && st.game === 'beam') { S.game = { kind: 'beam', flashes: 0, need: st.flashes || 8, lit: false, done: false, won: 0, pos: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
     else if (st.type === 'game' && st.game === 'owl') { S.game = { kind: 'owl', pos: 0, wake: 0, wakes: 0, awake: false, done: false, zone: 'quiet', won: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
@@ -461,6 +462,9 @@ RL.Engine = (function () {
     unpin(i) { if (S && S.lab) { S.lab.marks.splice(i, 1); emit(); } },
     resetRecords() { if (S && S.lab) { const v = RL.Sensor.value; Object.assign(S.lab, { min: r1(v), max: r1(v), recHi: v, recLo: v, rec: null }); emit(); } },
     showMap() { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'map'; S.i = -1; L = null; RL.Voice.say('Это Городок Почему. Здесь в каждом доме живёт своя загадка. Куда пойдём сегодня?', 'narrator'); emit(); },
+    // игры с наклоном (js/tilt.js): id — maze | globe | quiet, без id — выбор игры
+    arcade(id, level) { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'arcade'; S.arcade = id || null; S.arcLevel = level || 0; S.arcN = (S.arcN || 0) + 1; S.i = -1; L = null;
+      if (!id) RL.Voice.say('Игры с наклоном! Выбирай: лабиринт, снежный шар или тихоня.'); emit(); },
     start(lessonId) { saveLab(); L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId); enterStep(0); },
     next() { if (!L) return; if (S.i < L.steps.length - 1) enterStep(S.i + 1); },
     back() { if (!L) return; enterStep(S.i - 1); },

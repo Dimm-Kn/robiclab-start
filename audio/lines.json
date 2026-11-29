@@ -4699,6 +4699,146 @@
    "text": "Мы узнали: по гладкой дорожке машинка катится далеко, а мягкая и пушистая её тормозит! Наклейка «Дорожка» — в альбом группы.",
    "engine": "qwen3",
    "fx": "robotC"
+  },
+  {
+   "id": "cmp_none",
+   "who": "robik",
+   "text": "Сначала измерим — потом сравним!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_menu",
+   "who": "robik",
+   "text": "Игры с наклоном! Выбирай: лабиринт, снежный шар или тихоня.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_maze0",
+   "who": "robik",
+   "text": "Наклоняй — и шарик покатится! Докати его до домика.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_maze1",
+   "who": "robik",
+   "text": "Новый лабиринт! Ищи дорожку к домику.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_maze2",
+   "who": "robik",
+   "text": "Самый хитрый лабиринт — змейкой! Не торопись.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_mazeall",
+   "who": "robik",
+   "text": "Ура! Все лабиринты пройдены! Начнём сначала?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_mazeallst",
+   "who": "robik",
+   "text": "Ура! Все лабиринты пройдены, и звёздочки собраны! Начнём сначала?",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_mazest",
+   "who": "robik",
+   "text": "Шарик дома, и звёздочка с ним! Дальше — новый лабиринт.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_mazewin",
+   "who": "robik",
+   "text": "Шарик дома! Дальше — новый лабиринт.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_globe",
+   "who": "robik",
+   "text": "Это волшебный снежный шар. Встряхни его — и пойдёт снег!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_storm1",
+   "who": "robik",
+   "text": "Ух, какая метель! А теперь не двигай шар — смотри, как снег ложится.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_storm2",
+   "who": "robik",
+   "text": "Опять метель! Тише-тише — пусть снег уляжется.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_calm",
+   "who": "robik",
+   "text": "Снег улёгся. Красиво! Встряхни ещё раз.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_quiet0",
+   "who": "robik",
+   "text": "Совёнок уснул. Отнеси его в гнёздышко — только плавно-плавно, чтобы не разбудить!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_quiet1",
+   "who": "robik",
+   "text": "Ещё один соня! Теперь будь ещё аккуратнее.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_awake",
+   "who": "robik",
+   "text": "Ой, совёнок проснулся! Покачаем его — и снова в путь, ещё тише.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_wake1",
+   "who": "robik",
+   "text": "Тише-тише! Совёнок шевельнулся.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_wake2",
+   "who": "robik",
+   "text": "Осторожно! Ещё рывок — и проснётся.",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_qall",
+   "who": "robik",
+   "text": "Все совята спят в гнёздышке. Вот это тишина!",
+   "engine": "qwen3",
+   "fx": "robotC"
+  },
+  {
+   "id": "arc_qwin",
+   "who": "robik",
+   "text": "Совёнок спит в гнёздышке. Тихо-тихо!",
+   "engine": "qwen3",
+   "fx": "robotC"
   }
  ]
 }

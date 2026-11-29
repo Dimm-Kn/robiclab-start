@@ -2,6 +2,7 @@
 // Каналы: t — температура (°C), sound — громкость (дБ, условные), light, rh, pulse (уд/мин), force (Н), dist (см), ph.
 // Источники: симулятор (по умолчанию), USB через Web Serial, микрофон компьютера (только канал звука).
 // Формат строки от прошивки (предположение, сверить с протоколом РобикЛаб):
+//   a=0.12,-0.40,0.91 (акселерометр, g — для игр с наклоном)
 //   t=23.4   s=61.0   l=55   h=48   p=95   f=3.2   d=120   ph=6.8   или   {"ch":"t","v":23.4} / {"ch":"sound","v":61}
 // Команды на датчик (глаза, вибрация) уходят строками: eyes=warm, vib=1
 window.RL = window.RL || {};
@@ -102,6 +103,8 @@ RL.Sensor = (function () {
   function parseLine(line) {
     if (!line) return;
     try { if (line[0] === '{') { const o = JSON.parse(line); if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
+    const a = line.match(/^a\s*[:=]\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i);   // акселерометр Робика, в g: a=0.12,-0.40,0.91
+    if (a) { if (RL.Tilt) RL.Tilt.feed(+a[1], +a[2], +a[3]); lastSerialAt = performance.now(); return; }
     const m = line.match(/^(ph|t|s|l|h|p|f|d)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
     if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh', p: 'pulse', f: 'force', d: 'dist', ph: 'ph' }[m[1].toLowerCase()]] = +m[2];
     if (m || line[0] === '{') { lastSerialAt = performance.now(); if (lost && lost.reason === 'silent') { lost = null; emitDevice(); } }

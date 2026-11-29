@@ -8,7 +8,7 @@ RL.content['sound-1'] = {
   id: 'sound-1',
   house: 'sound',
   title: 'Тише, совёнок спит!',
-  age: '1 класс, 7 лет',
+  age: '6–7 лет',
   minutes: 15,
   channel: 'sound',        // канал датчика: громкость
   unit: ' дБ',

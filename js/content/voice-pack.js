@@ -4683,6 +4683,146 @@ RL.voicePack = {
    "id": "move3_sticker",
    "fx": "robotC",
    "gain": 0.56
+  },
+  "сначала измерим потом сравним": {
+   "file": "audio/vo/cmp_none.mp3",
+   "who": "robik",
+   "id": "cmp_none",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "игры с наклоном выбирай лабиринт снежный шар или тихоня": {
+   "file": "audio/vo/arc_menu.mp3",
+   "who": "robik",
+   "id": "arc_menu",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "наклоняй и шарик покатится докати его до домика": {
+   "file": "audio/vo/arc_maze0.mp3",
+   "who": "robik",
+   "id": "arc_maze0",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "новый лабиринт ищи дорожку к домику": {
+   "file": "audio/vo/arc_maze1.mp3",
+   "who": "robik",
+   "id": "arc_maze1",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "самый хитрый лабиринт змейкой не торопись": {
+   "file": "audio/vo/arc_maze2.mp3",
+   "who": "robik",
+   "id": "arc_maze2",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "ура все лабиринты пройдены начнем сначала": {
+   "file": "audio/vo/arc_mazeall.mp3",
+   "who": "robik",
+   "id": "arc_mazeall",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "ура все лабиринты пройдены и звездочки собраны начнем сначала": {
+   "file": "audio/vo/arc_mazeallst.mp3",
+   "who": "robik",
+   "id": "arc_mazeallst",
+   "fx": "robotC",
+   "gain": 0.65
+  },
+  "шарик дома и звездочка с ним дальше новый лабиринт": {
+   "file": "audio/vo/arc_mazest.mp3",
+   "who": "robik",
+   "id": "arc_mazest",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "шарик дома дальше новый лабиринт": {
+   "file": "audio/vo/arc_mazewin.mp3",
+   "who": "robik",
+   "id": "arc_mazewin",
+   "fx": "robotC",
+   "gain": 0.95
+  },
+  "это волшебный снежный шар встряхни его и пойдет снег": {
+   "file": "audio/vo/arc_globe.mp3",
+   "who": "robik",
+   "id": "arc_globe",
+   "fx": "robotC",
+   "gain": 0.77
+  },
+  "ух какая метель а теперь не двигай шар смотри как снег ложится": {
+   "file": "audio/vo/arc_storm1.mp3",
+   "who": "robik",
+   "id": "arc_storm1",
+   "fx": "robotC",
+   "gain": 0.66
+  },
+  "опять метель тише тише пусть снег уляжется": {
+   "file": "audio/vo/arc_storm2.mp3",
+   "who": "robik",
+   "id": "arc_storm2",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "снег улегся красиво встряхни еще раз": {
+   "file": "audio/vo/arc_calm.mp3",
+   "who": "robik",
+   "id": "arc_calm",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "совенок уснул отнеси его в гнездышко только плавно плавно чтобы не разбудить": {
+   "file": "audio/vo/arc_quiet0.mp3",
+   "who": "robik",
+   "id": "arc_quiet0",
+   "fx": "robotC",
+   "gain": 0.58
+  },
+  "еще один соня теперь будь еще аккуратнее": {
+   "file": "audio/vo/arc_quiet1.mp3",
+   "who": "robik",
+   "id": "arc_quiet1",
+   "fx": "robotC",
+   "gain": 0.68
+  },
+  "ой совенок проснулся покачаем его и снова в путь еще тише": {
+   "file": "audio/vo/arc_awake.mp3",
+   "who": "robik",
+   "id": "arc_awake",
+   "fx": "robotC",
+   "gain": 0.67
+  },
+  "тише тише совенок шевельнулся": {
+   "file": "audio/vo/arc_wake1.mp3",
+   "who": "robik",
+   "id": "arc_wake1",
+   "fx": "robotC",
+   "gain": 0.64
+  },
+  "осторожно еще рывок и проснется": {
+   "file": "audio/vo/arc_wake2.mp3",
+   "who": "robik",
+   "id": "arc_wake2",
+   "fx": "robotC",
+   "gain": 1.0
+  },
+  "все совята спят в гнездышке вот это тишина": {
+   "file": "audio/vo/arc_qall.mp3",
+   "who": "robik",
+   "id": "arc_qall",
+   "fx": "robotC",
+   "gain": 0.63
+  },
+  "совенок спит в гнездышке тихо тихо": {
+   "file": "audio/vo/arc_qwin.mp3",
+   "who": "robik",
+   "id": "arc_qwin",
+   "fx": "robotC",
+   "gain": 0.87
   }
  }
 };
