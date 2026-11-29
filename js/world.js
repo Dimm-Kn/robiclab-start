@@ -151,6 +151,12 @@ RL.World = (function () {
     fireflies: (e, dt) => { e.acc += dt * (e.rate || 1.2); while (e.acc > 1) { e.acc--; P({ kind: 'glow', x: rnd(e.x0, e.x1), y: rnd(e.y0, e.y1), vx: rnd(-2, 2), vy: rnd(-2, 2), life: rnd(5, 9), size: rnd(0.25, 0.45), color: '200,255,140', wander: 1, blink: 1 }); } },
     // «Zzz» над спящими
     zzz: (e, dt) => { e.acc += dt * (e.rate || 0.7); while (e.acc > 1) { e.acc--; P({ kind: 'text', text: 'z', x: e.x, y: e.y, vx: rnd(0.5, 1.5), vy: -2.2, life: 3.2, size: rnd(1.6, 2.4), color: '230,235,255', sway: 1.2, grow: 0.5 }); } },
+    // пар над горячим: мягкие клубы поднимаются, растут, тают и качаются (v37)
+    steam: (e, dt) => { e.acc += dt * (e.rate || 2); while (e.acc > 1) { e.acc--; P({ kind: 'puff', x: e.x + rnd(-e.w, e.w) * 0.4, y: e.y, vx: rnd(-0.3, 0.3), vy: rnd(-3.2, -2), drag: 0.15, life: rnd(2.2, 3.4), size: e.w * 0.45, grow: e.w * 1.3, color: '255,255,255', alpha: 0.22, sway: 0.9 }); } },
+    // пузырьки в жидкости: всплывают с покачиванием, лопаются наверху
+    bubbles: (e, dt) => { e.acc += dt * (e.rate || 1.5); while (e.acc > 1) { e.acc--; const y = rnd(e.y0 + (e.y1 - e.y0) * 0.6, e.y1); P({ kind: 'bubble', x: rnd(e.x0, e.x1), y, vx: 0, vy: rnd(-2.4, -1.2), life: Math.max(0.4, (y - e.y0) / 1.8), size: rnd(0.12, 0.26), color: '255,255,255', alpha: 0.8, sway: 0.6 }); } },
+    // искорки: звёзды мигают, снег и лёд поблёскивают
+    twinkle: (e, dt) => { e.acc += dt * (e.rate || 1); while (e.acc > 1) { e.acc--; P({ kind: 'spark', x: rnd(e.x0, e.x1), y: rnd(e.y0, e.y1), life: rnd(0.9, 1.6), size: e.kind === 'star' ? rnd(0.35, 0.6) : rnd(0.4, 0.8), color: e.kind === 'magic' ? '255,236,150' : e.kind === 'snow' ? '235,248,255' : '255,250,225', alpha: 1 }); } },
     // звуковые волны: сила зависит от громкости
     rings: (e, dt) => { const lv = e.level ? e.level() : 0.5; e.acc += dt * (0.6 + lv * 4); while (e.acc > 1) { e.acc--; P({ kind: 'ring', x: e.x, y: e.y, life: 1.4, size: 1.5, grow: 6 + lv * 16, color: e.color || '255,210,90', alpha: 0.35 + lv * 0.6, width: 0.2 + lv * 0.5 }); } }
   };
@@ -195,6 +201,18 @@ RL.World = (function () {
         ctx.font = `${s * u}px "Segoe UI Emoji","Segoe UI Black",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         if (p.color.length < 16 && p.color.indexOf(',') > 0) ctx.fillStyle = `rgba(${p.color},1)`; else ctx.fillStyle = '#fff';
         ctx.fillText(p.text, 0, 0); ctx.restore();
+      } else if (p.kind === 'puff') {
+        const k = p.age / p.life, r = (p.size + p.grow * k) * u, g = ctx.createRadialGradient(X, Y, 0, X, Y, r);
+        ctx.globalAlpha = Math.max(0, fade * Math.sin(Math.PI * Math.min(1, k * 1.15)));
+        g.addColorStop(0, `rgba(${p.color},.9)`); g.addColorStop(.55, `rgba(${p.color},.35)`); g.addColorStop(1, `rgba(${p.color},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fill();
+      } else if (p.kind === 'bubble') {
+        const r = p.size * u; ctx.strokeStyle = `rgba(${p.color},.75)`; ctx.lineWidth = Math.max(1, r * 0.25); ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.stroke();
+        ctx.fillStyle = `rgba(${p.color},.8)`; ctx.beginPath(); ctx.arc(X - r * 0.35, Y - r * 0.35, r * 0.28, 0, 7); ctx.fill();
+      } else if (p.kind === 'spark') {
+        const k = Math.sin(Math.PI * p.age / p.life), s = p.size * u * k; ctx.globalAlpha = Math.max(0, k * p.alpha);
+        ctx.save(); ctx.translate(X, Y); ctx.rotate(p.age * 0.8); ctx.fillStyle = `rgba(${p.color},1)`; ctx.beginPath();
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? s * 0.22 : s; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill();
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 0.8); g.addColorStop(0, `rgba(${p.color},.7)`); g.addColorStop(1, `rgba(${p.color},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 0.8, 0, 7); ctx.fill(); ctx.restore();
       } else if (p.kind === 'shard') {
         ctx.save(); ctx.translate(X, Y); ctx.rotate(p.rot); ctx.fillStyle = 'rgba(220,245,255,.9)'; ctx.strokeStyle = 'rgba(255,255,255,1)'; ctx.lineWidth = dpr;
         const s = p.size * u; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 0.7, s * 0.3); ctx.lineTo(-s * 0.5, s * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();

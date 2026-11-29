@@ -524,6 +524,9 @@ window.RL = window.RL || {};
     stage.innerHTML = h;
     stage.classList.toggle('nosubs', !subsOn);
     if (keep) stage.querySelectorAll('.say').forEach(s => s.classList.add('still'));
+    // живой фон домика (v37): растения, вода, огонь, свет — WebGL-слой и частицы фона
+    const sbg = scr !== 'map' && RL.SceneFX && stage.querySelector('.scr > .bg');
+    if (sbg) { const url = (/url\(["']?([^"')]+)/.exec(sbg.style.backgroundImage) || [])[1]; if (url && RL.SceneFX.attach(sbg, url)) emit = emit.concat(RL.SceneFX.emitters(url)); }
     W.attach(stage, { emitters: emit, floor, keep });
     const calm = scr === 'measure' || scr === 'lab';   // идёт замер: внимание на прибор, музыка и фон тише
     RL.Music.calm = calm;
