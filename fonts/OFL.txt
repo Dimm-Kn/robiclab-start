@@ -1,0 +1,2 @@
+Nunito (Black 900, подмножества latin и cyrillic) — Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
+Лицензия: SIL Open Font License 1.1 — https://openfontlicense.org. Файлы получены с Google Fonts.

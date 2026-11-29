@@ -44,8 +44,15 @@ RL.Tilt = (function () {
     if (asked) return; asked = true;
     try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().catch(() => {}); } catch (e) {}
   }
-  addEventListener('keydown', e => { if (/^Arrow/.test(e.key)) keys[e.key] = 1; if (e.key === ' ' && RL.Arcade && RL.Arcade.on) st.shake = Math.min(1, st.shake + 0.5); });
-  addEventListener('keyup', e => { delete keys[e.key]; });
+  // стрелки (v44): зажали и держим — корзинка разгоняется плавно; «дёрганые» нажатия (снова нажали сразу после отпускания,
+  // резко сменили направление) — это толчок, как если бы дёрнули Робика: совёнок в «Тихоне» его почувствует
+  let keyUpAt = 0, keyUpDir = 0;
+  const dirOf = k => k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+  addEventListener('keydown', e => {
+    if (/^Arrow/.test(e.key) && !e.repeat) { const d = dirOf(e.key), now = performance.now(), other = d && keys[d > 0 ? 'ArrowLeft' : 'ArrowRight'];
+      if (d && (other || (now - keyUpAt < 350) || (keyUpDir && keyUpDir !== d && now - keyUpAt < 700))) st.jx += d * 0.3 * (st.flip ? -1 : 1); }
+    if (/^Arrow/.test(e.key)) keys[e.key] = 1; if (e.key === ' ' && RL.Arcade && RL.Arcade.on) st.shake = Math.min(1, st.shake + 0.5); });
+  addEventListener('keyup', e => { if (/^Arrow/.test(e.key)) { keyUpAt = performance.now(); keyUpDir = dirOf(e.key); } delete keys[e.key]; });
   return {
     feed, ask, state: st,
     // палец: следим только за первым касанием — второй палец не мешает
@@ -66,7 +73,8 @@ RL.Tilt = (function () {
       let tx = 0, ty = 0;
       if (st.source !== 'touch') { const f = st.flip ? -1 : 1; tx = curve(st.raw[0]) * f; ty = curve(st.raw[1]) * f; }
       else { tx = ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 0.7; ty = ((keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)) * 0.7; }
-      const k = 1 - Math.exp(-dt * 14); st.x += (tx - st.x) * k; st.y += (ty - st.y) * k;
+      const keyed = st.source === 'touch' && !ptr, k = 1 - Math.exp(-dt * (keyed ? 2.2 : 14));   // стрелки: плавный разгон и торможение (~0,5 с)
+      st.x += (tx - st.x) * k; st.y += (ty - st.y) * k;
       st.shake *= Math.exp(-dt * 1.6); st.jx *= Math.exp(-dt * 8);
     }
   };

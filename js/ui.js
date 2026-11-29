@@ -320,7 +320,9 @@ window.RL = window.RL || {};
     else if (scr === 'measure') {
       const c = st.conditions[S.cond];
       const target = c.key === 'water' && sc.target ? `<div class="target-ring" style="left:${sc.target[0]}%;top:${sc.target[1]}%;width:${sc.targetSize}cqw;height:${sc.targetSize}cqw"></div>` : '';
-      const ip = c.at || sc.item, item = sc.item && has(c.img) ? `<img class="citem" src="${c.img}" style="left:${ip[0]}%;top:${ip[1]}%;height:${sc.item[2] * (c.scale || 1)}cqw" alt="">` : '';
+      const rm = /ramp_(low|mid|high)\.webp$/.exec(c.img || ''), RB = rm && RAMP[rm[1]];
+      const ip = c.at || sc.item, item = RB ? `<div class="rampbox" id="rampbox" data-r="${rm[1]}" style="left:55%;top:${80 - RB.h * .017 / 56.25 * 100}%;width:${RB.w * .017}cqw;height:${RB.h * .017}cqw"><img src="img/codex/ramp_${rm[1]}_nocar.webp" alt=""><img class="rcar" id="rcar" src="img/codex/toy_car.webp" alt=""></div>`
+        : sc.item && has(c.img) ? `<img class="citem" src="${c.img}" style="left:${ip[0]}%;top:${ip[1]}%;height:${sc.item[2] * (c.scale || 1)}cqw" alt="">` : '';
       const hands = item ? '' : has(c.howto) ? howto(c.howto, sc.meter ? 'r' : '') : c.key === 'hand' ? '<div class="hands">🤲</div>' : L.channel === 't' && c.key !== 'water' ? `<div class="hands">${c.icon}</div>` : '';
       // луч фонарика к Робику: яркость луча = показание датчика; посередине — преграда, которую сейчас ставят
       const beam = sc.beam ? `<svg class="lbeam" id="lbeam" viewBox="0 0 100 56.25" preserveAspectRatio="none"><defs><linearGradient id="lbg" x1="1" x2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe680" stop-opacity=".15"/></linearGradient></defs>
@@ -366,7 +368,8 @@ window.RL = window.RL || {};
           // для звука победитель — самый низкий столбик: над ним спит совёнок, а не корона
           const top = win ? (snd && st.rule === 'min' ? '<div class="crown owl"><img src="img/owlet.webp" alt=""><span>z</span></div>' : '<div class="crown">👑</div>') : '';
           const lit = L.channel === 'light' || L.channel === 'rh', wet = L.channel === 'rh';
-          const loud = cvx ? `<span class="lvl">${cvx.lvl.find(([t]) => vals[k] >= t)[1]}</span>` : wet ? `<span class="lvl">${vals[k] >= 70 ? '💧' : vals[k] >= 50 ? '🌥️' : '☀️'}</span>` : snd ? `<span class="lvl">${vals[k] >= 65 ? '🔊' : vals[k] >= 55 ? '🔉' : '🔈'}</span>` : lit ? `<span class="lvl">${vals[k] >= 70 ? '☀️' : vals[k] >= 30 ? '🌤️' : '🌑'}</span>` : '';
+          const tall = vals[k] / max * (n > 2 ? 19 : 17) >= 6;
+          const loud = !tall ? '' : cvx ? `<span class="lvl">${cvx.lvl.find(([t]) => vals[k] >= t)[1]}</span>` : wet ? `<span class="lvl">${vals[k] >= 70 ? '💧' : vals[k] >= 50 ? '🌥️' : '☀️'}</span>` : snd ? `<span class="lvl">${vals[k] >= 65 ? '🔊' : vals[k] >= 55 ? '🔉' : '🔈'}</span>` : lit ? `<span class="lvl">${vals[k] >= 70 ? '☀️' : vals[k] >= 30 ? '🌤️' : '🌑'}</span>` : '';
           return `<div class="podium n${n}" style="left:${X[k]}%">
             <div class="col ${cvx ? 'x ch-' + L.channel : snd ? 's' : wet ? 'r' : lit ? 'l' : vals[k] >= 26 ? 'h' : 'w'} ${c.baseline ? 'base' : ''} ${win ? 'win' : ''}" data-h="${(vals[k] / max) * (n > 2 ? 19 : 17)}cqw">${top}${loud}<span class="num">${num(vals[k], L.channel)}${snd || lit || cvx ? '' : '°'}</span>${S.prevResults && S.prevResults[c.key] != null ? `<i class="ghost" style="bottom:${Math.min(1.1, S.prevResults[c.key] / max) * (n > 2 ? 19 : 17)}cqw" title="Первый замер"></i>` : ''}</div>
             <div class="pico">${c.icon}</div></div>`; }).join('')}
@@ -384,7 +387,7 @@ window.RL = window.RL || {};
       h = `<div class="scr explain"><div class="bg" style="background-image:url(img/bg_compare.jpg)"></div>
         ${actor('asya', HERO.asya, 11, 92, 27, 'stand')}${actor('tim', HERO.tim, 89, 92, 27, 'stand')}
         <div class="ewin">${pic}<b>?</b></div>
-        ${actor('robik', ROBIK.wait, 50, 95, 14, 'hover')}
+        ${actor('robik', ROBIK.wait, 68, 62, 13, 'hover')}
         <div class="ideas">${S.ideas.map((t, k) => `<div class="idea i${k % 4}"><span>💬</span>${esc(t)}</div>`).join('')}</div>
         ${world}${hud(S, L)}${say('Почему так вышло? 🧠')}${holdBtn('next', '▶')}</div>`;
       floor = 88;
@@ -432,7 +435,7 @@ window.RL = window.RL || {};
       const hook = st.hook || [34, 4];
       const skin = sk === 'heart' ? `<div class="zheart" id="zheart">${im('img/codex/heart.webp', '❤️')}</div><div class="zpace"><span>🐢 реже</span><span>чаще 🐇</span></div>`
         : sk === 'crane' ? `<i class="zrope" id="zrope" style="left:${hook[0]}%;top:${hook[1]}%"></i><div class="zcrate" id="zcrate" style="left:${hook[0]}%">${im('img/codex/crate.webp', '📦')}</div>`
-        : sk === 'track' ? `<div class="ztrack"><div class="zgoal" style="left:${l0}%;width:${Math.max(2, l1 - l0)}%"><b>${r.icon}</b></div><div class="zrider ${st.rider && /frog/.test(st.rider) ? 'hop' : ''}" id="zrider">${im(st.rider || 'img/codex/toy_car.webp', st.riderAlt || '🚗')}</div><span class="zstart">🤖</span></div>`
+        : sk === 'track' ? `<div class="ztrack"><div class="zgoal" style="left:${l0}%;width:${Math.max(2, l1 - l0)}%"><b>${r.icon}</b></div><div class="zrider ${st.rider && /frog/.test(st.rider) ? 'hop' : ''}" id="zrider">${im(st.rider || 'img/codex/toy_car.webp', st.riderAlt || '🚗')}</div></div>`
         : sk === 'potion' ? `<div class="zflask" id="zflask"><div class="zliq" id="zliq"></div>${im('img/codex/flask.webp', '')}<div class="zbub"></div></div><div class="zphscale"><span>🍋</span><span>💧</span><span>🧼</span></div>` : '';
       const guest = st.guest === 'shum' ? actor('shum', 'img/shumozavr.webp', 76, 91, 30, 'stand', 'data-depth="0.4" data-anim="bouncy"') : '';
       h = `<div class="scr meas ${st.night ? 'night' : ''} ${sk ? 'sk-' + sk : ''}"><div class="bg" style="background-image:url(${st.bg})"></div>${react(L, [st.guest ? 30 : 50, 70])}
@@ -510,7 +513,7 @@ window.RL = window.RL || {};
         ${world}${hud(S, L)}
         ${say(g.done ? 'Ура, печенье!' : g.awake ? 'Ой! Совёнок проснулся…' : 'Тихо — я иду. Шумно — стою.')}
         <div class="gauge"><div class="arc"></div><div class="needle" id="needle"></div><div class="glab">🤫</div><div class="grab">📣</div></div>
-        <div class="trail"><div class="tr-fill" id="trail"></div><span class="tr-r">🤖</span><span class="tr-c">🍪</span></div>
+        <div class="trail"><div class="tr-fill" id="trail"></div><span class="tr-r">👣</span><span class="tr-c">🍪</span></div>
         ${holdBtn('next', '▶')}</div>`;
       floor = 95;
     }
@@ -597,7 +600,30 @@ window.RL = window.RL || {};
     const pic = x => has(x.img) ? `<img src="${x.img}" alt="">` : `<span class="fi">${x.icon}</span>`;
     const cap = tie ? (c.tieShort || '') : ((c.winShort && c.winShort[S.winner]) || '');
     return `<div class="formula n${got.length}">${got.map((x, k) => `<div class="fq ${k === 0 && !tie ? 'win' : ''}">${k === 0 && !tie ? '<span class="fc">👑</span>' : ''}${pic(x)}<small>${x.label}</small></div>`).join(`<b class="fgt">${tie ? '=' : '›'}</b>`)}</div>
-      <div class="fcap">${cap.split('!')[0]}${cap ? '!' : ''}</div>`;
+      <div class="fcap">${capText(cap, tie ? '' : got[0].label)}</div>`;
+  }
+  // подпись итога: слова из winShort без значков, с названием победителя из замера («Три книжки — дальше всех!»)
+  const capText = (cap, label) => { const w = (cap.split('!')[0] || '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, '').replace(/\s+/g, ' ').trim(); if (!w) return label ? label + '!' : '';
+    return label && !w.toLowerCase().includes(label.toLowerCase()) ? `${label} — ${w}!` : w.replace(/^./, c => c.toUpperCase()) + '!'; };
+  // «Горка для машинки»: машинка съезжает с горки и катится по полу на столько, сколько показывает датчик расстояния (v44)
+  const RAMP = { low: { w: 1197, h: 292, p0: [17.2, 7.0], p1: [99.9, 83.4] }, mid: { w: 1201, h: 465, p0: [16.5, 7.6], p1: [99.9, 92.5] }, high: { w: 1185, h: 695, p0: [18.0, 7.7], p1: [99.8, 95.0] } };
+  let rampRaf = 0;
+  function rampCar() {
+    cancelAnimationFrame(rampRaf);
+    const car = $('#rcar'), box = $('#rampbox'); if (!car || !box) return;
+    const R = RAMP[box.dataset.r], ang = Math.atan2((R.p1[1] - R.p0[1]) * R.h, (R.p1[0] - R.p0[0]) * R.w) * 180 / Math.PI;
+    const FLOOR = 20 / (R.w * .017) * 100;   // пол от конца горки (~75 %) до 95 % сцены, в % ширины горки
+    let s = 0, sp = 0, last = performance.now();
+    const place = () => { const on = s <= 1, k = Math.min(1, s), x = on ? R.p0[0] + (R.p1[0] - R.p0[0]) * k : R.p1[0] + (s - 1) * FLOOR, y = on ? R.p0[1] + (R.p1[1] - R.p0[1]) * k : 100;
+      car.style.left = x + '%'; car.style.top = y + '%'; car.style.transform = `translate(-50%, -100%) rotate(${on ? ang * Math.min(1, k * 12) : 0}deg)`; };
+    const tick = t => {
+      if (!car.isConnected) return; const dt = Math.min(.05, (t - last) / 1000); last = t;
+      const S = E.state, base = S && S.start != null ? S.start : Snr.value, d = Snr.value - base;
+      const tgt = d < 4 ? 0 : 1 + Math.min(1, d / 180);
+      if (tgt > s) { sp = Math.min(2.4, sp + (s < 1 ? 3.5 : 0.6) * dt); s = Math.min(tgt, s + Math.max(sp, (tgt - s) * 2.5) * dt); }
+      else { sp = 0; s += (tgt - s) * (1 - Math.exp(-dt * 3)); }
+      place(); rampRaf = requestAnimationFrame(tick); };
+    place(); rampRaf = requestAnimationFrame(tick);
   }
   const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   function found(L, S) { const c = L.steps.find(x => x.type === 'compare'); const f = c && c.found && S.winner && c.found[S.winner]; return f ? f + '!' : ''; }
@@ -617,6 +643,7 @@ window.RL = window.RL || {};
     if (!S) return;
     const enter = prev.screen !== scr || prev.i !== S.i;
     if (prev.screen !== scr) Sfx.whoosh();
+    if (scr === 'measure') rampCar();
     if (scr === 'arcade' && !S.arcade && RL.Arcade) RL.Arcade.preload();
     if (scr === 'arcade' && S.arcade && RL.Arcade) RL.Arcade.attach($('#arccv'), S.arcade, S.arcN, S.arcLevel); else if (RL.Arcade && RL.Arcade.on && scr !== 'arcade') RL.Arcade.stop();
     if (scr === 'map') { mapLife(); const mg = $('#mapgl'); if (mg) RL.MapFX.attach(mg, 'img/map_empty.jpg?v=36'); const ml = $('#maplife'); if (ml) RL.MapLife.attach(ml); }   /* новые актёры после перерисовки — снова в прогулку */
