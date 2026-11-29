@@ -104,6 +104,20 @@ RL.Engine = (function () {
   let S = null;          // состояние
   let timers = [];
   let roundsPref = 0;    // число туров «Согрей Робика» из пульта (0 — как в контент-пакете)
+  // уровень группы (v44): 1 — Исследователь (5 лет), 2 — Учёный (6 лет), 3 — Изобретатель (7 лет)
+  let level = 2; try { level = +localStorage.getItem('rl.level') || 2; } catch (e) {}
+  const LINES = { explain: 'Как вы думаете, почему так вышло? Расскажите мне — я запишу ваши мысли!',
+    fair: 'Меняем только одно, а всё остальное не трогаем. Тогда опыт честный!',
+    again: 'Проверим ещё раз? Настоящие учёные всегда повторяют опыт.',
+    invent: 'А теперь придумайте свой опыт! В лаборатории можно мерить что угодно.' };
+  // с уровня «Учёный» после диаграммы идёт шаг «Объясни»: версии детей записывает педагог
+  function withLevel(base) {
+    if (!base || level < 2) return base;
+    const steps = base.steps.slice(), k = steps.findIndex(x => x.type === 'compare');
+    if (k >= 0) steps.splice(k + 1, 0, { id: 'explain', type: 'explain', title: 'Объясни: почему так вышло?',
+      hint: 'Дайте высказаться нескольким детям. Каждую версию запишите в пульте коротко, словами ребёнка. Не исправляйте и не подсказывайте: версия — это догадка, её можно проверить в лаборатории.' });
+    return Object.assign({}, base, { steps });
+  }
 
   function emit() { subs.forEach(fn => fn(S, L)); }
   // таймеры шагов умеют вставать на паузу и продолжать с того же места
@@ -119,7 +133,7 @@ RL.Engine = (function () {
   function fresh(lessonId) {
     return { lessonId, screen: 'map', i: -1, paused: false, votes: {}, results: {}, cond: 0, start: null,
              winner: null, game: null, reaction: null, startedAt: Date.now(), saved: false,
-             stars: 0, awarded: {}, hold: 0, holdP: 0 };
+             stars: 0, awarded: {}, hold: 0, holdP: 0, ideas: [], prevResults: null, again: false };
   }
 
   function enterStep(i) {
@@ -132,6 +146,8 @@ RL.Engine = (function () {
     if (st.type === 'intro') { RL.Sensor.setDevice({ eyes: (st.device && st.device.eyes) || 'blue' }); RL.Voice.sayParts([{ text: st.narration, who: 'narrator' }].concat(st.lines || [], [{ text: st.say, who: 'robik' }])); }   // lines — реплики гостей сцены
     if (st.type === 'guess') { st.options.forEach(o => { if (!(o.key in S.votes)) S.votes[o.key] = 0; }); RL.Voice.sayParts([{ text: st.say, who: 'robik' }].concat(st.options.map(o => ({ text: o.say, who: o.who || 'robik' })))); }
     if (st.type === 'measure') { S.cond = 0; S.results = {}; startCondition(); }
+    if ((st.type === 'explain' || st.type === 'sticker') && S.winner == null) judge();
+    if (st.type === 'explain') { RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(LINES.explain); }
     if (st.type === 'compare') {
       const m = L.steps.find(x => x.type === 'measure');
       const cand = {}; m.conditions.filter(c => !c.baseline).forEach(c => { if (S.results[c.key] !== undefined) cand[c.key] = S.results[c.key]; });
@@ -148,7 +164,7 @@ RL.Engine = (function () {
     else if (st.type === 'game' && st.game === 'rainbow') { S.game = { kind: 'rainbow', round: 1, rounds: st.rounds || 3, phase: 'wet', base: RL.Sensor.value, peak: null, progress: 0, won: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
     else if (st.type === 'game' && st.game === 'zone') { S.game = { kind: 'zone', round: 1, rounds: st.rounds.length, phase: 'play', hold: 0, lastT: 0, zone: 'low', won: 0, saidZone: 'ok', roundAt: performance.now() }; zoneSetup(); RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.sayParts([{ text: st.say, who: 'robik' }, { text: st.rounds[0].say, who: st.rounds[0].who || 'robik' }]); }
     else if (st.type === 'game') { S.game = { kind: st.game === 'cloud' ? 'cloud' : 'ice', round: 1, rounds: roundsPref || st.rounds, base: RL.Sensor.value, progress: 0, between: false, won: 0 }; RL.Sensor.setDevice({ eyes: 'blue' }); RL.Voice.say(st.say); }
-    if (st.type === 'sticker') { finish(); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 }); RL.Voice.say(st.say); }
+    if (st.type === 'sticker') { finish(); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 }); RL.Voice.sayParts([{ text: st.say, who: 'robik' }].concat(level >= 3 ? [{ text: LINES.invent, who: 'robik' }] : [])); }
     emit();
   }
 
@@ -157,7 +173,8 @@ RL.Engine = (function () {
     S.start = RL.Sensor.value; S.condStartedAt = performance.now();
     S.hold = 0; S.holdP = 0; S.disturbed = false; S.same = false; S.lastTick = 0;
     RL.Sensor.setDevice({ eyes: 'wait', vibrate: 1 });
-    RL.Voice.say(c.say);
+    const first = S.cond === 0 ? (S.again ? LINES.again : level >= 3 ? LINES.fair : '') : '';   // уровень 3: правило честного опыта
+    RL.Voice.sayParts([{ text: first, who: 'robik' }, { text: c.say, who: 'robik' }]);
   }
 
   function recordCondition(v) {
@@ -212,6 +229,12 @@ RL.Engine = (function () {
     later(2800, () => { g.round++; g.need = st.patterns[g.round - 1]; g.tries = 0; RL.Voice.say(st.lines.listen); later(1800, () => drumListen()); emit(); });
   }
 
+  // победитель по замеру (нужен «Объясни» и наклейке, если диаграмму пропустили)
+  function judge() {
+    const m = L.steps.find(x => x.type === 'measure'), c = L.steps.find(x => x.type === 'compare'); if (!m || !c) return;
+    const cand = {}; m.conditions.filter(x => !x.baseline).forEach(x => { if (S.results[x.key] !== undefined) cand[x.key] = S.results[x.key]; });
+    if (Object.keys(cand).length) S.winner = RL.Check.compare(cand, c.rule, c.tolerance);
+  }
   function finish() {
     if (S.saved) return; S.saved = true;
     RL.Journal.addSticker(L.house);
@@ -219,7 +242,7 @@ RL.Engine = (function () {
     const top = Math.max(0, ...Object.values(S.votes));
     const guessed = S.winner && S.winner !== 'tie' && top > 0 ? S.votes[S.winner] === top : null;
     RL.Journal.add({ date: new Date().toISOString(), kind: 'lesson', lesson: L.id, title: L.title, votes: { ...S.votes },
-      results: { ...S.results }, unit: L.unit, stars: S.stars, winner: S.winner, guessed, gameRounds: S.game ? S.game.won : 0, wakes: S.game && S.game.wakes,
+      results: { ...S.results }, prev: S.prevResults ? { ...S.prevResults } : undefined, level, ideas: S.ideas.length ? S.ideas.slice() : undefined, unit: L.unit, stars: S.stars, winner: S.winner, guessed, gameRounds: S.game ? S.game.won : 0, wakes: S.game && S.game.wakes,
       minutes: Math.max(1, Math.round((Date.now() - S.startedAt) / 60000)) });
   }
   // лаборатория пишется в журнал при выходе, если дети что-то нашли или были в ней дольше 30 с
@@ -465,7 +488,7 @@ RL.Engine = (function () {
     // игры с наклоном (js/tilt.js): id — maze | globe | quiet, без id — выбор игры
     arcade(id, level) { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'arcade'; S.arcade = id || null; S.arcLevel = level || 0; S.arcN = (S.arcN || 0) + 1; S.i = -1; L = null;
       if (!id) RL.Voice.say('Игры с Робиком! Выбирай: лабиринт, снежный шар, тихоня, светлячок или птичка.'); emit(); },
-    start(lessonId) { saveLab(); L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId); enterStep(0); },
+    start(lessonId) { saveLab(); L = withLevel(RL.content[lessonId]); useLesson(L); S = fresh(lessonId); enterStep(0); },
     next() { if (!L) return; if (S.i < L.steps.length - 1) enterStep(S.i + 1); },
     back() { if (!L) return; enterStep(S.i - 1); },
     go(i) { if (!L) return; enterStep(i); },
@@ -477,6 +500,18 @@ RL.Engine = (function () {
       if (want) { freezeTimers(); RL.Voice.hold(); } else { thawTimers(); RL.Voice.release(); }
       emit();
     },
+    get level() { return level; },
+    setLevel(n) {
+      level = Math.max(1, Math.min(3, n | 0)); try { localStorage.setItem('rl.level', level); } catch (e) {}
+      if (L && !L.lab && S) { const cur = L.steps[S.i] && L.steps[S.i].type; L = withLevel(RL.content[L.id]);
+        const j = L.steps.findIndex(x => x.type === cur); if (j >= 0) S.i = j; else enterStep(Math.min(S.i, L.steps.length - 1)); }
+      emit();
+    },
+    // версия ребёнка на шаге «Объясни» (пишет педагог)
+    addIdea(t) { t = (t || '').trim(); if (!S || !t) return; S.ideas.push(t.slice(0, 80)); if (S.ideas.length <= 4) award('idea' + S.ideas.length); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 }); emit(); },
+    dropIdea(i) { if (S) { S.ideas.splice(i, 1); emit(); } },
+    // второй замер: прежние результаты остаются на диаграмме пунктиром
+    remeasure() { if (!L || L.lab) return; const k = L.steps.findIndex(x => x.type === 'measure'); if (k < 0) return; S.prevResults = { ...S.results }; S.again = true; enterStep(k); },
     vote(key, d) { if (!S || !(key in S.votes)) return; S.votes[key] = Math.max(0, S.votes[key] + d); if (d > 0) award('guess'); emit(); },
     fix() { const st = step(); if (st && st.type === 'measure' && S.results[st.conditions[S.cond].key] === undefined) recordCondition(RL.Sensor.value); },
     sayAgain() { RL.Voice.repeat(); },
@@ -487,7 +522,7 @@ RL.Engine = (function () {
     skipNarration() { const st = L && step(); if (st && st.type === 'intro') RL.Voice.say(st.say); },
     // демо-переход сразу к шагу (для показа и проверки вёрстки): ?demo=3
     demo(lessonId, i) {
-      L = RL.content[lessonId]; useLesson(L); S = fresh(lessonId);
+      L = withLevel(RL.content[lessonId]); useLesson(L); S = fresh(lessonId);
       const g = L.steps.find(x => x.type === 'guess'); g.options.forEach((o, k) => S.votes[o.key] = [5, 3, 2][k] || 1);
       const simT = RL.Sensor.sim[L.channel], mc = L.steps.find(x => x.type === 'measure');
       S.results = simT && !['sound', 'light', 'rh'].includes(L.channel) ? Object.fromEntries(mc.conditions.map(c => [c.key, simT[c.key] ?? 0])) : L.channel === 'sound' ? { open: 74, scarf: 52.4, bubble: 58.1, paper: 64.8 } : L.channel === 'light' ? { open: 92, glass: 67.6, paper: 41.2, card: 5.8 } : L.channel === 'rh' ? { air: 41, towel: 44.2, sponge: 71.5, breath: 86.3 } : { hand: 33.9, water: 22.1 };

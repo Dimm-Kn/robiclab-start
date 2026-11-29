@@ -31,7 +31,9 @@ void main(){
   vec3 col = texture2D(uImg, uv + off).rgb;
   vec3 N = normalize(vec3(-nrm * .35, 1.));
   float spec = pow(max(dot(N, normalize(vec3(-.3, -.5, 1.))), 0.), 90.);
-  col += m1.g * spec * vec3(1., .98, .92) * .9;
+  // блик только там, где вода на картинке освещена (лунная дорожка, солнце); тёмное ночное море не рябит искрами (v44)
+  float lum = dot(col, vec3(.3, .59, .11));
+  col += m1.g * spec * vec3(1., .98, .92) * .9 * mix(.08, 1., smoothstep(.22, .62, lum));
   // облака в небе: светлые пряди медленно плывут
   float cl = fbm(uv * uAsp * vec2(2.6, 4.2) + vec2(t * .018, t * .002));
   col = mix(col, vec3(1., .995, .98), m1.b * smoothstep(.52, .8, cl) * .32);

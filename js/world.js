@@ -10,6 +10,12 @@ RL.World = (function () {
   let emitters = [];            // постоянные источники частиц
   let t = 0, last = performance.now();
   let wind = 0, windT = 0;
+  const ICO = {};
+  function iconImg(ch) {
+    const k = String(ch).replace(/️/g, ''), n = RL.icons && RL.icons[k]; if (!n) return null;
+    let im = ICO[k]; if (!im) { im = ICO[k] = new Image(); im.src = 'img/icons/' + n + '.webp'; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   let speaker = null;           // кто сейчас говорит
   let floorY = 92;              // пол для конфетти и осколков, % высоты
@@ -201,7 +207,8 @@ RL.World = (function () {
         ctx.save(); ctx.translate(X, Y); ctx.rotate(p.rot); const s = p.size * (1 + (p.grow || 0) * p.age / p.life);
         ctx.font = `${s * u}px "Segoe UI Emoji","Segoe UI Black",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         if (p.color.length < 16 && p.color.indexOf(',') > 0) ctx.fillStyle = `rgba(${p.color},1)`; else ctx.fillStyle = '#fff';
-        ctx.fillText(p.text, 0, 0); ctx.restore();
+        const im = iconImg(p.text);   // v44: своя иконка вместо системного эмодзи, если она есть и загрузилась
+        if (im) ctx.drawImage(im, -s * u * .55, -s * u * .55 * im.height / im.width, s * u * 1.1, s * u * 1.1 * im.height / im.width); else ctx.fillText(p.text, 0, 0); ctx.restore();
       } else if (p.kind === 'puff') {
         const k = p.age / p.life, r = (p.size + p.grow * k) * u, g = ctx.createRadialGradient(X, Y, 0, X, Y, r);
         ctx.globalAlpha = Math.max(0, fade * Math.sin(Math.PI * Math.min(1, k * 1.15)));

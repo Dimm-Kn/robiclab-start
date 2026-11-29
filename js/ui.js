@@ -30,7 +30,7 @@ window.RL = window.RL || {};
   const HERO = { asya: 'img/asya_full.webp', tim: 'img/tim_full.webp' };
   const ROBIK = { cold: 'img/robik_cold.webp', wait: 'img/robik_think.webp', neutral: 'img/robik_think.webp', warm: 'img/robik_warm.webp',
                   happy: 'img/robik_happy.webp', loud: 'img/robik_ears.webp', shh: 'img/robik_sneak.webp', bright: 'img/robik_happy.webp' };
-  const STEP_ICON = { intro: '🎬', guess: '🤔', measure: '📏', compare: '🏆', game: '🎮', sticker: '📒', lab: '🔬' };
+  const STEP_ICON = { intro: '🎬', guess: '🤔', measure: '📏', compare: '🏆', explain: '🧠', game: '🎮', sticker: '📒', lab: '🔬' };
   // уроки домика берутся из контент-пакетов (house), по порядку номеров
   HOUSES.forEach(x => { x.lessons = Object.values(RL.content).filter(l => l.house === x.id).map(l => l.id).sort(); x.lesson = x.lessons[0]; });
   // домик дня: ближайший непроведённый урок из «Программы на год» (program.html), иначе первый домик с непройденными уроками
@@ -261,7 +261,7 @@ window.RL = window.RL || {};
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
     const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
       S && S.game && [S.game.round, S.game.rounds, S.game.between, S.game.won, S.game.done, S.game.phase, S.game.beat, S.game.count, S.game.pages, S.game.need, S.game.lo], S && S.paused, S && S.lostPause, Snr.source,
-      S && S.lab && S.lab.marks.map(m => m.n)]);
+      S && S.lab && S.lab.marks.map(m => m.n), S && S.ideas && S.ideas.length, S && S.prevResults, E.level, eyeGym]);
     if (key === stageKey) return; stageKey = key;
     const scr = S ? S.screen : 'map';
     const sc = (L && SCENES[L.id] && SCENES[L.id][scr]) || {};
@@ -368,13 +368,26 @@ window.RL = window.RL || {};
           const lit = L.channel === 'light' || L.channel === 'rh', wet = L.channel === 'rh';
           const loud = cvx ? `<span class="lvl">${cvx.lvl.find(([t]) => vals[k] >= t)[1]}</span>` : wet ? `<span class="lvl">${vals[k] >= 70 ? '💧' : vals[k] >= 50 ? '🌥️' : '☀️'}</span>` : snd ? `<span class="lvl">${vals[k] >= 65 ? '🔊' : vals[k] >= 55 ? '🔉' : '🔈'}</span>` : lit ? `<span class="lvl">${vals[k] >= 70 ? '☀️' : vals[k] >= 30 ? '🌤️' : '🌑'}</span>` : '';
           return `<div class="podium n${n}" style="left:${X[k]}%">
-            <div class="col ${cvx ? 'x ch-' + L.channel : snd ? 's' : wet ? 'r' : lit ? 'l' : vals[k] >= 26 ? 'h' : 'w'} ${c.baseline ? 'base' : ''} ${win ? 'win' : ''}" data-h="${(vals[k] / max) * (n > 2 ? 19 : 17)}cqw">${top}${loud}<span class="num">${num(vals[k], L.channel)}${snd || lit || cvx ? '' : '°'}</span></div>
+            <div class="col ${cvx ? 'x ch-' + L.channel : snd ? 's' : wet ? 'r' : lit ? 'l' : vals[k] >= 26 ? 'h' : 'w'} ${c.baseline ? 'base' : ''} ${win ? 'win' : ''}" data-h="${(vals[k] / max) * (n > 2 ? 19 : 17)}cqw">${top}${loud}<span class="num">${num(vals[k], L.channel)}${snd || lit || cvx ? '' : '°'}</span>${S.prevResults && S.prevResults[c.key] != null ? `<i class="ghost" style="bottom:${Math.min(1.1, S.prevResults[c.key] / max) * (n > 2 ? 19 : 17)}cqw" title="Первый замер"></i>` : ''}</div>
             <div class="pico">${c.icon}</div></div>`; }).join('')}
         ${actor('robik', ROBIK.happy, 50, 40, 12, 'hover')}
         ${world}${hud(S, L)}${none ? say('Сначала измерим — потом сравним! 📏') : say(S.winner === 'tie' ? (st.tieShort || st.tie) : ((st.winShort && st.winShort[S.winner]) || st.win[S.winner]))}
         ${cvx ? `<div class="unitnote"><span>${cvx.up}</span><span>${cvx.down}</span></div>` : L.channel === 'sound' ? '<div class="unitnote"><span>🔊 выше — громче</span><span>🤫 ниже — тише</span></div>' : L.channel === 'light' ? '<div class="unitnote"><span>☀️ выше — светлее</span><span>🌑 ниже — темнее</span></div>' : L.channel === 'rh' ? '<div class="unitnote"><span>💧 выше — влажнее</span><span>☀️ ниже — суше</span></div>' : ''}${holdBtn('next', '▶')}</div>`;
       floor = 88;
       prev.compareX = X; prev.compareWin = none ? -1 : conds.findIndex(c => c.key === S.winner); prev.compareWho = !none && winOpt && winOpt.who;
+    }
+    else if (scr === 'explain') {
+      // «Объясни»: победитель с вопросом, версии детей всплывают облачками (их записывает педагог)
+      const m = L.steps.find(x => x.type === 'measure');
+      const w = S.winner && S.winner !== 'tie' ? m.conditions.find(c => c.key === S.winner) : null;
+      const pic = w ? (has(w.img) ? `<img src="${w.img}" alt="">` : `<span class="eico">${w.icon}</span>`) : '<span class="eico">🤝</span>';
+      h = `<div class="scr explain"><div class="bg" style="background-image:url(img/bg_compare.jpg)"></div>
+        ${actor('asya', HERO.asya, 11, 92, 27, 'stand')}${actor('tim', HERO.tim, 89, 92, 27, 'stand')}
+        <div class="ewin">${pic}<b>?</b></div>
+        ${actor('robik', ROBIK.wait, 50, 95, 14, 'hover')}
+        <div class="ideas">${S.ideas.map((t, k) => `<div class="idea i${k % 4}"><span>💬</span>${esc(t)}</div>`).join('')}</div>
+        ${world}${hud(S, L)}${say('Почему так вышло? 🧠')}${holdBtn('next', '▶')}</div>`;
+      floor = 88;
     }
     else if (scr === 'game' && S.game.kind === 'kitten') {
       // «Грелка для котёнка»: греем Робика, потом он лежит у котёнка, а экран считает, сколько держится тепло
@@ -481,7 +494,7 @@ window.RL = window.RL || {};
       h = `<div class="scr night"><div class="bg" style="background-image:url(${sc.bg})"></div>
         <div class="lamp" id="lamp" style="left:${sc.lamp[0]}%;top:${sc.lamp[1]}%"><div class="ray"></div><div class="glowc"></div></div>
         <img class="actor" data-actor="boat" data-mode="hover" data-x="24" data-y="${sc.boatY}" data-k="6" data-c="4" data-depth="0.2" src="img/boat.webp" style="height:9cqw" alt="">
-        ${actor('robik', ROBIK.happy, 22, 96, 13, 'hover')}
+        ${actor('robik', ROBIK.happy, 8, 90, 13, 'hover')}
         ${world}${hud(S, L)}
         ${say(g.done ? 'Кораблик в гавани! 🎉' : 'Мигайте фонариком! 🔦')}
         <div class="flashes" id="flashes">${Array.from({ length: g.need }, (_, k) => `<i class="${k < g.flashes ? 'on' : ''}"></i>`).join('')}</div>
@@ -522,7 +535,7 @@ window.RL = window.RL || {};
       h = `<div class="scr"><div class="bg" style="background-image:url(img/bg_sticker.jpg)"></div>
         ${SLOTS.slice(0, n - 1).map(([x, y]) => stk('placed', `left:${x}%;top:${y}%`)).join('')}
         ${stk('fly', `--tx:${SLOTS[n - 1][0]}%;--ty:${SLOTS[n - 1][1]}%`)}
-        <div class="note"><div class="nt">Мы узнали!</div><div class="nb">${found(L, S) || st.say.split('!')[0].replace(/^Мы узнали:\s*/, '').replace(/^./, c => c.toUpperCase()) + '!'}</div>
+        <div class="note"><div class="nt">Мы узнали!</div>${formula(L, S) || `<div class="nb">${found(L, S) || st.say.split('!')[0].replace(/^Мы узнали:\s*/, '').replace(/^./, c => c.toUpperCase()) + '!'}</div>`}
           <div class="nc">${HOUSES.find(x => x.id === L.house).name}: наклейка <b>${n}</b> из 4</div></div>
         ${actor('robik', ROBIK.happy, 91, 96, 13, 'hover')}
         ${world}${hud(S, L)}
@@ -539,7 +552,9 @@ window.RL = window.RL || {};
     const sig = el => Array.prototype.indexOf.call(el.parentNode.children, el) + '|' + el.outerHTML.slice(0, 160);
     if (!keep) window.__votesShown = {};
     const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
-    stage.innerHTML = h;
+    if (eyeGym) h += `<div class="eyegym"><div class="egbox"><img src="img/robik_happy.webp" alt=""><b>Гимнастика для глаз</b>
+      <ol><li>😌 Закройте глаза — 5 секунд</li><li>⬆ ⬇ Вверх — вниз</li><li>⬅ ➡ Влево — вправо</li><li>🪟 Далеко-далеко в окно</li></ol></div></div>`;
+    stage.innerHTML = h; stage.dataset.lv = E.level;
     if (oldPop) POP.forEach((sel, i) => stage.querySelectorAll(sel).forEach(el => { if (oldPop[i].has(sig(el))) el.style.animation = 'none'; }));
     stage.classList.toggle('nosubs', !subsOn);
     if (keep) stage.querySelectorAll('.say, .scr').forEach(s => s.classList.add('still'));   // тот же экран: без повторного «появления» (вспышки и зума)
@@ -554,7 +569,7 @@ window.RL = window.RL || {};
     RL.Amb.scene(amb);
     // музыка: тема карты, тема домика на занятии, своя — в лаборатории, весёлая — в игре, торжественная — на наклейке
     if (scr === 'arcade' && S.arcade === 'bird') { RL.Music.play(''); RL.Amb.scene({}); } else   // «Птичка» слушает голос — музыка не мешает
-    RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
+    RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' || scr === 'explain' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
     lastMood = ''; updateLive(true);
     requestAnimationFrame(() => stage.querySelectorAll('.col').forEach(b => b.style.height = b.dataset.h));
     effects(S, L, scr);
@@ -573,6 +588,18 @@ window.RL = window.RL || {};
   }
 
   // что получилось у группы на самом деле (по замеру, а не по сценарию)
+  // итог-картинка: условия по порядку замера, победитель с короной; подпись — 2–3 слова из winShort
+  function formula(L, S) {
+    const m = L.steps.find(x => x.type === 'measure'), c = L.steps.find(x => x.type === 'compare'); if (!m || !c || !S.winner) return '';
+    const got = m.conditions.filter(x => !x.baseline && S.results[x.key] != null); if (got.length < 2) return '';
+    const asc = c.rule === 'min', tie = S.winner === 'tie';
+    got.sort((a, b) => asc ? S.results[a.key] - S.results[b.key] : S.results[b.key] - S.results[a.key]);
+    const pic = x => has(x.img) ? `<img src="${x.img}" alt="">` : `<span class="fi">${x.icon}</span>`;
+    const cap = tie ? (c.tieShort || '') : ((c.winShort && c.winShort[S.winner]) || '');
+    return `<div class="formula n${got.length}">${got.map((x, k) => `<div class="fq ${k === 0 && !tie ? 'win' : ''}">${k === 0 && !tie ? '<span class="fc">👑</span>' : ''}${pic(x)}<small>${x.label}</small></div>`).join(`<b class="fgt">${tie ? '=' : '›'}</b>`)}</div>
+      <div class="fcap">${cap.split('!')[0]}${cap ? '!' : ''}</div>`;
+  }
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   function found(L, S) { const c = L.steps.find(x => x.type === 'compare'); const f = c && c.found && S.winner && c.found[S.winner]; return f ? f + '!' : ''; }
 
   // фон сцены: какие петли звучат на каком экране
@@ -603,7 +630,7 @@ window.RL = window.RL || {};
     const nres = Object.keys(S.results || {}).length;
     if (scr === 'measure' && nres > (prev.results || 0) && prev.screen === 'measure') { Sfx.success(); W.burst(16, 30, ['⭐', '✨', '🌟'], 14); rob && rob.hop(1); }
     if (scr === 'lab' && S.lab.count > (prev.marks || 0) && prev.screen === 'lab') { Sfx.success(); W.burst(86, 40, ['📌', '✨', '⭐'], 12); if (rob) { rob.hop(1); rob.gesture('nod', 1.2); } }
-    if (scr === 'compare' && enter && !stage.querySelector('.col:not(.miss)')) { const r = W.actor('robik'); if (r) { r.goto(50, 74); r.gesture && r.gesture('think', 2); } }
+    if (scr === 'compare' && enter && !stage.querySelector('.col:not(.miss)')) { const r = W.actor('robik'); if (r) { r.goto(50, 52);   /* над пустыми столбиками, не заслоняет их */ r.gesture && r.gesture('think', 2); } }
     else if (scr === 'compare' && enter) {
       const cst = L.steps[S.i], why = cst.why && cst.why[S.winner];
       if (why) setTimeout(() => {
@@ -665,7 +692,7 @@ window.RL = window.RL || {};
         if (el) { const row = el.parentElement; row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
         Sfx.chime(); W.burst(86, lab.rec.kind === 'max' ? 20 : 30, lab.rec.kind === 'max' ? ['⬆️', '✨'] : ['⬇️', '✨'], 6, 10);
       }
-      const sy = $('#saytext'); if (sy && S.reaction && sy.textContent !== S.reaction) sy.textContent = S.reaction;
+      const sy = $('#saytext'); if (sy && S.reaction && sy.dataset.t !== S.reaction) { sy.dataset.t = S.reaction; sy.textContent = S.reaction; }
     }
     if (rob && S && (S.screen === 'measure' || S.screen === 'lab')) {
       const mood = moodOf(device.eyes);
@@ -679,7 +706,7 @@ window.RL = window.RL || {};
       document.querySelectorAll('[data-votes]').forEach(el => { const n = S.votes[el.dataset.votes] || 0; if (+el.dataset.n !== n) { const was = el.dataset.n !== undefined ? +el.dataset.n : Math.min(n, (window.__votesShown || {})[el.dataset.votes] || 0); el.dataset.n = n; (window.__votesShown = window.__votesShown || {})[el.dataset.votes] = n; el.innerHTML = n ? '<i style="animation:none">⭐</i>'.repeat(Math.min(was, n)) + '<i>⭐</i>'.repeat(Math.max(0, n - was)) : '<em>нет голосов</em>'; } });
       document.querySelectorAll('[data-meter]').forEach(el => el.style.width = (total ? (S.votes[el.dataset.meter] || 0) / total * 100 : 0) + '%');
     }
-    const re = $('#saytext'); if (re && S && S.screen === 'measure' && S.reaction && re.textContent !== S.reaction) re.textContent = S.reaction;
+    const re = $('#saytext'); if (re && S && S.screen === 'measure' && S.reaction && re.dataset.t !== S.reaction) { re.dataset.t = S.reaction; re.textContent = S.reaction; }
     // кольцо удержания вокруг Робика: заполняется, пока показание ровное
     const hr = $('#holdring');
     if (hr && rob && S) {
@@ -725,7 +752,7 @@ window.RL = window.RL || {};
       const zz = W.emitter('zzz'); if (zz) zz.rate = g.awake ? 0 : 0.6 * (1 - g.wake);
       if (g.awake && !lastAwake) { owlet && owlet.hop(0.6); W.burst(86, 16, ['❗', '💢'], 4, 15); Sfx.pop(); }
       lastAwake = g.awake;
-      const sy = $('#saytext'); if (sy && !g.done) { const t = g.awake ? 'Ой! Совёнок проснулся… Тсс!' : g.zone === 'loud' ? 'Слишком громко! Я стою…' : g.zone === 'mid' ? 'Потише… совёнок ворочается' : 'Тихо — я иду!'; if (sy.textContent !== t) sy.textContent = t; }
+      const sy = $('#saytext'); if (sy && !g.done) { const t = g.awake ? 'Ой! Совёнок проснулся… Тсс!' : g.zone === 'loud' ? 'Слишком громко! Я стою…' : g.zone === 'mid' ? 'Потише… совёнок ворочается' : 'Тихо — я иду!'; if (sy.dataset.t !== t) { sy.dataset.t = t; sy.textContent = t; } }
     }
     if (S && S.screen === 'game' && S.game && S.game.kind === 'cloud') {
       const p = S.game.between ? 1 : S.game.progress, cl = $('#cloud');
@@ -755,14 +782,14 @@ window.RL = window.RL || {};
       const zl = $('#zlamp'); if (zl) { zl.style.setProperty('--b', Math.max(0, Math.min(1, v / 85))); zl.classList.toggle('on', v >= 45); }
       const hiMood = { t: 'warm', light: 'bright', sound: 'loud', rh: 'cold' }[L.channel] || CV[L.channel].hiMood;
       if (rob) look(rob, '', g.phase !== 'play' || g.zone === 'ok' ? 'happy' : g.zone === 'high' ? hiMood : 'wait');
-      const sy = $('#saytext'); if (sy && g.phase === 'play') { const r = st.rounds[g.round - 1]; const t = g.zone === 'ok' ? r.icon + ' Как раз! Держим…' : st.lines[g.zone]; if (sy.textContent !== t) sy.textContent = t; }
+      const sy = $('#saytext'); if (sy && g.phase === 'play') { const r = st.rounds[g.round - 1]; const t = g.zone === 'ok' ? r.icon + ' Как раз! Держим…' : st.lines[g.zone]; if (sy.dataset.t !== t) { sy.dataset.t = t; sy.textContent = t; } }
     }
     if (S && S.screen === 'game' && S.game && S.game.kind === 'read') {
       const g = S.game, st = L.steps[S.i], nd = $('#lneedle'); if (nd) nd.style.left = Math.max(0, Math.min(100, v)) + '%';
       const lh = $('#lhold'); if (lh) lh.style.width = Math.min(1, g.hold / (st.pageSec || 2.5)) * 100 + '%';
       const bk = $('#book'); if (bk) { bk.classList.toggle('lit', g.zone === 'ok'); bk.classList.toggle('glare', g.zone === 'bright'); }
       if (rob) look(rob, '', g.done ? 'happy' : g.zone === 'bright' ? 'bright' : g.zone === 'ok' ? 'happy' : 'wait');
-      const sy = $('#saytext'); if (sy && !g.done) { const t = g.zone === 'ok' ? 'Как раз! Читаем… 📖' : g.zone === 'bright' ? 'Слепит! Дальше 🔦↔' : 'Темно! Ближе 🔦'; if (sy.textContent !== t) sy.textContent = t; }
+      const sy = $('#saytext'); if (sy && !g.done) { const t = g.zone === 'ok' ? 'Как раз! Читаем… 📖' : g.zone === 'bright' ? 'Слепит! Дальше 🔦↔' : 'Темно! Ближе 🔦'; if (sy.dataset.t !== t) { sy.dataset.t = t; sy.textContent = t; } }
     }
     if (S && S.screen === 'game' && S.game && S.game.kind === 'rainbow') {
       const g = S.game, p = g.phase === 'wet' || g.phase === 'dry' ? g.progress : 1;
@@ -781,7 +808,7 @@ window.RL = window.RL || {};
       if (g.flashes > (lastFlashes || 0)) { Sfx.chime(); W.burst(24 + g.pos * 58, 60, ['✨', '⭐'], 6, 10); rob && rob.gesture('cheer', 0.9); }
       lastFlashes = g.flashes;
       if (rob) look(rob, '', g.done ? 'happy' : g.lit ? 'bright' : 'wait');
-      const sy = $('#saytext'); if (sy && !g.done) { const t = g.lit ? 'Светит! Выключите 🌑' : 'Включите 🔦'; if (sy.textContent !== t) sy.textContent = t; }
+      const sy = $('#saytext'); if (sy && !g.done) { const t = g.lit ? 'Светит! Выключите 🌑' : 'Включите 🔦'; if (sy.dataset.t !== t) { sy.dataset.t = t; sy.textContent = t; } }
     }
     // будильник в симуляторе: громкость следует за показанием датчика звука
     const meas = S && (S.screen === 'measure' || S.screen === 'lab');
@@ -873,12 +900,15 @@ window.RL = window.RL || {};
   }
 
   // ---------- пульт педагога ----------
-  let panelKey = '', pinDraft = '';
+  let panelKey = '', pinDraft = '', ideaDraft = '', eyeGym = false;
+  const LEVELS = [[1, '🌱', 'Исследователь', '5 лет: без чисел — столбики и картинки «больше / меньше».'],
+                  [2, '🔬', 'Учёный', '6 лет: числа на приборе и шаг «Объясни» — дети говорят, почему так вышло.'],
+                  [3, '💡', 'Изобретатель', '7 лет: правило честного опыта, второй замер, в конце — придумать свой опыт.']];
   function refreshPanel() { panelKey = ''; renderPanel(E.state, E.lesson); }
   function renderPanel(S, L) {
     const j = RL.Journal.list();
     const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.votes, S && S.paused,
-      j.length, Snr.lost && Snr.lost.reason, S && S.lab && S.lab.marks.map(m => m.n), Snr.sim.light.state, Snr.sim.rh.state, Snr.sim.holding, Snr.sim.sound.state, Snr.source, Snr.channel, Snr.calPoints, RL.Voice.muted, subsOn, autopilot, S && S.game && S.game.round]);
+      j.length, E.level, S && S.ideas && S.ideas.length, S && !!S.prevResults, eyeGym, Snr.lost && Snr.lost.reason, S && S.lab && S.lab.marks.map(m => m.n), Snr.sim.light.state, Snr.sim.rh.state, Snr.sim.holding, Snr.sim.sound.state, Snr.source, Snr.channel, Snr.calPoints, RL.Voice.muted, subsOn, autopilot, S && S.game && S.game.round]);
     if (key === panelKey) return; panelKey = key;
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
     let h = `<div class="ph"><img class="plogo" src="img/logo.svg" alt="робиклаб"><b>Пульт педагога</b><span class="grp">«Солнышко» · 18 детей</span><button id="present" title="Клавиша P">Скрыть</button></div>`;
@@ -886,6 +916,10 @@ window.RL = window.RL || {};
       <button class="btn ${board ? '' : 'on'}" id="m-group" title="Телевизор или проектор: дети экран не трогают">📺 Экран группы</button>
       <button class="btn ${board ? 'on' : ''}" id="m-board" title="Интерактивная доска: карточки нажимаются, «Дальше» — долгим нажатием">👆 Доска</button></div>
       <p class="muted">${board ? 'Дети нажимают карточки на доске. Кнопка ▶ срабатывает, если удерживать её 1 секунду.' : 'Шаги и голоса ведёте вы: «Дальше» — здесь или клавишей →.'}</p></div>`;
+    h += `<div class="sec"><h4>Уровень группы</h4><div class="row lvrow">${LEVELS.map(([n, i, t, a]) => `<button class="btn ${E.level === n ? 'on' : ''}" data-level="${n}" title="${a}">${i} ${t}</button>`).join('')}</div>
+      <p class="muted">${LEVELS[E.level - 1][3]}</p></div>`;
+    h += `<div class="sec scrtime"><h4>Экран и глаза <small class="muted">· СанПиН: 5–7 мин подряд</small></h4><div class="row"><span id="scrt" class="muted"></span>
+      <button class="btn ${eyeGym ? 'on' : ''}" id="p-eyes">👀 ${eyeGym ? 'Закончить гимнастику' : 'Гимнастика для глаз'}</button></div></div>`;
 
     if (Snr.lost) {
       const why = { closed: 'кабель выдернули или прибор выключился', silent: 'прибор перестал присылать показания', nochannel: 'прибор не присылает ' + ({ t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' }[Snr.channel] || CV[Snr.channel].what), mic: 'микрофон отключили или запретили' }[Snr.lost.reason];
@@ -902,6 +936,7 @@ window.RL = window.RL || {};
         <div class="topic on">🎮 Игры с Робиком <small class="muted">· наклон, свет, звук; без прибора — пальцем</small></div>
         <div class="lessons"><button class="lsn" data-arcade="maze">▶ Лабиринт</button><button class="lsn" data-arcade="globe">▶ Снежный шар</button><button class="lsn" data-arcade="quiet">▶ Тихоня</button><button class="lsn" data-arcade="firefly">▶ Светлячок · свет</button><button class="lsn" data-arcade="bird">▶ Птичка · звук</button></div>
         <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button><button class="lsn" id="serial">🔌 Робик по USB</button><button class="lsn ${Snr.source === 'mic' ? 'done' : ''}" id="mic" title="Для «Птички»: микрофон компьютера вместо датчика звука">🎤 Микрофон</button>${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : /^(quiet|firefly|bird)$/.test(E.state.arcade) ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
+        <div class="row"><a class="btn" href="observe.html?level=${E.level}" target="_blank" rel="noopener">🖨️ Листы наблюдений</a></div>
         <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
         <p class="muted">▶ Урок — занятие по сценарию. 🔬 Лаборатория — свободные опыты с тем же датчиком: дети мерят что хотят и сравнивают находки.</p></div>`;
     } else if (L.lab) {
@@ -921,12 +956,18 @@ window.RL = window.RL || {};
         <button id="p-pause" class="primary" ${Snr.lost ? 'disabled title="Сначала подключите прибор или включите имитацию"' : ''}>${S.paused ? '▶ Продолжить' : '⏸ Пауза для всех'}</button><button id="p-repeat">🔁 Повторить шаг</button>
         <button id="p-map" style="grid-column:span 2">⌂ Завершить и на карту</button></div>
         <p class="keys">← → шаги · Esc — пауза · R — повтор фразы · P — скрыть пульт</p>
-        <div class="row"><a class="btn" href="cards.html#${L.id}" target="_blank" rel="noopener">📄 Карточка урока</a></div></div>`;
+        <div class="row"><a class="btn" href="cards.html#${L.id}" target="_blank" rel="noopener">📄 Карточка урока</a><a class="btn" href="observe.html?lesson=${L.id}&level=${E.level}" target="_blank" rel="noopener">🖨️ Лист наблюдений</a></div></div>`;
       h += `<div class="sec"><h4>Сейчас звучит</h4><div id="psay">${RL.Voice.last || ''}</div><div class="row"><button class="btn" id="p-sayagain">🔊 Повторить фразу</button></div></div>`;
       if (st && st.hint) h += `<div class="sec"><h4>Подсказка педагогу</h4><div class="hint">${st.hint}</div></div>`;
       if (st && st.type === 'compare' && S.winner && st.why && st.why[S.winner]) { const w = st.why[S.winner];
         h += `<div class="sec"><h4>Обсудите с детьми</h4><div class="hint"><b>${w.ask || w.text}</b>${w.idea ? `<br><span class="muted">Возможная причина: ${w.idea}</span>` : ''}</div>
           <p class="muted">Прибор показал только, где ${{ t: 'теплее', sound: 'громче или тише', light: 'светлее', rh: 'больше воды в воздухе' }[L.channel] || CV[L.channel].where}. Почему так вышло — выясняйте вместе. Причина — догадка, пока её не проверили.</p></div>`; }
+      if (st && st.type === 'compare' && E.level >= 3) h += `<div class="sec"><h4>Честный опыт</h4><div class="row"><button class="btn" id="p-again2">↺ Второй замер</button></div><p class="muted">Повторите те же замеры. Первый результат останется на диаграмме пунктиром — дети увидят, что числа чуть-чуть отличаются, и это нормально.</p></div>`;
+      if (st && st.type === 'explain') { const cst = L.steps.find(x => x.type === 'compare'), w = cst && cst.why && S.winner && cst.why[S.winner];
+        h += `<div class="sec"><h4>Версии детей · ${S.ideas.length}</h4>${w ? `<div class="hint"><b>Спросите: ${w.ask || w.text}</b></div>` : ''}
+          <div class="pinrow"><input id="idealabel" type="text" maxlength="80" placeholder="Что сказал ребёнок — его словами" value="${esc(ideaDraft)}"><button class="btn primary" id="p-idea">💬 Записать</button></div>
+          ${S.ideas.length ? `<table class="j">${S.ideas.map((t, k) => `<tr><td>${esc(t)}</td><td><button class="x" data-unidea="${k}" title="Убрать">✕</button></td></tr>`).join('')}</table>` : '<p class="muted">Версии появятся на экране облачками и попадут в журнал.</p>'}
+          ${w && w.idea ? `<details><summary>Возможная причина — только для педагога</summary><p class="muted">${w.idea}</p></details>` : ''}</div>`; }
       if (st && st.type === 'intro') h += `<div class="sec"><div class="row"><button class="btn" id="p-skipnarr">⏭ Пропустить рассказ — сразу Робик</button></div></div>`;
       const rg = L.steps.find(x => x.game === 'warm-robik' || x.game === 'cloud');
       if (rg) h += `<div class="sec"><h4>${rg.title.split(' · ')[0]}</h4><div class="vrow"><span class="vl">Туров — по числу детей</span><button id="r-minus">−</button><b>${E.rounds}</b><button id="r-plus">+</button></div></div>`;
@@ -1097,6 +1138,8 @@ window.RL = window.RL || {};
     if (t.dataset.arclevel !== undefined && E.state) E.arcade(E.state.arcade, +t.dataset.arclevel);
     if (t.dataset.lab) E.startLab(t.dataset.lab, houseName(t.dataset.lab));
     if (t.dataset.unpin !== undefined) E.unpin(+t.dataset.unpin);
+    if (t.dataset.level) { E.setLevel(+t.dataset.level); refreshPanel(); }
+    if (t.dataset.unidea !== undefined) E.dropIdea(+t.dataset.unidea);
     if (t.dataset.go !== undefined) E.go(+t.dataset.go);
     if (t.dataset.v) E.vote(t.dataset.v, +t.dataset.d);
     if (t.dataset.hold !== undefined) { Snr.hold(t.dataset.hold || null); refreshPanel(); }
@@ -1113,6 +1156,9 @@ window.RL = window.RL || {};
       case 'p-fix': E.fix(); break;
       case 'p-sayagain': E.sayAgain(); break;
       case 'p-pin': E.pin(pinDraft); pinDraft = ''; refreshPanel(); break;
+      case 'p-idea': E.addIdea(ideaDraft); ideaDraft = ''; refreshPanel(); break;
+      case 'p-again2': E.remeasure(); break;
+      case 'p-eyes': setEyeGym(!eyeGym); break;
       case 'p-resetrec': E.resetRecords(); break;
       case 'p-calpt': { const v = parseFloat(($('#calref').value || '').replace(',', '.')); if (!Snr.calPoint(v)) alert(isFinite(v) ? 'Нет данных от прибора — проверьте подключение.' : 'Впишите, что показывает эталонный прибор.'); refreshPanel(); break; }
       case 'p-calreset': Snr.calReset(); refreshPanel(); break;
@@ -1148,8 +1194,41 @@ window.RL = window.RL || {};
     if (e.target.dataset.luxl) { Snr.sim.light[e.target.dataset.luxl] = +e.target.value; e.target.nextElementSibling.textContent = e.target.value; }
     if (e.target.dataset.lvl) { Snr.sim.sound[e.target.dataset.lvl] = +e.target.value; e.target.nextElementSibling.textContent = e.target.value; }
     if (e.target.id === 'pinlabel') pinDraft = e.target.value;
+    if (e.target.id === 'idealabel') ideaDraft = e.target.value;
     if (e.target.id === 'autopilot') { autopilot = e.target.checked; apKey = ''; }
   });
+
+  let eyeT = 0, scrCont = 0, scrDay = 0, idleSec = 0;
+  const dayKey = () => 'rl.screen.' + new Date().toISOString().slice(0, 10);
+  try { scrDay = +localStorage.getItem(dayKey()) || 0; } catch (e) {}
+  function setEyeGym(on) {
+    eyeGym = on; clearTimeout(eyeT);
+    if (on) { if (E.state && E.lesson) E.pause(true); RL.Voice.say('Гимнастика для глаз! Закройте глаза и сосчитайте до пяти. Посмотрите вверх и вниз, влево и вправо. А теперь — далеко-далеко в окно.'); eyeT = setTimeout(() => setEyeGym(false), 60000); }
+    else { scrCont = 0; if (E.state && E.lesson && E.state.paused && !Snr.lost) E.pause(false); }
+    stageKey = ''; renderStage(E.state || { screen: 'map' }, E.lesson); refreshPanel();
+  }
+  const mmss = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  setInterval(() => {
+    const S = E.state, paused = eyeGym || (S && S.paused) || document.hidden;
+    if (paused) { if (++idleSec >= 60) scrCont = 0; }
+    else { idleSec = 0; scrCont++; scrDay++; if (scrDay % 15 === 0) try { localStorage.setItem(dayKey(), scrDay); } catch (e) {} }
+    const el = $('#scrt'); if (!el) return;
+    el.textContent = `Подряд ${mmss(scrCont)} · сегодня ${Math.round(scrDay / 60)} мин`;
+    el.className = scrCont >= 420 || scrDay >= 1200 ? 'warn' : scrCont >= 300 ? 'soon' : 'muted';
+    el.title = scrCont >= 420 ? 'Больше 7 минут подряд: пора сделать гимнастику для глаз или поработать без экрана.' : scrDay >= 1200 ? 'Сегодня у экрана больше 20 минут (норма для интерактивной доски).' : '';
+  }, 1000);
+
+  // свои рисованные иконки вместо системных эмодзи на экране детей (v44, js/icons.js)
+  const ICON_RE = RL.icons && Object.keys(RL.icons).length ? new RegExp('(' + Object.keys(RL.icons).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\uFE0F?', 'gu') : null;
+  function iconize(root) {
+    if (!ICON_RE) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) { ICON_RE.lastIndex = 0; if (ICON_RE.test(n.nodeValue) && !n.parentNode.closest('.simtag, .subs')) list.push(n); }
+    list.forEach(n => { const f = document.createDocumentFragment(); let last = 0; const v = n.nodeValue; ICON_RE.lastIndex = 0;
+      for (let m; (m = ICON_RE.exec(v));) { if (m.index > last) f.append(v.slice(last, m.index)); const i = document.createElement('img'); i.className = 'emj'; i.alt = m[1]; i.draggable = false; i.src = 'img/icons/' + RL.icons[m[1]] + '.webp'; f.append(i); last = m.index + m[0].length; }
+      if (last < v.length) f.append(v.slice(last)); n.replaceWith(f); });
+  }
+  if (ICON_RE) { let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; iconize(stage); }); }).observe(stage, { childList: true, subtree: true, characterData: true }); }
 
   function togglePresent() { app.classList.toggle('present'); setTimeout(drawChart, 50); }
   $('#showpanel').addEventListener('click', togglePresent);
@@ -1163,6 +1242,7 @@ window.RL = window.RL || {};
   });
   document.addEventListener('keydown', e => {
     if (e.target.id === 'pinlabel' && e.key === 'Enter') { E.pin(pinDraft); pinDraft = ''; refreshPanel(); return; }
+    if (e.target.id === 'idealabel' && e.key === 'Enter') { E.addIdea(ideaDraft); ideaDraft = ''; refreshPanel(); setTimeout(() => { const i = $('#idealabel'); if (i) i.focus(); }, 0); return; }
     if (e.target.tagName === 'INPUT') return;
     if (e.code === 'Escape') { const m = $('#jmodal'); if (m) m.remove(); else E.pause(); }
     if (e.code === 'KeyR' && !e.ctrlKey && !e.metaKey) E.sayAgain();

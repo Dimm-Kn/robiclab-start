@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лист наблюдений — РобикЛаб.Старт</title>
+<link rel="icon" href="img/logo_mark.svg">
+<style>
+  :root { --ink:#3a2a1a; --brown:#5a3212; --plank-d:#4a2810; --line:#c9a46a; --muted:#7a6650; --accent:#e98a3c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3e6cc; color:var(--ink); font:15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px max(16px, env(safe-area-inset-left, 0px)); background:linear-gradient(#b8783f, #8a5126); border-bottom:4px solid var(--plank-d); }
+  .bar b { color:#fff3d6; font:900 18px "Segoe UI Black", sans-serif; flex:1; min-width:180px; }
+  .bar a, .bar button { font:700 14px "Segoe UI", sans-serif; padding:6px 12px; border-radius:10px; border:2px solid var(--plank-d); background:#fff4dc; color:var(--brown); cursor:pointer; text-decoration:none; }
+  .bar a.on { background:#ffd98a; }
+  .sheet { width:min(1100px, calc(100% - 32px)); margin:16px auto; background:#fff; border:2px solid var(--plank-d); border-radius:14px; padding:22px 26px; }
+  .head { display:flex; gap:14px; align-items:center; border-bottom:2px dashed var(--line); padding-bottom:10px; flex-wrap:wrap; }
+  .head h1 { margin:0; font:900 26px "Segoe UI Black", "Arial Rounded MT Bold", sans-serif; flex:1; min-width:240px; }
+  .head h1 small { display:block; font:600 14px "Segoe UI", sans-serif; color:var(--muted); }
+  .lvl { font:800 15px "Segoe UI", sans-serif; border:2px solid var(--accent); color:var(--brown); border-radius:20px; padding:3px 12px; }
+  .who { display:flex; gap:22px; font-size:17px; } .who span { border-bottom:2px solid #999; min-width:170px; display:inline-block; }
+  h2 { font:900 19px "Segoe UI Black", sans-serif; margin:16px 0 8px; display:flex; align-items:center; gap:8px; }
+  h2 .pi { height:30px; } h2 em { font:600 14px "Segoe UI", sans-serif; color:var(--muted); font-style:normal; }
+  .opts { display:flex; gap:26px; flex-wrap:wrap; }
+  .opt { width:120px; text-align:center; } .opt .ring { width:110px; height:110px; border-radius:50%; border:2.5px dashed #bbb; display:grid; place-items:center; margin:auto; }
+  .pic { height:72px; max-width:96px; object-fit:contain; } .emo { font-size:54px; }
+  .opt small, .row small { display:block; font-weight:700; margin-top:4px; }
+  table { border-collapse:collapse; width:100%; }
+  td { border:2px solid #9c8a70; height:78px; }
+  td.c .pic { display:block; margin:4px auto 0; height:50px; } td.c small { margin:0 0 3px; }
+  td.c { width:120px; text-align:center; } td.cell { width:62px; } td.n { width:110px; }
+  th { font:700 13px "Segoe UI", sans-serif; color:var(--muted); text-align:left; padding:2px 4px; }
+  .scale { display:flex; justify-content:space-between; font:700 13px "Segoe UI"; color:var(--muted); padding:0 4px; }
+  .draw { border:2.5px dashed #bbb; border-radius:14px; height:190px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .note { color:var(--muted); font-size:13px; margin-top:8px; }
+  .idx { width:min(900px, calc(100% - 32px)); margin:16px auto; } .idx a { display:inline-block; margin:3px; padding:4px 10px; background:#fff4dc; border:1.5px solid var(--line); border-radius:16px; color:var(--brown); text-decoration:none; }
+  @media (max-width:640px) { .two { grid-template-columns:1fr; } td.cell { width:34px; } .sheet { padding:14px; } }
+  @media print { @page { size:A4 landscape; margin:9mm; } .bar, .idx { display:none; } body { background:#fff; } .sheet { border:none; margin:0; width:auto; padding:0; } }
+</style>
+</head>
+<body>
+<div class="bar"><b>🖨️ Лист наблюдений</b><span id="lv"></span><button onclick="print()">Печать</button></div>
+<div id="out"></div>
+<script src="js/content/lesson-heat-1.js?v=44"></script><script src="js/content/lesson-heat-2.js?v=44"></script><script src="js/content/lesson-heat-3.js?v=44"></script>
+<script src="js/content/lesson-light-1.js?v=44"></script><script src="js/content/lesson-light-2.js?v=44"></script><script src="js/content/lesson-light-3.js?v=44"></script>
+<script src="js/content/lesson-sound-1.js?v=44"></script><script src="js/content/lesson-sound-2.js?v=44"></script><script src="js/content/lesson-sound-3.js?v=44"></script>
+<script src="js/content/lesson-weather-1.js?v=44"></script><script src="js/content/lesson-weather-2.js?v=44"></script><script src="js/content/lesson-weather-3.js?v=44"></script>
+<script src="js/content/lesson-body-1.js?v=44"></script><script src="js/content/lesson-body-2.js?v=44"></script><script src="js/content/lesson-body-3.js?v=44"></script>
+<script src="js/content/lesson-force-1.js?v=44"></script><script src="js/content/lesson-force-2.js?v=44"></script><script src="js/content/lesson-force-3.js?v=44"></script>
+<script src="js/content/lesson-move-1.js?v=44"></script><script src="js/content/lesson-move-2.js?v=44"></script><script src="js/content/lesson-move-3.js?v=44"></script>
+<script src="js/content/lesson-acid-1.js?v=44"></script><script src="js/content/lesson-acid-2.js?v=44"></script><script src="js/content/lesson-acid-3.js?v=44"></script>
+<script src="js/icons.js?v=44"></script>
+<script>
+// Лист наблюдений (v44): ребёнок сам отмечает догадку, закрашивает столбики по показанию Робика и рисует «почему».
+// Три уровня: 1 — Исследователь (5 лет, без чисел), 2 — Учёный (6 лет, число), 3 — Изобретатель (7 лет, два замера и честный опыт).
+const HOUSE = { heat: '🔥 Дом тепла', light: '💡 Маяк света', sound: '🔔 Башня звуков', weather: '☁️ Метеостанция', body: '❤️ Дом здоровья', force: '💪 Зал силы', move: '🛝 Площадка', acid: '🍋 Теплица' };
+const LV = { 1: '🌱 Исследователь · 5 лет', 2: '🔬 Учёный · 6 лет', 3: '💡 Изобретатель · 7 лет' };
+const MORE = { t: ['холодно', 'тепло'], light: ['темно', 'светло'], sound: ['тихо', 'громко'], rh: ['сухо', 'влажно'], pulse: ['медленно', 'быстро'], force: ['слабо', 'сильно'], dist: ['близко', 'далеко'], ph: ['кисло', 'мыльно'] };
+const q = new URLSearchParams(location.search), id = q.get('lesson'), level = Math.max(1, Math.min(3, +q.get('level') || 2));
+const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ico = e => { const n = RL.icons && RL.icons[String(e).replace(/️/g, '')]; return n ? `<img class="pic" src="img/icons/${n}.webp" alt="${e}">` : `<span class="emo">${e}</span>`; };
+const pic = c => c.img ? `<img class="pic" src="${c.img}" alt="${esc(c.label)}">` : ico(c.icon);
+const inl = e => ico(e).replace('class="pic"', 'class="pi"').replace('class="emo"', 'class="pi"');
+const ids = Object.keys(RL.content).filter(k => /^[a-z]+-\d$/.test(k));
+document.getElementById('lv').innerHTML = [1, 2, 3].map(n => `<a class="${n === level ? 'on' : ''}" href="?${id ? 'lesson=' + id + '&' : ''}level=${n}">${LV[n]}</a>`).join(' ');
+const out = document.getElementById('out');
+if (!id || !RL.content[id]) {
+  out.innerHTML = `<div class="idx"><p>Выберите урок — лист откроется для уровня «${LV[level]}».</p>${ids.map(k => `<a href="?lesson=${k}&level=${level}">${HOUSE[RL.content[k].house].split(' ')[0]} ${esc(RL.content[k].title)}</a>`).join('')}</div>`;
+} else {
+  const L = RL.content[id], S = t => L.steps.find(x => x.type === t), g = S('guess'), m = S('measure');
+  const conds = m.conditions, cells = level === 1 ? 5 : 6, [lo, hi] = MORE[L.channel] || ['меньше', 'больше'];
+  const rows = conds.map(c => `<tr><td class="c">${pic(c)}<small>${esc(c.label)}</small></td>${level === 3 ? '<td class="n"></td><td class="n"></td>' : level === 2 ? '<td class="n"></td>' : ''}${Array.from({ length: cells }, () => '<td class="cell"></td>').join('')}</tr>`).join('');
+  out.innerHTML = `<div class="sheet">
+    <div class="head"><h1>${esc(L.title)}<small>${HOUSE[L.house]} · Городок Почему</small></h1><span class="lvl">${LV[level]}</span>
+      <div class="who"><div>Имя <span></span></div><div>Дата <span></span></div></div></div>
+    <h2>${inl('🤔')} Я думаю… <em>обведи свою догадку</em></h2>
+    <div class="opts">${g.options.map(o => { const c = conds.find(x => x.key === o.key) || o; return `<div class="opt"><div class="ring">${pic(c)}</div><small>${esc(o.label)}</small></div>`; }).join('')}</div>
+    ${level === 3 ? `<h2>${inl('📏')} Честный опыт <em>что меняем, а что не трогаем</em></h2>
+      <div class="two"><div><b>Меняем только это:</b><div class="opts" style="margin-top:6px">${conds.filter(c => !c.baseline).map(c => `<div class="opt">${pic(c)}</div>`).join('')}</div></div><div><b>Всё остальное — на месте:</b> <span class="note">нарисуй, что не двигали</span><div class="draw" style="height:110px"></div></div></div>` : ''}
+    <h2>${inl('🤖')} Что показал Робик <em>${level === 1 ? 'закрась столько клеточек, сколько показал столбик' : level === 2 ? 'запиши число и закрась клеточки' : 'запиши число два раза и закрась клеточки'}</em></h2>
+    <table>${level > 1 ? `<tr><th></th>${level === 3 ? '<th>1-й раз</th><th>2-й раз</th>' : '<th>Число</th>'}<th colspan="${cells}"><div class="scale"><span>${lo}</span><span>${hi}</span></div></th></tr>` : `<tr><th></th><th colspan="${cells}"><div class="scale"><span>${lo}</span><span>${hi}</span></div></th></tr>`}${rows}</table>
+    <div class="two">
+      <div><h2>${inl('🏆')} Кто победил? <em>обведи</em></h2><div class="opts">${conds.filter(c => !c.baseline).map(c => `<div class="opt"><div class="ring">${pic(c)}</div></div>`).join('')}</div></div>
+      <div><h2>${inl('🧠')} ${level === 1 ? 'Нарисуй, что ты узнал' : 'Почему так вышло? <em>нарисуй свою версию</em>'}</h2><div class="draw"></div></div>
+    </div>
+    <p class="note">Педагогу: ${level === 1 ? 'дети закрашивают клеточки по высоте столбика на экране (чисел нет).' : 'число берите с прибора; клеточки — как столбик на диаграмме.'} ${level === 3 ? 'Если два замера чуть разные — это нормально, учёные всегда повторяют опыт.' : ''}</p>
+  </div>`;
+}
+</script>
+</body>
+</html>

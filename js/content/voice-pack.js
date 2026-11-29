@@ -4942,6 +4942,41 @@ RL.voicePack = {
    "id": "weather1_win_sponge",
    "fx": "robotC",
    "gain": 0.72
+  },
+  "как вы думаете почему так вышло расскажите мне я запишу ваши мысли": {
+   "file": "audio/vo/exp_ask.mp3",
+   "who": "robik",
+   "id": "exp_ask",
+   "fx": "robotC",
+   "gain": 0.71
+  },
+  "меняем только одно а все остальное не трогаем тогда опыт честный": {
+   "file": "audio/vo/exp_fair.mp3",
+   "who": "robik",
+   "id": "exp_fair",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "проверим еще раз настоящие ученые всегда повторяют опыт": {
+   "file": "audio/vo/exp_again.mp3",
+   "who": "robik",
+   "id": "exp_again",
+   "fx": "robotC",
+   "gain": 0.57
+  },
+  "а теперь придумайте свой опыт в лаборатории можно мерить что угодно": {
+   "file": "audio/vo/exp_invent.mp3",
+   "who": "robik",
+   "id": "exp_invent",
+   "fx": "robotC",
+   "gain": 0.6
+  },
+  "гимнастика для глаз закройте глаза и сосчитайте до пяти посмотрите вверх и вниз влево и вправо а теперь далеко далеко в окно": {
+   "file": "audio/vo/eye_gym.mp3",
+   "who": "robik",
+   "id": "eye_gym",
+   "fx": "robotC",
+   "gain": 0.75
   }
  }
 };
