@@ -34,7 +34,7 @@ RL.DevSens = (function () {
     if (ac) { try { ac.close(); } catch (e) {} }
     if (video) { video.srcObject = null; video.remove(); }
     stream = track = video = als = ac = an = null; lum = lux = null; ppg = null; ph = null;
-    Object.assign(st, { kind: null, ch: null, finger: false, bpm: null, torch: false, locked: false, note: '' });
+    Object.assign(st, { kind: null, ch: null, finger: false, bpm: null, torch: false, locked: false, note: '', aec: false });
   }
 
   // ---------- камера ----------
@@ -113,13 +113,16 @@ RL.DevSens = (function () {
     return HUE[HUE.length - 1][1];
   }
 
-  async function start(ch) {
+  // opts.aec — подавление эха (v47, для игр): телефон не слышит собственные звуки и голос Робика.
+  // В замерах уроков эхо НЕ подавляем: браузер искажал бы громкость.
+  async function start(ch, opts = {}) {
     stop();
     if (ch === 'sound') {
-      stream = await gum({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+      const aec = !!opts.aec;
+      stream = await gum({ audio: { echoCancellation: aec, noiseSuppression: false, autoGainControl: false }, video: false });
       ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume().catch(() => {});
-      an = ac.createAnalyser(); an.fftSize = 1024; abuf = new Float32Array(an.fftSize);
-      ac.createMediaStreamSource(stream).connect(an); st.kind = 'mic';
+      an = ac.createAnalyser(); an.fftSize = 2048; abuf = new Float32Array(an.fftSize);
+      ac.createMediaStreamSource(stream).connect(an); st.kind = 'mic'; st.aec = aec;
     } else if (ch === 'light') {
       if ('AmbientLightSensor' in window) {
         try {
@@ -144,6 +147,33 @@ RL.DevSens = (function () {
     } else throw new Error('У телефона и планшета нет такого датчика — нужен Робик.');
     st.ch = ch;
     if (stream) stream.getTracks().forEach(t => t.onended = () => { if (onEnd) onEnd(); });
+  }
+
+  // ---------- высота голоса (v47, «Птичка»): автокорреляция, 120–1000 Гц; null — тишина или не голос ----------
+  let pAt = 0, pLast = null;
+  function pitch() {
+    if (st.kind !== 'mic' || !an) return null;
+    const now = performance.now(); if (now - pAt < 45) return pLast; pAt = now;
+    an.getFloatTimeDomainData(abuf);
+    return (pLast = pitchOf(abuf, ac.sampleRate));
+  }
+  function pitchOf(abuf, sr) {
+    const n = abuf.length; let e = 0;
+    for (let i = 0; i < n; i++) e += abuf[i] * abuf[i];
+    if (Math.sqrt(e / n) < 0.012) return null;
+    const lo = Math.floor(sr / 1000), hi = Math.min(Math.floor(sr / 120), (n >> 1) - 1), r = new Float32Array(hi + 2); let best = 0;
+    for (let l = lo; l <= hi; l++) {
+      let s2 = 0, e1 = 0, e2 = 0;
+      for (let i = 0; i < n - l; i += 2) { const a = abuf[i], b = abuf[i + l]; s2 += a * b; e1 += a * a; e2 += b * b; }
+      r[l] = s2 / Math.sqrt(e1 * e2 + 1e-12); if (r[l] > best) best = r[l];
+    }
+    if (best < 0.72) return null;
+    for (let l = lo + 1; l < hi; l++)   // первый пик почти с наибольшей схожестью — защита от ошибки «на октаву ниже»
+      if (r[l] >= best * 0.92 && r[l] >= r[l - 1] && r[l] >= r[l + 1]) {
+        const a = r[l - 1], b = r[l], c = r[l + 1], d = (a - c) / (2 * (a - 2 * b + c) || 1);
+        return sr / (l + (isFinite(d) ? d : 0));
+      }
+    return null;
   }
 
   function read() {
@@ -203,7 +233,7 @@ RL.DevSens = (function () {
   }
 
   return {
-    MOBILE, IOS, state: st, start, stop, read, probe, can, granted, relock: lock,
+    MOBILE, IOS, state: st, start, stop, read, pitch, pitchOf, probe, can, granted, relock: lock,
     get caps() { return caps; }, get kind() { return st.kind; }, get channel() { return st.ch; },
     set onEnd(fn) { onEnd = fn; },
     vibrate(ms = 200) { try { if (MOBILE && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} },

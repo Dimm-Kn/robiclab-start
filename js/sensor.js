@@ -120,10 +120,11 @@ RL.Sensor = (function () {
 
   // ---------- датчики телефона и планшета (микрофон, камера) ----------
   const D = () => RL.DevSens;
-  async function connectDev(ch = channel) {
+  let devOpts = {};   // параметры датчика устройства для текущего занятия (игры: подавление эха)
+  async function connectDev(ch = channel, opts = devOpts) {
     if (!D()) throw new Error('Модуль датчиков планшета не загрузился.');
     if (port) { closing = true; try { await port.close(); } catch (e) {} port = null; writer = null; }
-    await D().start(ch);
+    await D().start(ch, opts);
     D().onEnd = () => lose('dev', 'dev');                 // камеру или микрофон забрали, выключили, запретили
     source = 'dev'; lost = null; rawDev = null; emitDevice();
   }
@@ -145,7 +146,7 @@ RL.Sensor = (function () {
         if (ps.length) { try { await openPort(ps[0]); return; } catch (e) { port = null; } }
       }
       const ch = channel, want = D() && (hw === 'phone' || (hw === 'auto' && D().MOBILE)) && D().can(ch);
-      if (want && source === 'dev' && D().channel === ch) return;
+      if (want && source === 'dev' && D().channel === ch && !!D().state.aec === !!devOpts.aec) return;
       if (want && await D().granted(ch) && ch === channel) { try { await connectDev(ch); return; } catch (e) { console.warn(e); } }
       if (source === 'dev') { stopDev(); emitDevice(); }
     } finally { autoBusy = false; }
@@ -210,8 +211,11 @@ RL.Sensor = (function () {
     get source() { return source; },
     get channel() { return channel; },
     unit: () => CH[channel].unit,
-    setChannel(ch) {
-      if (!CH[ch] || ch === channel) return;
+    // opts.aec — игра: микрофон с подавлением эха (у уроков — без него)
+    setChannel(ch, opts) {
+      if (!CH[ch]) return;
+      const o = opts || {}, aecChanged = !!o.aec !== !!devOpts.aec; devOpts = o;
+      if (ch === channel) { if (aecChanged && source === 'dev') { stopDev(); emitDevice(); autoSource(); } return; }
       channel = ch; hist = []; value = raw = CH[ch].start; rawDev = null; if (source === 'serial') connectedAt = performance.now();
       if (source === 'dev' && D().channel !== ch) { stopDev(); emitDevice(); }
       autoSource();
