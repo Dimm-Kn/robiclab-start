@@ -132,7 +132,7 @@ textarea.out { width:100%; max-width:900px; height:120px; display:block; margin:
           <button class="btn ${ok ? 'on' : ''}" data-ok="${l.id}">✓ Всё верно</button>
           <button class="btn warn ${fix ? 'on' : ''}" data-redo="${l.id}">↺ Переозвучить</button>
         </div>
-        ${t ? `<div class="takes">Дубли${t.text ? ' («' + esc(t.text) + '»)' : ''}: ${[1, 2, 3].slice(0, t.takes || 3).map(k => `<button class="btn" data-take="${l.id}" data-k="${k}">▶ ${k}</button><button class="btn ${S.pick[l.id] == k ? 'on' : ''}" data-pick="${l.id}" data-k="${k}">${S.pick[l.id] == k ? '★ выбран' : 'выбрать'}</button>`).join('')}</div>` : ''}
+        ${t ? `<div class="takes">Дубли${t.note ? ' (' + esc(t.note) + ')' : ''}: ${(t.list || [1, 2, 3].slice(0, t.takes || 3)).map(k => `<button class="btn" data-take="${l.id}" data-k="${k}">▶ ${k}</button><button class="btn ${S.pick[l.id] == k ? 'on' : ''}" data-pick="${l.id}" data-k="${k}">${S.pick[l.id] == k ? '★ выбран' : 'выбрать'}</button>`).join('')}</div>` : ''}
       </div></div>`;
   }
   function render() {
