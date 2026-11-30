@@ -558,7 +558,7 @@ window.RL = window.RL || {};
     const sig = el => Array.prototype.indexOf.call(el.parentNode.children, el) + '|' + el.outerHTML.slice(0, 160);
     if (!keep) window.__votesShown = {};
     const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
-    if (eyeGym) h += '<div class="eyegym"><canvas></canvas><img src="img/robik_happy.webp" alt=""></div>';
+    if (eyeGym) h += '<div class="eyegym"><canvas class="hud"></canvas><img src="img/robik_happy.webp" alt=""></div>';
     stage.innerHTML = h; stage.dataset.lv = E.level;
     if (eyeGym && RL.EyeGym) RL.EyeGym.attach(stage.querySelector('.eyegym'));
     if (oldPop) POP.forEach((sel, i) => stage.querySelectorAll(sel).forEach(el => { if (oldPop[i].has(sig(el))) el.style.animation = 'none'; }));
@@ -574,6 +574,7 @@ window.RL = window.RL || {};
     if (calm) for (const k in amb) amb[k] *= 0.4;
     RL.Amb.scene(amb);
     // музыка: тема карты, тема домика на занятии, своя — в лаборатории, весёлая — в игре, торжественная — на наклейке
+    if (eyeGym) { RL.Music.play(''); RL.Amb.scene({}); } else   // гимнастика для глаз — своя музыка-шкатулка (js/eyegym.js)
     if (scr === 'arcade' && S.arcade === 'bird') { RL.Music.play(''); RL.Amb.scene({}); } else   // «Птичка» слушает голос — музыка не мешает
     RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' || scr === 'explain' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
     lastMood = ''; updateLive(true);

@@ -29,23 +29,97 @@ RL.EyeGym = (function () {
     { id: 'far', title: 'Близко — далеко', reps: 0, hold: 9, fly: 'far', now: true },
     { id: 'done', title: 'Молодцы!', reps: 0, hold: 3.2, fly: 'party', now: true }
   ];
+  let G3 = null, g3load = false;   // 3D-сцена (js/eyegym3d.js + three.js) — грузим при первом запуске; пока грузится или нет WebGL — 2D
+  function load3D() {
+    if (g3load) return; g3load = true;
+    const add = (src, cb) => { const e = document.createElement('script'); e.src = src; e.onload = cb; e.onerror = () => {}; document.head.appendChild(e); };
+    const go = () => { try { G3 = RL.EyeGym3D && RL.EyeGym3D.create(); if (G3 && box) G3.mount(box); } catch (e) { G3 = null; console.warn('eyegym3d', e); } };
+    const v = (document.querySelector('script[src*="eyegym.js"]') || {}).src || ''; const q = (v.match(/\?v=\d+/) || [''])[0];
+    window.THREE ? add('js/eyegym3d.js' + q, go) : add('js/vendor/three.min.js?r149', () => add('js/eyegym3d.js' + q, go));
+  }
+
+  // Музыка-шкатулка (Web Audio, генерируется на лету — без чужих треков): мягкий пэд, бас и колокольчики в фа мажоре,
+  // эхо-зал. Под голосом Робика тише, на «закройте глазки» — только пэд. Повторы упражнений звенят в тон аккорду.
+  const Mus = (function () {
+    let ac = null, master = null, dry = null, timer = 0, nextT = 0, beat = 0, on = false, thin = false, mel = 4, vol = 0.32;
+    const BPM = 66, E8 = 60 / BPM / 2;
+    const CH = [[53, 57, 60, 64], [50, 57, 60, 65], [46, 53, 57, 62], [48, 55, 60, 64]];   // Fmaj7, Dm7(add), Bbmaj7, C(add9)
+    const SC = [65, 67, 69, 72, 74, 77, 79, 81, 84, 86];   // фа-мажорная пентатоника
+    const RHY = [1, 0, 1, 1, 0, 1, 0, 1];
+    const f = m => 440 * Math.pow(2, (m - 69) / 12);
+    function init() {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0;
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; master.connect(comp); comp.connect(ac.destination);
+      const rev = ac.createConvolver(), len = ac.sampleRate * 3.4 | 0, ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4); }
+      rev.buffer = ir; const rg = ac.createGain(); rg.gain.value = 0.6; rev.connect(rg); rg.connect(master);
+      dry = ac.createGain(); dry.gain.value = 0.8; dry.connect(master); dry.connect(rev);
+    }
+    function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setTargetAtTime(0.0001, t + a, d); }
+    function pad(m, t, dur) {
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 950; lp.Q.value = 0.3;
+      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.028, t + 1.4); g.gain.setValueAtTime(0.028, t + dur - 0.3); g.gain.linearRampToValueAtTime(0.0001, t + dur + 1.8);
+      [-7, 7].forEach(dt => { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = f(m); o.detune.value = dt; o.connect(lp); o.start(t); o.stop(t + dur + 2); });
+      lp.connect(g); g.connect(dry);
+    }
+    function bell(m, t, v) {
+      [[1, 1, 2.2], [2.0, 0.28, 0.6], [3.01, 0.08, 0.3], [4.2, 0.03, 0.15]].forEach(([k, a, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f(m) * k; env(g, t, 0.004, v * a, d / 3); o.connect(g); g.connect(dry); o.start(t); o.stop(t + d * 2 + 0.1);
+      });
+    }
+    function bass(m, t) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f(m - 12); env(g, t, 0.25, 0.07, 1.1); o.connect(g); g.connect(dry); o.start(t); o.stop(t + 5); }
+    function sched() {
+      if (!ac) return;
+      while (nextT < ac.currentTime + 0.35) {
+        const bar = Math.floor(beat / 8), ch = CH[bar % 4], b = beat % 8;
+        if (b === 0) { ch.forEach(m => pad(m, nextT, E8 * 8)); if (!thin) bass(ch[0], nextT); }
+        if (!thin && RHY[b] && Math.random() > 0.18) {
+          mel = Math.max(0, Math.min(SC.length - 1, mel + [-2, -1, -1, 1, 1, 2, 0][Math.random() * 7 | 0]));
+          let m = SC[mel]; if (b === 0) { const want = ch.map(x => x + 12 * Math.round((m - x) / 12)); m = want.reduce((a, x) => Math.abs(x - m) < Math.abs(a - m) ? x : a, want[0]); }
+          bell(m, nextT + (Math.random() - 0.5) * 0.015, 0.09 + Math.random() * 0.04);
+        }
+        nextT += E8; beat++;
+      }
+    }
+    function level() { if (master) master.gain.setTargetAtTime(on ? (spk ? vol * 0.42 : vol) : 0, ac.currentTime, on ? 0.35 : 0.25); }
+    return {
+      start() {
+        if (RL.Music && RL.Music.enabled === false) return;
+        try { if (!ac) init(); ac.resume(); } catch (e) { ac = null; return; }
+        on = true; thin = false; nextT = ac.currentTime + 0.1; beat = 0; clearInterval(timer); timer = setInterval(sched, 90); level();
+      },
+      stop() { on = false; if (ac) { level(); clearInterval(timer); timer = 0; } },
+      set thin(v) { thin = v; }, level,
+      get on() { return on && !!ac; },
+      chime(kind) {   // звон в тон текущему аккорду
+        if (!this.on) return false;
+        const t = ac.currentTime + 0.02, ch = CH[Math.floor(beat / 8) % 4];
+        const notes = kind === 'done' ? [0, 1, 2, 3, 0, 1, 2, 3].map((k, i) => ch[k] + 24 + (i > 3 ? 12 : 0)) : kind === 'step' ? [ch[0] + 24, ch[2] + 24, ch[3] + 24] : [ch[1] + 24, ch[3] + 24];
+        notes.forEach((m, i) => bell(m, t + i * (kind === 'done' ? 0.11 : 0.08), kind === 'done' ? 0.12 : 0.1)); return true;
+      }
+    };
+  })();
+  document.addEventListener('rl:speaker', () => Mus.level());
   let st = null, box = null, cv = null, ctx = null, raf = 0, spk = false, stars = null, font = 'sans-serif';
   document.addEventListener('rl:speaker', e => { spk = !!e.detail; if (st && spk) st.heard = true; });
   const sfx = n => { try { RL.Sfx && RL.Sfx[n] && RL.Sfx[n](); } catch (e) {} };
 
   function start(onDone) {
     st = { i: -1, t: 0, phase: 'say', wait: 0, rep: 0, u: 0, pos: [0.5, 0.55], trail: [], onDone, dark: 0, heard: false, end: 0 };
-    next(); if (!raf) { let last = performance.now(); const loop = now => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; tick(dt); draw(now / 1000); }; raf = requestAnimationFrame(loop); }
+    load3D(); Mus.start(); next(); if (!raf) { let last = performance.now(); const loop = now => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; tick(dt); draw(now / 1000); }; raf = requestAnimationFrame(loop); }
   }
-  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; }
+  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; Mus.stop(); }
   function next() {
     st.i++; const s = STEPS[st.i]; if (!s) { const f = st.onDone; stop(); f && f(); return; }
     st.phase = 'say'; st.wait = 0; st.rep = 0; st.u = 0; st.t = 0; st.heard = false; st.from = st.pos.slice();
-    RL.Voice.say(SAY[s.id]); if (st.i) sfx('star');
+    RL.Voice.say(SAY[s.id]); Mus.thin = !!s.dark;
+    if (st.i) { if (!Mus.chime(s.id === 'done' ? 'done' : 'step')) sfx('star'); G3 && G3.burst && G3.burst(s.id === 'done' ? 'party' : 'step'); }
+    st.since = 0;
   }
   function tick(dt) {
     if (!st) return; const s = STEPS[st.i]; if (!s) return;
-    st.t += dt; st.dark += ((s.dark && st.phase === 'say' ? 1 : 0) - st.dark) * Math.min(1, dt * 3);
+    st.t += dt; st.since = (st.since || 0) + dt; st.dark += ((s.dark && st.phase === 'say' ? 1 : 0) - st.dark) * Math.min(1, dt * 3);
     const A = aspect();
     if (st.phase === 'say' && s.now) { st.phase = 'go'; st.t = 0; }
     if (st.phase === 'say') {   // светлячок подлетает к началу дорожки, пока Робик объясняет
@@ -57,7 +131,7 @@ RL.EyeGym = (function () {
       return;
     }
     if (s.reps) {
-      st.u += dt / s.dur; if (st.u >= 1) { st.u -= 1; st.rep++; sfx('tap'); if (st.rep >= s.reps) { next(); return; } s.rep && s.rep(st.rep); }
+      st.u += dt / s.dur; if (st.u >= 1) { st.u -= 1; st.rep++; if (!Mus.chime('rep')) sfx('tap'); G3 && G3.burst && G3.burst('rep'); if (st.rep >= s.reps) { next(); return; } s.rep && s.rep(st.rep); }
       st.pos = s.path(st.u, st.rep, A);
     } else {
       if (s.fly === 'far') {   // близко у носа → улетает к звезде и там светит, пока дети смотрят в окно
@@ -71,7 +145,7 @@ RL.EyeGym = (function () {
   function aspect() { return cv && cv.height ? cv.width / cv.height : 16 / 9; }
 
   function attach(el) {
-    box = el; if (!el) return; cv = el.querySelector('canvas'); ctx = cv.getContext('2d');
+    box = el; if (!el) return; cv = el.querySelector('canvas.hud') || el.querySelector('canvas'); ctx = cv.getContext('2d'); if (G3) G3.mount(el);
     font = getComputedStyle(el).getPropertyValue('--game-font') || 'sans-serif';
     const fit = () => { if (!cv.isConnected) return; const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.max(2, r.width * d | 0); cv.height = Math.max(2, r.height * d | 0); stars = null; };
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(cv);
@@ -80,6 +154,11 @@ RL.EyeGym = (function () {
   function draw(T) {
     if (!st || !ctx || !cv.isConnected) return; const s = STEPS[st.i]; if (!s) return;
     const W = cv.width, H = cv.height, u = Math.min(W, H) / 100, A = W / H;
+    const d3 = G3 && G3.ok;
+    if (d3) {   // объёмная сцена рисует небо, лес, светлячка; здесь — только подсказки поверх
+      ctx.clearRect(0, 0, W, H);
+      G3.render({ pos: st.pos, mode: st.phase === 'go' && s.fly ? s.fly : 'bug', t: st.t, trail: st.trail, dark: st.dark, sleep: s.id === 'close' && st.phase === 'say' }, T);
+    } else {
     // небо, звёзды, луна, холмы
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1433'); g.addColorStop(0.65, '#1c2c5e'); g.addColorStop(1, '#2d3f74');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -90,19 +169,22 @@ RL.EyeGym = (function () {
     ctx.fillStyle = '#16244a'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H * 0.86);
     for (let x = 0; x <= W; x += W / 40) ctx.lineTo(x, H * (0.86 + 0.04 * Math.sin(x / W * 5 + 1) + 0.015 * Math.sin(x / W * 17)));
     ctx.lineTo(W, H); ctx.fill();
+    }
     // дорожка упражнения — пунктиром, чтобы глаза знали, куда полетит светлячок
     if (s.path) {
-      ctx.save(); ctx.setLineDash([u * 1.2, u * 1.6]); ctx.lineWidth = u * 0.5; ctx.strokeStyle = 'rgba(255,236,150,.22)'; ctx.beginPath();
+      ctx.save(); ctx.setLineDash([u * 0.2, u * 2.2]); ctx.lineDashOffset = -T * u * 6; ctx.lineCap = 'round'; ctx.lineWidth = u * 0.7; ctx.strokeStyle = 'rgba(255,236,150,.32)'; if (d3) { ctx.shadowColor = 'rgba(255,220,120,.8)'; ctx.shadowBlur = u * 1.2; } ctx.beginPath();
       const r0 = st.phase === 'go' ? st.rep : 0;
       for (let k = 0; k <= 120; k++) { const p = s.path(k / 120, r0, A); k ? ctx.lineTo(p[0] * W, p[1] * H) : ctx.moveTo(p[0] * W, p[1] * H); }
       ctx.stroke(); ctx.restore();
     }
+    if (!d3) {
     // шлейф
     st.trail.forEach((p, i) => { const a = i / st.trail.length; ctx.fillStyle = `rgba(255,230,120,${a * 0.35})`; ctx.beginPath(); ctx.arc(p[0] * W, p[1] * H, u * (0.4 + a * 1.4), 0, TAU); ctx.fill(); });
     const sc = s.fly === 'far' && st.phase === 'go' ? st.scale : 1;
     if (s.fly === 'butter' && st.phase === 'go') butterfly(st.pos[0] * W, st.pos[1] * H, u * 4, T);
     else bug(st.pos[0] * W, st.pos[1] * H, u * 3.2 * sc, T, s.fly === 'party');
     if (s.fly === 'party' && st.phase === 'go') confetti(W, H, u, st.t);
+    }
     // закрытые глазки: темнеет, «Zzz» и большие цифры счёта
     if (st.dark > 0.01) {
       ctx.fillStyle = `rgba(3,6,18,${0.9 * st.dark})`; ctx.fillRect(0, 0, W, H);
@@ -118,7 +200,8 @@ RL.EyeGym = (function () {
       label(W / 2, H * 0.78, 'Смотрим далеко-далеко в окно', u * 4.2, a);
     }
     // заголовок и счётчик повторов
-    label(W / 2, H * 0.09, s.title, u * 5, 1);
+    const pk = Math.min(1, (st.since || 0) / 0.5), pop = 1 + 0.25 * Math.sin(pk * Math.PI) * (1 - pk);   // заголовок «выпрыгивает»
+    label(W / 2, H * 0.09, s.title, u * 5 * pop, Math.min(1, pk * 2.5));
     if (s.reps) { const n = s.reps, gap = u * 3.4; for (let k = 0; k < n; k++) { const on = st.phase === 'go' && k < st.rep + (st.u > 0.02 ? 1 : 0); ctx.fillStyle = on ? '#ffd84a' : 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(W / 2 + (k - (n - 1) / 2) * gap, H * 0.16, u * 1, 0, TAU); ctx.fill(); } }
     // все упражнения — точками внизу
     const N = STEPS.length - 2, gap = u * 4;
