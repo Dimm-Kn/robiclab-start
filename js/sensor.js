@@ -1,6 +1,7 @@
 // Драйвер устройств + сервис датчиков.
 // Каналы: t — температура (°C), sound — громкость (дБ, условные), light, rh, pulse (уд/мин), force (Н), dist (см), ph.
-// Источники: симулятор (по умолчанию), USB через Web Serial, микрофон компьютера (только канал звука).
+// Источники: симулятор, USB через Web Serial (Робик), датчики самого телефона или планшета (RL.DevSens: микрофон — звук,
+// камера — свет, камера со вспышкой — пульс). Режим оборудования (v46) выбирают в пульте: авто, Робик, планшет, без датчиков.
 // Формат строки от прошивки (предположение, сверить с протоколом РобикЛаб):
 //   a=0.12,-0.40,0.91 (акселерометр, g — для игр с наклоном)
 //   t=23.4   s=61.0   l=55   h=48   p=95   f=3.2   d=120   ph=6.8   или   {"ch":"t","v":23.4} / {"ch":"sound","v":61}
@@ -27,7 +28,7 @@ RL.Sensor = (function () {
   let source = 'sim';
   // потеря прибора: порт закрылся, данные перестали приходить или нет нужного канала.
   // Тогда показания замирают и симулятор САМ НЕ включается — его включает педагог (useSim).
-  let lost = null;            // null или { reason: 'closed' | 'silent' | 'nochannel' | 'mic', kind: 'serial' | 'mic' }
+  let lost = null;            // null или { reason: 'closed' | 'silent' | 'nochannel' | 'dev', kind: 'serial' | 'dev' }
   let lastSerialAt = 0, connectedAt = 0, closing = false;
   let device = { eyes: 'neutral', vibrate: 0, connected: true };
 
@@ -71,8 +72,12 @@ RL.Sensor = (function () {
   let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
   async function connectSerial() {
     if (!('serial' in navigator)) throw new Error('Браузер не поддерживает Web Serial. Нужен Chrome или Edge.');
-    port = await navigator.serial.requestPort();
-    await port.open({ baudRate: 115200 });
+    await openPort(await navigator.serial.requestPort());
+  }
+  async function openPort(p) {
+    port = p;
+    try { await port.open({ baudRate: 115200 }); } catch (e) { if (!port.readable) { port = null; throw e; } }
+    stopDev();
     writer = port.writable.getWriter();
     source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice();
     readLoop();
@@ -97,7 +102,7 @@ RL.Sensor = (function () {
   // переключиться на имитацию — только по решению педагога
   async function useSim() {
     if (port) { closing = true; try { await port.close(); } catch (e) {} port = null; }
-    if (micStream) { micStream.getTracks().forEach(t => { t.onended = null; t.stop(); }); micStream = null; analyser = null; }
+    stopDev();
     closing = false; lost = null; source = 'sim'; raw = value; emitDevice();
   }
   function parseLine(line) {
@@ -113,26 +118,39 @@ RL.Sensor = (function () {
     if (source === 'serial' && writer) writer.write(new TextEncoder().encode(cmd + '\n')).catch(() => {});
   }
 
-  // ---------- микрофон (замена датчика звука в демо) ----------
-  let analyser = null, micBuf = null, micStream = null;
-  async function connectMic() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Браузер не даёт доступ к микрофону на этой странице.');
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const src = ac.createMediaStreamSource(micStream);
-    analyser = ac.createAnalyser(); analyser.fftSize = 1024; micBuf = new Float32Array(analyser.fftSize);
-    src.connect(analyser);
-    micStream.getTracks().forEach(t => t.onended = () => lose('mic', 'mic'));   // микрофон выдернули или запретили
-    source = 'mic'; lost = null; emitDevice();
+  // ---------- датчики телефона и планшета (микрофон, камера) ----------
+  const D = () => RL.DevSens;
+  async function connectDev(ch = channel) {
+    if (!D()) throw new Error('Модуль датчиков планшета не загрузился.');
+    if (port) { closing = true; try { await port.close(); } catch (e) {} port = null; writer = null; }
+    await D().start(ch);
+    D().onEnd = () => lose('dev', 'dev');                 // камеру или микрофон забрали, выключили, запретили
+    source = 'dev'; lost = null; rawDev = null; emitDevice();
   }
-  function micLevel() {
-    // звук не записывается и никуда не отправляется: берётся только уровень
-    analyser.getFloatTimeDomainData(micBuf);
-    let s = 0; for (let i = 0; i < micBuf.length; i++) s += micBuf[i] * micBuf[i];
-    const rms = Math.sqrt(s / micBuf.length) + 1e-7;
-    return Math.max(30, Math.min(100, 20 * Math.log10(rms) + 96));   // условная калибровка
+  function stopDev() { if (D() && D().kind) D().stop(); if (source === 'dev') source = 'sim'; }
+  function disconnectDev() { stopDev(); source = 'sim'; lost = null; emitDevice(); }
+  const connectMic = () => connectDev('sound'), disconnectMic = disconnectDev;   // старые имена
+
+  // ---------- режим оборудования (v46) ----------
+  // auto  — Робик, если уже разрешён его порт; на телефоне и планшете — свои датчики, где они есть; иначе имитация
+  // robik — только Робик по USB; phone — только датчики устройства; sim — без датчиков, всё придумывает симулятор
+  let hw = 'auto'; try { hw = localStorage.getItem('rl.hw') || 'auto'; } catch (e) {}
+  let autoBusy = false;
+  async function autoSource() {
+    if (autoBusy || hw === 'sim' || lost) return; autoBusy = true;
+    try {
+      if (source === 'serial') return;
+      if (hw !== 'phone' && 'serial' in navigator && !port) {
+        let ps = []; try { ps = await navigator.serial.getPorts(); } catch (e) {}
+        if (ps.length) { try { await openPort(ps[0]); return; } catch (e) { port = null; } }
+      }
+      const ch = channel, want = D() && (hw === 'phone' || (hw === 'auto' && D().MOBILE)) && D().can(ch);
+      if (want && source === 'dev' && D().channel === ch) return;
+      if (want && await D().granted(ch) && ch === channel) { try { await connectDev(ch); return; } catch (e) { console.warn(e); } }
+      if (source === 'dev') { stopDev(); emitDevice(); }
+    } finally { autoBusy = false; }
   }
-  function disconnectMic() { if (micStream) micStream.getTracks().forEach(t => t.stop()); micStream = null; analyser = null; source = 'sim'; lost = null; emitDevice(); }
+  function setHw(m) { hw = m; try { localStorage.setItem('rl.hw', m); } catch (e) {} if (m === 'sim' || (m === 'robik' && source === 'dev') || (m === 'phone' && source === 'serial')) useSim().then(autoSource); else autoSource(); }
 
   // ---------- калибровка настоящего датчика (USB и микрофон) ----------
   // По одной-двум точкам «показал датчик → показал эталон» на канал: одна точка — сдвиг, две — сдвиг и масштаб.
@@ -158,7 +176,7 @@ RL.Sensor = (function () {
     }
     if (lost) return;                      // показания замерли, урок стоит на паузе
     if (source === 'serial' && serialValue[channel] !== null) r = serialValue[channel];
-    else if (source === 'mic' && channel === 'sound' && analyser) r = micLevel();
+    else if (source === 'dev' && D() && D().channel === channel) { r = D().read(); if (r === null) return; }   // пульс: пока нет пальца — показания стоят
     if (r !== undefined) { rawDev = rawDev === null ? r : rawDev + (r - rawDev) * CH[channel].smooth; r = calibrate(channel, r); }
     else { rawDev = null; r = simTick(dt); }
     value += (r - value) * CH[channel].smooth;
@@ -177,10 +195,12 @@ RL.Sensor = (function () {
   function setDevice(patch) {
     Object.assign(device, patch);
     if (patch.eyes) send('eyes=' + patch.eyes);
-    if (patch.vibrate) { send('vib=1'); setTimeout(() => { device.vibrate = 0; emitDevice(); }, 350); }
+    if (patch.vibrate) { send('vib=1'); if (source !== 'serial' && D()) D().vibrate(200); setTimeout(() => { device.vibrate = 0; emitDevice(); }, 350); }
     emitDevice();
   }
-  function emitDevice() { deviceListeners.forEach(fn => fn({ ...device, source, lost })); }
+  function emitDevice() { deviceListeners.forEach(fn => fn({ ...device, source, lost, kind: D() && D().kind })); }
+
+  setTimeout(autoSource, 600);   // Робик, которому уже разрешали порт, подключится сам
 
   return {
     on: fn => listeners.add(fn),
@@ -193,7 +213,8 @@ RL.Sensor = (function () {
     setChannel(ch) {
       if (!CH[ch] || ch === channel) return;
       channel = ch; hist = []; value = raw = CH[ch].start; rawDev = null; if (source === 'serial') connectedAt = performance.now();
-      if (source === 'mic' && ch !== 'sound') disconnectMic();
+      if (source === 'dev' && D().channel !== ch) { stopDev(); emitDevice(); }
+      autoSource();
     },
     sim, isStable, slope, mean, history: () => hist,
     hold(what) { sim.holding = what; },
@@ -202,7 +223,8 @@ RL.Sensor = (function () {
     rh(state) { sim.rh.state = state; },
     state(ch, st) { if (sim[ch] && typeof sim[ch] === 'object') sim[ch].state = st; },   // любой канал-«состояние»
     chan: ch => CH[ch],
-    connectSerial, connectMic, disconnectMic, setDevice,
+    connectSerial, connectMic, disconnectMic, connectDev, disconnectDev, setDevice, autoSource, setHw,
+    get hw() { return hw; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
     // калибровка: точка = текущее показание прибора + значение эталона; третья точка заменяет ближайшую
     get raw() { return rawDev; },
     get calPoints() { return (cal[channel] || []).slice(); },
@@ -215,6 +237,6 @@ RL.Sensor = (function () {
     calReset() { delete cal[channel]; saveCal(); },
     // для проверки без прибора: строка как будто пришла по USB
     debugSerial(line) { if (source !== 'serial') { source = 'serial'; connectedAt = performance.now(); } lost = null; parseLine(line); emitDevice(); },
-    debugLose(reason = 'closed') { lose(reason, source === 'mic' ? 'mic' : 'serial'); }
+    debugLose(reason = 'closed') { lose(reason, source === 'dev' ? 'dev' : 'serial'); }
   };
 })();

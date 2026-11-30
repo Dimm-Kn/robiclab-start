@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5126">
+<title>Телефон-помощник — РобикЛаб.Старт</title>
+<link rel="icon" href="img/logo_mark.svg">
+<style>
+  @font-face { font-family:"RL Game"; src:url(fonts/nunito900-cyr.woff2) format("woff2"); unicode-range:U+0400-04FF; font-weight:100 1000; }
+  @font-face { font-family:"RL Game"; src:url(fonts/nunito900-lat.woff2) format("woff2"); unicode-range:U+0000-00FF,U+2000-206F; font-weight:100 1000; }
+  :root { --ink:#3a2a1a; --brown:#5a3212; --plank-d:#4a2810; --line:#c9a46a; --muted:#7a6650; --paper:#fff8ea; --bg:#f3e6cc; --ok:#2f9e44; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; padding-bottom:env(safe-area-inset-bottom, 0px); }
+  .bar { display:flex; gap:10px; align-items:center; padding:10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); padding-top:max(10px, env(safe-area-inset-top, 0px)); background:linear-gradient(#b8783f, #8a5126); border-bottom:4px solid var(--plank-d); color:#fff3d6; }
+  .bar b { font:900 19px "RL Game", "Segoe UI Black", sans-serif; flex:1; }
+  .bar button { font:700 14px inherit; padding:6px 12px; border-radius:10px; border:2px solid var(--plank-d); background:#fff4dc; color:var(--brown); }
+  main { width:min(760px, 100%); margin:0 auto; padding:14px max(16px, env(safe-area-inset-left, 0px)); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
+  .tile { display:flex; flex-direction:column; align-items:center; gap:4px; padding:16px 10px; border:2.5px solid var(--plank-d); border-radius:16px; background:var(--paper); font:900 17px "RL Game", sans-serif; color:var(--brown); cursor:pointer; text-align:center; }
+  .tile i { font-style:normal; font-size:38px; line-height:1; } .tile small { font:600 12.5px "Segoe UI", sans-serif; color:var(--muted); }
+  .tile.off { opacity:.45; }
+  h2 { font:900 15px "RL Game", sans-serif; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:18px 2px 8px; }
+  .note { color:var(--muted); font-size:13.5px; }
+  /* полноэкранные режимы */
+  .full { position:fixed; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:max(20px, env(safe-area-inset-top, 0px)) 16px max(20px, env(safe-area-inset-bottom, 0px)); text-align:center; }
+  .full[hidden] { display:none; }
+  .full .x { position:absolute; top:max(12px, env(safe-area-inset-top, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); font:800 15px sans-serif; padding:8px 14px; border-radius:12px; border:2px solid rgba(0,0,0,.25); background:rgba(255,255,255,.85); color:#333; }
+  .big { font:900 clamp(64px, 22vw, 160px)/1 "RL Game", sans-serif; }
+  .unit { font:800 22px "RL Game", sans-serif; color:var(--muted); }
+  .hint { font-size:16px; color:var(--muted); max-width:30em; }
+  .seg { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .seg button { font:800 15px "RL Game", sans-serif; padding:9px 14px; border-radius:12px; border:2px solid var(--plank-d); background:#fff4dc; color:var(--brown); }
+  .seg button.on { background:#ffd98a; }
+  .meter { width:min(420px, 90vw); height:22px; border-radius:11px; background:#e8d8b8; overflow:hidden; border:2px solid var(--plank-d); }
+  .meter b { display:block; height:100%; width:0; background:linear-gradient(90deg, #7bc96f, #f2b632, #e5484d); transition:width .15s; }
+  #m-lamp { background:#fff; color:#555; } #m-lamp .seg button { background:rgba(255,255,255,.7); }
+  .lvl { width:min(320px, 80vw); aspect-ratio:1; border-radius:50%; border:4px solid var(--plank-d); background:radial-gradient(circle, #eaf6d8 0 18%, #cfe8b0 19% 20%, #eaf6d8 21%); position:relative; }
+  .lvl i { position:absolute; width:18%; height:18%; left:41%; top:41%; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff, #8fd3ff); box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .err { color:#b42318; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#f3e6cc; --paper:#3a2a1a; --bg:#241a10; --muted:#c9b393; --brown:#ffd98a; } }
+  :root[data-theme="dark"] { --ink:#f3e6cc; --paper:#3a2a1a; --bg:#241a10; --muted:#c9b393; --brown:#ffd98a; }
+</style>
+</head>
+<body>
+<div class="bar"><b>📱 Телефон-помощник</b><a href="index.html" style="color:#fff3d6;font-weight:700">РобикЛаб</a></div>
+<main>
+  <p class="note">Откройте эту страницу на втором телефоне или планшете. Он станет источником света или звука для честного опыта — или прибором с крупными цифрами. Ничего не записывается и не отправляется.</p>
+  <h2>Источник для опыта</h2>
+  <div class="grid">
+    <button class="tile" data-m="lamp"><i>🔦</i>Экран-фонарик<small>белый или цветной свет</small></button>
+    <button class="tile" data-m="tone"><i>🔊</i>Звук-эталон<small>ровный звук одной громкости</small></button>
+    <button class="tile" data-m="vib" id="t-vib"><i>📳</i>Вибрация<small>телефон дрожит</small></button>
+  </div>
+  <h2>Прибор</h2>
+  <div class="grid">
+    <button class="tile" data-m="sound"><i>🎤</i>Шумомер<small>микрофон</small></button>
+    <button class="tile" data-m="light"><i>💡</i>Яркомер<small>камера сверху</small></button>
+    <button class="tile" data-m="pulse"><i>❤️</i>Пульс<small>палец на камеру</small></button>
+    <button class="tile" data-m="ph"><i>🎨</i>Кислинка<small>капустный индикатор</small></button>
+    <button class="tile" data-m="level" id="t-level"><i>📐</i>Уровень<small>ровно ли стоит горка</small></button>
+  </div>
+  <p class="note" id="caps"></p>
+</main>
+
+<section class="full" id="m-lamp" hidden><button class="x">✕ Закрыть</button>
+  <div class="seg" id="lampc"><button data-c="#ffffff" class="on">Белый</button><button data-c="#ff3b30">Красный</button><button data-c="#ffd60a">Жёлтый</button><button data-c="#0a84ff">Синий</button><button data-c="#34c759">Зелёный</button></div>
+  <p class="hint" style="color:inherit">Яркость экрана — на максимум. Держите телефон на одной высоте над Робиком для всех преград.</p></section>
+
+<section class="full" id="m-tone" hidden style="background:var(--bg)"><button class="x">✕ Закрыть</button>
+  <div class="big">🔊</div>
+  <div class="seg" id="tonek"><button data-k="beep" class="on">Будильник</button><button data-k="tone">Ровный тон</button><button data-k="noise">Шум</button></div>
+  <div class="seg" id="tonev"><button data-v="0.15">Тихо</button><button data-v="0.4" class="on">Средне</button><button data-v="0.9">Громко</button></div>
+  <div class="seg"><button id="toneplay" class="on">▶ Звучать</button></div>
+  <p class="hint">Громкость телефона не трогайте между замерами. На iPhone выключите беззвучный режим.</p></section>
+
+<section class="full" id="m-meter" hidden style="background:var(--bg)"><button class="x">✕ Закрыть</button>
+  <div class="unit" id="mt"></div><div class="big" id="mv">—</div><div class="unit" id="mu"></div>
+  <div class="meter"><b id="mb"></b></div>
+  <div class="seg" id="mx"></div>
+  <p class="hint" id="mh"></p></section>
+
+<section class="full" id="m-level" hidden style="background:var(--bg)"><button class="x">✕ Закрыть</button>
+  <div class="lvl"><i id="bub"></i></div><div class="big" id="ang" style="font-size:64px">0°</div>
+  <p class="hint">Положите телефон на горку: число — насколько она наклонена. Так горки «низкая» и «высокая» можно сравнить честно.</p></section>
+
+<script src="js/devsens.js?v=46"></script>
+<script>
+const D = RL.DevSens, $ = s => document.querySelector(s);
+let open = null, tick = null, wake = null;
+const awake = async on => { try { if (on && navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); else if (!on && wake) { wake.release(); wake = null; } } catch (e) {} };
+function show(id) { document.querySelectorAll('.full').forEach(x => x.hidden = x.id !== id); open = id; awake(!!id); }
+function close() { show(null); clearInterval(tick); tick = null; D.stop(); stopTone(); removeEventListener('devicemotion', onTilt); }
+document.querySelectorAll('.full .x').forEach(b => b.onclick = close);
+if (!(D.MOBILE && navigator.vibrate)) $('#t-vib').classList.add('off');
+if (!('DeviceMotionEvent' in window) || !D.MOBILE) $('#t-level').classList.add('off');
+$('#caps').textContent = window.isSecureContext ? '' : 'Страница открыта не по https — микрофон и камера работать не будут.';
+
+// --- экран-фонарик ---
+$('#lampc').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#m-lamp').style.background = b.dataset.c; $('#lampc .on').classList.remove('on'); b.classList.add('on'); };
+
+// --- звук-эталон: Web Audio, громкость не плавает ---
+let ac = null, nodes = [], toneK = 'beep', toneV = 0.4, playing = false;
+function stopTone() { nodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); nodes = []; playing = false; $('#toneplay').textContent = '▶ Звучать'; }
+function playTone() {
+  stopTone(); ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  const g = ac.createGain(); g.gain.value = toneV; g.connect(ac.destination); nodes.push(g);
+  if (toneK === 'noise') { const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { l = 0.97 * l + 0.03 * (Math.random() * 2 - 1); d[i] = l * 3; }
+    const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); s.start(); nodes.push(s); }
+  else { const o = ac.createOscillator(); o.type = toneK === 'beep' ? 'square' : 'sine'; o.frequency.value = toneK === 'beep' ? 1400 : 880; o.connect(g); o.start(); nodes.push(o);
+    if (toneK === 'beep') { const t = ac.currentTime; for (let i = 0; i < 1200; i++) { g.gain.setValueAtTime(toneV * 0.6, t + i * 0.5); g.gain.setValueAtTime(0, t + i * 0.5 + 0.25); } } }
+  playing = true; $('#toneplay').textContent = '⏸ Стоп';
+}
+$('#toneplay').onclick = () => playing ? stopTone() : playTone();
+$('#tonek').onclick = e => { const b = e.target.closest('button'); if (!b) return; toneK = b.dataset.k; $('#tonek .on').classList.remove('on'); b.classList.add('on'); if (playing) playTone(); };
+$('#tonev').onclick = e => { const b = e.target.closest('button'); if (!b) return; toneV = +b.dataset.v; $('#tonev .on').classList.remove('on'); b.classList.add('on'); if (playing) playTone(); };
+
+// --- приборы ---
+const M = {
+  sound: { t: '🎤 Шумомер', u: 'дБ (условные)', lo: 30, hi: 100, d: 0, h: 'Звук не записывается — берётся только громкость.' },
+  light: { t: '💡 Яркомер', u: '% яркости', lo: 0, hi: 100, d: 0, h: 'Положите телефон экраном вверх и не двигайте. Сначала камера запоминает свет комнаты.' },
+  pulse: { t: '❤️ Пульс', u: 'ударов в минуту', lo: 50, hi: 180, d: 0, h: 'Закройте пальчиком заднюю камеру и вспышку и сидите спокойно 10–15 секунд.' },
+  ph:    { t: '🎨 Кислинка', u: 'pH по цвету', lo: 1, hi: 13, d: 1, h: 'Красный — кисло, фиолетовый — как вода, зелёный — мыльно. Стаканчик — на белом листе, камера вплотную.' },
+};
+async function meter(ch) {
+  const m = M[ch]; show('m-meter'); $('#mt').textContent = m.t; $('#mu').textContent = m.u; $('#mv').textContent = '…'; $('#mh').textContent = m.h; $('#mb').style.width = '0';
+  $('#mx').innerHTML = ch === 'light' ? '<button id="relock">📷 Запомнить свет комнаты</button>' : '';
+  try { await D.start(ch); } catch (e) { $('#mh').innerHTML = `<span class="err">${e.name === 'NotAllowedError' ? 'Браузер не разрешил доступ. Разрешите микрофон или камеру в настройках сайта.' : e.message}</span>`; return; }
+  const rl = $('#relock'); if (rl) rl.onclick = () => D.relock();
+  let v = null;
+  tick = setInterval(() => {
+    const r = D.read(), s = D.state;
+    if (r != null) { v = v == null ? r : v + (r - v) * (ch === 'sound' ? 0.35 : 0.25); $('#mv').textContent = v.toFixed(m.d); $('#mb').style.width = Math.max(0, Math.min(100, (v - m.lo) / (m.hi - m.lo) * 100)) + '%'; }
+    if (ch === 'pulse') $('#mh').textContent = s.finger ? (s.bpm ? 'Пульс найден. Не двигайте пальчик.' : 'Слушаем сердечко…') : ('Приложите пальчик к камере' + (s.torch ? '' : '. ' + (s.note || '')));
+    if (ch === 'ph' && !s.finger) $('#mh').textContent = 'Цвета не видно. ' + m.h;
+    if (ch === 'light' && s.note) $('#mh').textContent = m.h + ' ' + s.note;
+  }, 100);
+}
+
+// --- уровень (наклон) ---
+const IOS = D.IOS;
+function onTilt(e) { const a = e.accelerationIncludingGravity; if (!a || a.x == null) return; const s = IOS ? -1 : 1, x = s * a.x / 9.81, y = s * a.y / 9.81;
+  const deg = Math.round(Math.asin(Math.min(1, Math.hypot(x, y))) * 180 / Math.PI); $('#ang').textContent = deg + '°';
+  $('#bub').style.transform = `translate(${-x * 160}%, ${y * 160}%)`; }
+async function level() { try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch (e) {} show('m-level'); addEventListener('devicemotion', onTilt); }
+
+document.querySelector('main').onclick = e => { const t = e.target.closest('.tile'); if (!t) return; const m = t.dataset.m;
+  if (m === 'lamp') { show('m-lamp'); $('#m-lamp').style.background = '#fff'; }
+  else if (m === 'tone') { show('m-tone'); }
+  else if (m === 'vib') { if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); else alert('Этот браузер не умеет вибрировать (iPhone и iPad не дают сайтам вибрацию).'); }
+  else if (m === 'level') level();
+  else meter(m);
+};
+</script>
+</body>
+</html>

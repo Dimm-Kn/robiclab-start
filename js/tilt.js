@@ -521,7 +521,7 @@ RL.Arcade = (function () {
     if (f) { g.src = 'touch'; return clamp((.92 - f[1]) / .8, 0, 1); }
     if (Sn && Sn.source !== 'sim' && !Sn.lost && Sn.channel === g.ch) {
       g.src = Sn.source;
-      if (Sn.source === 'mic' && !voiceIdle) return g.lv;   // пока Робик говорит, микрофон слышит его — не считаем
+      if (Sn.devKind === 'mic' && !voiceIdle) return g.lv;   // пока Робик говорит, микрофон слышит его — не считаем
       return LV[g.ch](Sn.value);
     }
     g.src = 'keys';
