@@ -11,6 +11,15 @@ RL.Sfx = (function () {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
   }
+  let nbuf = null;
+  function noise(t0, dur, type, freq, vol) {
+    const c = ac(); if (!c || !on) return;
+    if (!nbuf) { nbuf = c.createBuffer(1, c.sampleRate * 0.5 | 0, c.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + t0;
+    n.buffer = nbuf; f.type = type; f.frequency.value = freq; f.Q.value = type === 'bandpass' ? 1.4 : 0.7;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f).connect(g).connect(c.destination); n.start(t); n.stop(t + dur + 0.02);
+  }
   const notes = { C5: 523, E5: 659, G5: 784, C6: 1047, A4: 440, D5: 587 };
   // запасной вариант — синтезированные звуки, если файла нет или он не загрузился
   const synth = {
@@ -22,7 +31,14 @@ RL.Sfx = (function () {
     chime() { [notes.G5, notes.C6, notes.E5 * 2].forEach((f, i) => tone(f, i * 0.14, 0.5, 'sine', 0.13)); },
     whoosh() { tone(200, 0, 0.35, 'sawtooth', 0.04, 4); },
     star() { tone(1320, 0, 0.12, 'triangle', 0.12); tone(1760, 0.08, 0.22, 'sine', 0.1); },
-    drum() { tone(120, 0, 0.22, 'sine', 0.4, 0.45); tone(220, 0, 0.07, 'triangle', 0.18, 0.4); tone(3200, 0, 0.03, 'square', 0.03); }
+    // барабан: слышно и на маленьких динамиках доски/планшета (раньше был чистый тон 120 Гц — его такие динамики не играют)
+    drum() {
+      tone(190, 0, 0.2, 'sine', 0.5, 0.45);          // корпус
+      tone(380, 0, 0.12, 'sine', 0.22, 0.5);         // обертон — по нему ухо «слышит» низкий удар на маленьких колонках
+      tone(330, 0, 0.09, 'triangle', 0.2, 0.55);     // обечайка
+      noise(0, 0.035, 'bandpass', 2200, 0.35);        // щелчок палочки
+      noise(0, 0.16, 'lowpass', 1100, 0.22);          // кожа
+    }
   };
   // основной вариант — файлы audio/sfx/<имя>.mp3 (делает audio/sfx/make_sfx.py); громкость подобрана под голос
   const VOL = { pop: 0.4, tap: 0.22, success: 0.8, fanfare: 0.85, melt: 0.8, chime: 0.75, whoosh: 0.2, star: 0.75 };

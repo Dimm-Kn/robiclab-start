@@ -568,7 +568,7 @@ window.RL = window.RL || {};
     const sbg = scr !== 'map' && RL.SceneFX && stage.querySelector('.scr > .bg');
     if (sbg) { const url = (/url\(["']?([^"')]+)/.exec(sbg.style.backgroundImage) || [])[1]; if (url && RL.SceneFX.attach(sbg, url)) emit = emit.concat(RL.SceneFX.emitters(url)); }
     W.attach(stage, { emitters: emit, floor, keep });
-    const calm = scr === 'measure' || scr === 'lab';   // идёт замер: внимание на прибор, музыка и фон тише
+    const calm = scr === 'measure' || scr === 'lab' || (scr === 'game' && S.game && S.game.kind === 'drum');   // идёт замер или «Повтори ритм»: музыка и фон тише, барабан и хлопки слышно
     RL.Music.calm = calm;
     const amb = L && L.lab ? ambience(RL.content[L.base], 'measure') : ambience(L, scr);
     if (calm) for (const k in amb) amb[k] *= 0.4;
@@ -734,7 +734,8 @@ window.RL = window.RL || {};
     // голоса: звёзды над карточками
     if (S && S.screen === 'guess') {
       const total = Object.values(S.votes).reduce((a, b) => a + b, 0);
-      document.querySelectorAll('[data-votes]').forEach(el => { const n = S.votes[el.dataset.votes] || 0; if (+el.dataset.n !== n) { const was = el.dataset.n !== undefined ? +el.dataset.n : Math.min(n, (window.__votesShown || {})[el.dataset.votes] || 0); el.dataset.n = n; (window.__votesShown = window.__votesShown || {})[el.dataset.votes] = n; el.innerHTML = n ? '<i style="animation:none">⭐</i>'.repeat(Math.min(was, n)) + '<i>⭐</i>'.repeat(Math.max(0, n - was)) : '<em>нет голосов</em>'; } });
+      // много голосов — «⭐ × 12», а не лента звёзд через весь экран
+      document.querySelectorAll('[data-votes]').forEach(el => { const n = S.votes[el.dataset.votes] || 0; if (+el.dataset.n !== n) { const was = el.dataset.n !== undefined ? +el.dataset.n : Math.min(n, (window.__votesShown || {})[el.dataset.votes] || 0); el.dataset.n = n; (window.__votesShown = window.__votesShown || {})[el.dataset.votes] = n; el.innerHTML = !n ? '<em>нет голосов</em>' : n > 8 ? `<i${was === n ? ' style="animation:none"' : ''}>⭐</i><b class="vn">× ${n}</b>` : '<i style="animation:none">⭐</i>'.repeat(Math.min(was, n)) + '<i>⭐</i>'.repeat(Math.max(0, n - was)); } });
       document.querySelectorAll('[data-meter]').forEach(el => el.style.width = (total ? (S.votes[el.dataset.meter] || 0) / total * 100 : 0) + '%');
     }
     const re = $('#saytext'); if (re && S && S.screen === 'measure' && S.reaction && re.dataset.t !== S.reaction) { re.dataset.t = S.reaction; re.textContent = S.reaction; }
