@@ -558,9 +558,9 @@ window.RL = window.RL || {};
     const sig = el => Array.prototype.indexOf.call(el.parentNode.children, el) + '|' + el.outerHTML.slice(0, 160);
     if (!keep) window.__votesShown = {};
     const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
-    if (eyeGym) h += `<div class="eyegym"><div class="egbox"><img src="img/robik_happy.webp" alt=""><b>Гимнастика для глаз</b>
-      <ol><li>😌 Закройте глаза — 5 секунд</li><li>⬆ ⬇ Вверх — вниз</li><li>⬅ ➡ Влево — вправо</li><li>🪟 Далеко-далеко в окно</li></ol></div></div>`;
+    if (eyeGym) h += '<div class="eyegym"><canvas></canvas><img src="img/robik_happy.webp" alt=""></div>';
     stage.innerHTML = h; stage.dataset.lv = E.level;
+    if (eyeGym && RL.EyeGym) RL.EyeGym.attach(stage.querySelector('.eyegym'));
     if (oldPop) POP.forEach((sel, i) => stage.querySelectorAll(sel).forEach(el => { if (oldPop[i].has(sig(el))) el.style.animation = 'none'; }));
     stage.classList.toggle('nosubs', !subsOn);
     if (keep) stage.querySelectorAll('.say, .scr').forEach(s => s.classList.add('still'));   // тот же экран: без повторного «появления» (вспышки и зума)
@@ -1299,8 +1299,8 @@ window.RL = window.RL || {};
   try { scrDay = +localStorage.getItem(dayKey()) || 0; } catch (e) {}
   function setEyeGym(on) {
     eyeGym = on; clearTimeout(eyeT);
-    if (on) { if (E.state && E.lesson) E.pause(true); RL.Voice.say('Гимнастика для глаз! Закройте глаза и сосчитайте до пяти. Посмотрите вверх и вниз, влево и вправо. А теперь — далеко-далеко в окно.'); eyeT = setTimeout(() => setEyeGym(false), 60000); }
-    else { scrCont = 0; if (E.state && E.lesson && E.state.paused && !Snr.lost) E.pause(false); }
+    if (on) { if (E.state && E.lesson) E.pause(true); RL.EyeGym.start(() => setEyeGym(false)); eyeT = setTimeout(() => setEyeGym(false), 180000); }   // v48: светлячок ведёт упражнения, ~1,5 мин
+    else { if (RL.EyeGym.on) { RL.EyeGym.stop(); RL.Voice.sayParts([]); } scrCont = 0; if (E.state && E.lesson && E.state.paused && !Snr.lost) E.pause(false); }
     stageKey = ''; renderStage(E.state || { screen: 'map' }, E.lesson); refreshPanel();
   }
   const mmss = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
