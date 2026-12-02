@@ -17,6 +17,7 @@ RL.DevSens = (function () {
   let ac = null, an = null, abuf = null;                 // микрофон
   let video = null, cv = null, cx = null, lum = null;    // камера
   let als = null, lux = null;                            // датчик освещённости
+  let base = null;                                       // свет комнаты (камера — яркость кадра, датчик — люксы): он = 22 %
   let ppg = null;                                        // пульс
   let ph = null;                                         // цвет индикатора
 
@@ -33,7 +34,7 @@ RL.DevSens = (function () {
     if (als) { try { als.stop(); } catch (e) {} }
     if (ac) { try { ac.close(); } catch (e) {} }
     if (video) { video.srcObject = null; video.remove(); }
-    stream = track = video = als = ac = an = null; lum = lux = null; ppg = null; ph = null;
+    stream = track = video = als = ac = an = null; lum = lux = base = null; ppg = null; ph = null;
     Object.assign(st, { kind: null, ch: null, finger: false, bpm: null, torch: false, locked: false, note: '', aec: false });
   }
 
@@ -73,6 +74,19 @@ RL.DevSens = (function () {
       }
     } catch (e) {}
     st.locked = false; return false;
+  }
+
+  // запомнить свет комнаты: камера — после фиксации экспозиции (или 1,3 с), датчик освещённости — текущие люксы
+  async function calib() {
+    if (st.kind === 'als') { base = lux; return true; }
+    const t0 = performance.now(), ok = await lock(), left = 1300 - (performance.now() - t0);
+    if (left > 0) await new Promise(r => setTimeout(r, left));
+    base = lum; return ok;
+  }
+  // яркость → %: темнее комнаты — 0…22 линейно; светлее — до 100 (камера — до белого кадра, датчик — до ×40 люксов)
+  function rel(v, B, cam) {
+    if (v <= B) return 22 * v / B;
+    return 22 + 78 * Math.min(1, cam ? (v - B) / Math.max(1, 255 - B) : Math.log(v / B) / Math.log(40));
   }
 
   // ---------- пульс по пальцу на камере ----------
@@ -129,12 +143,13 @@ RL.DevSens = (function () {
           als = new AmbientLightSensor({ frequency: 10 });
           await new Promise((res, rej) => { als.onreading = () => { lux = als.illuminance; res(); }; als.onerror = e => rej(e.error || e); als.start(); setTimeout(() => rej(new Error('нет ответа')), 1500); });
           als.onreading = () => { lux = als.illuminance; }; st.kind = 'als';
+          setTimeout(() => { if (st.kind === 'als' && base == null) base = lux; }, 1200);
         } catch (e) { try { als && als.stop(); } catch (e2) {} als = null; }
       }
       if (!st.kind) {
         await startCam('user', false); st.kind = 'cam';
         timer = setInterval(() => { const c = frame(); if (c) lum = lum == null ? (c[0] + c[1] + c[2]) / 3 : lum + ((c[0] + c[1] + c[2]) / 3 - lum) * 0.5; }, 50);
-        lock().then(ok => { st.note = ok ? '' : 'Камера сама подстраивает яркость: сравнивайте только сильные отличия.'; });
+        calib().then(ok => { st.note = ok ? '' : 'Камера сама подстраивает яркость: сравнивайте только сильные отличия.'; });
       }
     } else if (ch === 'pulse') {
       await startCam('environment', true); st.kind = 'ppg';
@@ -181,8 +196,9 @@ RL.DevSens = (function () {
       an.getFloatTimeDomainData(abuf); let s = 0; for (let i = 0; i < abuf.length; i++) s += abuf[i] * abuf[i];
       return Math.max(30, Math.min(100, 20 * Math.log10(Math.sqrt(s / abuf.length) + 1e-7) + 96));   // условная калибровка, как у микрофона компьютера
     }
-    if (st.kind === 'als') return lux == null ? null : Math.min(100, 25 * Math.log10(1 + lux));      // 10 лк ≈ 26 %, 100 лк ≈ 50 %, 1000 лк ≈ 75 %
-    if (st.kind === 'cam') return lum == null ? null : Math.min(100, lum / 2.55);
+    // свет — относительно комнаты: комната ≈ 22 % (как у Робика), ладошка — к нулю, фонарик — к 100. Пока комнату не запомнили — ждём
+    if (st.kind === 'als') return lux == null || base == null ? null : rel(lux, Math.max(5, base), false);
+    if (st.kind === 'cam') return lum == null || base == null ? null : rel(lum, Math.min(200, Math.max(8, base)), true);
     if (st.kind === 'ppg') return st.finger && st.bpm ? st.bpm : null;
     if (st.kind === 'color') return st.finger && ph != null ? ph : null;
     return null;
@@ -233,7 +249,7 @@ RL.DevSens = (function () {
   }
 
   return {
-    MOBILE, IOS, state: st, start, stop, read, pitch, pitchOf, probe, can, granted, relock: lock,
+    MOBILE, IOS, state: st, start, stop, read, pitch, pitchOf, probe, can, granted, relock: calib,
     get caps() { return caps; }, get kind() { return st.kind; }, get channel() { return st.ch; },
     set onEnd(fn) { onEnd = fn; },
     vibrate(ms = 200) { try { if (MOBILE && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} },

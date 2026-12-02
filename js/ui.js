@@ -257,6 +257,8 @@ window.RL = window.RL || {};
 
   // ---------- детский экран ----------
   let stageKey = '', prev = {};
+  // кнопка на экране урока: включить датчик телефона или планшета (по нажатию браузер спросит разрешение)
+  const DEVON ={ sound: '🎭 имитация · 🎤 включить микрофон', light: '🎭 имитация · 📷 включить камеру', pulse: '🎭 имитация · ☝️ включить пульс по камере', ph: '🎭 имитация · 🎨 включить камеру' };
   function renderStage(S, L) {
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
     const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
@@ -546,10 +548,12 @@ window.RL = window.RL || {};
       emit = [{ type: 'dust', x0: 10, x1: 90, y0: 10, y1: 90, rate: 4, color: '255,230,150' }];
     }
     // имитация видна всем: педагог не спутает её с настоящим замером
-    if (S && L && Snr.source === 'sim' && /^(measure|lab|game)$/.test(scr)) h += '<div class="simtag" title="Показания придумывает симулятор, а не прибор">🎭 имитация</div>';
+    const DSo = RL.DevSens, devOffer = S && L && Snr.source === 'sim' && !Snr.lost && DSo && Snr.hw !== 'sim' && Snr.hw !== 'robik' && (DSo.MOBILE || Snr.hw === 'phone') && DSo.can(Snr.channel) && DEVON[Snr.channel];
+    if (devOffer && /^(measure|lab|game)$/.test(scr)) h += `<button class="simtag devon" id="devon" title="Мерить датчиком этого устройства">${DEVON[Snr.channel]}</button>`;
+    else if (S && L && Snr.source === 'sim' && /^(measure|lab|game)$/.test(scr)) h += '<div class="simtag" title="Показания придумывает симулятор, а не прибор">🎭 имитация</div>';
     // пульс и pH по камере устройства: детям видно, что делать
-    if (S && L && Snr.devKind === 'ppg' && /^(measure|lab)$/.test(scr) && !(RL.DevSens.state.finger && RL.DevSens.state.bpm)) h += `<div class="simtag devtag">${RL.DevSens.state.finger ? '❤️ Слушаем сердечко…' : '☝️ Пальчик на камеру'}</div>`;
-    if (S && L && Snr.devKind === 'color' && /^(measure|lab)$/.test(scr) && !RL.DevSens.state.finger) h += '<div class="simtag devtag">🎨 Камеру — на стаканчик</div>';
+    if (S && L && Snr.devKind === 'ppg' && /^(measure|lab|game)$/.test(scr) && !(RL.DevSens.state.finger && RL.DevSens.state.bpm)) h += `<div class="simtag devtag">${RL.DevSens.state.finger ? '❤️ Слушаем сердечко…' : '☝️ Пальчик на камеру'}</div>`;
+    if (S && L && Snr.devKind === 'color' && /^(measure|lab|game)$/.test(scr) && !RL.DevSens.state.finger) h += '<div class="simtag devtag">🎨 Камеру — на стаканчик</div>';
     if (S && S.lostPause) h += `<div class="pause lost"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_think.webp" alt=""><div><b>Ой, прибор!</b><small>Он перестал отвечать. Ждём педагога…</small></div></div></div>`;
     else if (S && S.paused) h += `<div class="pause"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_sneak.webp" alt=""><div><b>Пауза</b><small>Ждём педагога…</small></div></div></div>`;
     h += `<div class="subs" id="subs">${RL.Voice.last || ''}</div>`;
@@ -576,6 +580,7 @@ window.RL = window.RL || {};
     // музыка: тема карты, тема домика на занятии, своя — в лаборатории, весёлая — в игре, торжественная — на наклейке
     if (eyeGym) { RL.Music.play(''); RL.Amb.scene({}); } else   // гимнастика для глаз — своя музыка-шкатулка (js/eyegym.js)
     if (scr === 'arcade' && S.arcade === 'bird') { RL.Music.play(''); RL.Amb.scene({}); } else   // «Птичка» слушает голос — музыка не мешает
+    if (L && L.channel === 'sound' && Snr.devKind === 'mic' && /^(measure|lab|game)$/.test(scr)) { RL.Music.play(''); RL.Amb.scene({}); } else   // микрофон самого планшета: музыка и фон звучали бы громче детей
     RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' || scr === 'explain' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
     lastMood = ''; updateLive(true);
     requestAnimationFrame(() => stage.querySelectorAll('.col').forEach(b => b.style.height = b.dataset.h));
@@ -1196,6 +1201,7 @@ window.RL = window.RL || {};
     if (hm) { const c = e.target.closest('[data-start]'); if (c) { Sfx.tap(); E.start(c.dataset.start); } else if (e.target === hm || e.target.id === 'hclose') hm.remove(); return; }
     const t = e.target.closest('button, [data-vote]'); if (!t) return;
     if (t.id === 'pin') { Sfx.tap(); E.pin(''); return; }
+    if (t.id === 'devon') { Sfx.tap(); t.disabled = true; Snr.connectDev(Snr.channel).then(() => renderStage(E.state, E.lesson)).catch(err => { t.disabled = false; t.textContent = err && err.name === 'NotAllowedError' ? '🚫 Браузер не разрешил — настройки сайта' : '⚠️ Не получилось включить'; }); return; }
     if (t.dataset.house) {
       const x = HOUSES.find(hh => hh.id === t.dataset.house);
       Sfx.tap();

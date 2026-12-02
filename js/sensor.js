@@ -165,6 +165,7 @@ RL.Sensor = (function () {
     return y1 + (r - x1) * (y2 - y1) / (x2 - x1);
   }
   let rawDev = null;   // сглаженное показание прибора до калибровки
+  let selfUntil = 0;   // микрофон устройства: до этого момента звучит сам планшет (голос Робика) — не слушаем
 
   // ---------- обработка ----------
   let last = performance.now();
@@ -177,10 +178,15 @@ RL.Sensor = (function () {
     }
     if (lost) return;                      // показания замерли, урок стоит на паузе
     if (source === 'serial' && serialValue[channel] !== null) r = serialValue[channel];
-    else if (source === 'dev' && D() && D().channel === channel) { r = D().read(); if (r === null) return; }   // пульс: пока нет пальца — показания стоят
-    if (r !== undefined) { rawDev = rawDev === null ? r : rawDev + (r - rawDev) * CH[channel].smooth; r = calibrate(channel, r); }
+    else if (source === 'dev' && D() && D().channel === channel) {
+      r = D().read(); if (r === null) return;   // пульс: пока нет пальца — показания стоят
+      // микрофон — в том же планшете, что и динамик: пока говорит Робик (и чуть после), громкость стоит, иначе он «слышит» сам себя
+      if (channel === 'sound' && D().kind === 'mic' && !D().state.aec && RL.Voice) { if (RL.Voice.speaking) selfUntil = now + 400; if (now < selfUntil) return; }
+    }
+    let snap = false;
+    if (r !== undefined) { snap = rawDev === null; rawDev = snap ? r : rawDev + (r - rawDev) * CH[channel].smooth; r = calibrate(channel, r); }
     else { rawDev = null; r = simTick(dt); }
-    value += (r - value) * CH[channel].smooth;
+    if (snap) value = r; else value += (r - value) * CH[channel].smooth;
     hist.push({ t: now / 1000, v: value });
     while (hist.length && hist[0].t < now / 1000 - 15) hist.shift();
     const s = { ch: channel, v: value, r, trend: trend(), ts: now };   // r — без сглаживания (для коротких хлопков)
@@ -199,7 +205,7 @@ RL.Sensor = (function () {
     if (patch.vibrate) { send('vib=1'); if (source !== 'serial' && D()) D().vibrate(200); setTimeout(() => { device.vibrate = 0; emitDevice(); }, 350); }
     emitDevice();
   }
-  function emitDevice() { deviceListeners.forEach(fn => fn({ ...device, source, lost, kind: D() && D().kind })); }
+  function emitDevice() { deviceListeners.forEach(fn => { try { fn({ ...device, source, lost, kind: D() && D().kind }); } catch (e) { console.warn(e); } }); }   // ошибка экрана не обрывает смену урока
 
   setTimeout(autoSource, 600);   // Робик, которому уже разрешали порт, подключится сам
 
@@ -228,7 +234,7 @@ RL.Sensor = (function () {
     state(ch, st) { if (sim[ch] && typeof sim[ch] === 'object') sim[ch].state = st; },   // любой канал-«состояние»
     chan: ch => CH[ch],
     connectSerial, connectMic, disconnectMic, connectDev, disconnectDev, setDevice, autoSource, setHw,
-    get hw() { return hw; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
+    get hw() { return hw; }, get selfMute() { return performance.now() < selfUntil; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
     // калибровка: точка = текущее показание прибора + значение эталона; третья точка заменяет ближайшую
     get raw() { return rawDev; },
     get calPoints() { return (cal[channel] || []).slice(); },

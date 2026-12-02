@@ -470,7 +470,7 @@ RL.Engine = (function () {
             title: 'Лаборатория · ' + (name || base.title), minutes: 10, age: base.age, conditions: m.conditions,
             steps: [{ type: 'lab', title: 'Свободные опыты', reactions: m.reactions, levels: m.levels, levelEyes: m.levelEyes,
               hint: 'Дети мерят что угодно: ладонь, окно, батарею, свои предметы. Нажмите «Запомнить», когда показание встало, — находка попадёт в ряд, и их можно сравнить. Неожиданное значение — тоже результат.' }] };
-      useLesson(RL.content[lessonId] || L); S = fresh(L.id); S.lab = { min: null, max: null, marks: [], count: 0, rec: null };
+      S = fresh(L.id); S.lab = { min: null, max: null, marks: [], count: 0, rec: null }; useLesson(RL.content[lessonId] || L);
       enterStep(0);
     },
     // запомнить текущее показание как находку (не больше 8 на экране)
@@ -488,7 +488,8 @@ RL.Engine = (function () {
     // игры с наклоном (js/tilt.js): id — maze | globe | quiet, без id — выбор игры
     arcade(id, level) { saveLab(); clearTimers(); S = S || fresh(null); S.screen = 'arcade'; S.arcade = id || null; S.arcLevel = level || 0; S.arcN = (S.arcN || 0) + 1; S.i = -1; L = null;
       if (!id) RL.Voice.say('Игры с Робиком! Выбирай: лабиринт, снежный шар, тихоня, светлячок или птичка.'); emit(); },
-    start(lessonId) { saveLab(); L = withLevel(RL.content[lessonId]); useLesson(L); S = fresh(lessonId); enterStep(0); },
+    // сначала новое состояние, потом канал датчика: смена канала перерисовывает экран — со старым состоянием он падал (v51)
+    start(lessonId) { saveLab(); clearTimers(); L = withLevel(RL.content[lessonId]); S = fresh(lessonId); useLesson(L); enterStep(0); },
     next() { if (!L) return; if (S.i < L.steps.length - 1) enterStep(S.i + 1); },
     back() { if (!L) return; enterStep(S.i - 1); },
     go(i) { if (!L) return; enterStep(i); },

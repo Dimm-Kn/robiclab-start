@@ -541,6 +541,8 @@ table.j.full tr:nth-child(2n) td { background:rgba(243,220,176,.35); }
 .pause.lost .pbox b { font-size:5cqw; }
 .simtag { position:absolute; right:1.4cqw; bottom:1.2cqw; z-index:12; pointer-events:none;
   font-family:var(--game-font); font-size:1.4cqw; color:#5a3212; background:rgba(255,244,220,.88); border:.2cqw solid #c9a46a; border-radius:2cqw; padding:.2cqw 1.2cqw; opacity:.85; }
+.simtag.devon { pointer-events:auto; cursor:pointer; opacity:1; font-size:1.7cqw; padding:.5cqw 1.4cqw; background:#fff4dc; box-shadow:0 .3cqw 0 #c9a46a; }
+.simtag.devon:disabled { opacity:.6; }
 .sec.lostbox { background:#fff1ec; border-left:4px solid #e5484d; }
 .sec.lostbox h4 { color:#b3261e; }
 .sec.lostbox p { margin:4px 0 8px; }
