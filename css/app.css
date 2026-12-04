@@ -52,7 +52,8 @@ button { font:inherit; cursor:pointer; }
 .starbox, .pillbox { display:flex; align-items:center; gap:.6cqw; background:rgba(40,30,20,.55); color:#fff; border:.3cqw solid rgba(255,255,255,.85); border-radius:3cqw;
   padding:.4cqw 1.4cqw .4cqw .6cqw; font-family:var(--game-font); font-size:2.2cqw; box-shadow:0 .3cqw .6cqw rgba(0,0,0,.25); }
 .pillbox { padding:.6cqw 1.4cqw; font-size:1.6cqw; }
-.starbox .st { font-size:2.6cqw; animation:spin 6s linear infinite; display:inline-block; }
+.starbox .st { font-size:2.6cqw; display:inline-block; }   /* v54: звёздочка крутится только когда прибавилась звезда — без вечного движения в углу */
+.starbox.bump .st { animation:spin .9s cubic-bezier(.3,1.4,.5,1) 1; }
 @keyframes spin { to { transform:rotate(360deg); } }
 
 /* ---------- реплика Робика ---------- */
@@ -63,6 +64,23 @@ button { font:inherit; cursor:pointer; }
 .say.still { animation:none; }
 .say img { width:5cqw; height:5cqw; object-fit:contain; flex:none; animation:bob 2s ease-in-out infinite; }
 .say.cold { background:#eaf6ff; }
+/* v54: свёрнутая реплика — кружок с Робиком и значком 💬; текст плавно гаснет раньше, чем сжимается облачко */
+.say { transition:max-width .45s ease, padding .35s ease, gap .35s ease, border-radius .35s ease, box-shadow .3s; }
+.say > span { display:block; max-width:62cqw; max-height:12cqw; overflow:hidden; transition:opacity .2s ease .25s, max-width .45s ease, max-height .45s ease; }
+.say.mini { gap:0; padding:.5cqw; border-radius:50%; max-width:7cqw; cursor:pointer; box-shadow:0 .4cqw 0 rgba(0,0,0,.18), 0 0 0 .5cqw rgba(255,255,255,.35); }
+.say.mini > span { opacity:0; max-width:0; max-height:5cqw; transition:opacity .15s ease, max-width .4s ease .1s, max-height .4s ease .1s; }
+.say.mini img { width:4.6cqw; height:4.6cqw; animation:none; }
+.say.mini::after { content:"💬"; position:absolute; right:-1.1cqw; top:-1cqw; font-size:2cqw; line-height:1; animation:saynudge 3s ease-in-out infinite; }
+.say.nofx, .say.nofx > span, .say.nofx::after { transition:none !important; }
+@keyframes saynudge { 0%, 85%, 100% { transform:scale(1); } 92% { transform:scale(1.25); } }
+/* режим фокуса: сцена чуть приглушена (слой над фоном, под героями и заданием), верхняя полоса тише */
+.focusveil { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .7s ease;
+  background:radial-gradient(ellipse 75% 70% at 50% 58%, rgba(24,18,44,.06) 0%, rgba(24,18,44,.2) 60%, rgba(24,18,44,.38) 100%); }
+.focusveil.on { opacity:1; } .focusveil.still { transition:none; }
+#stage.focus .hud .path, #stage.focus .hud .starbox { opacity:.5; transition:opacity .6s; }
+#stage.focus .path .node.cur { animation:none; }   /* во время задания шаг не пульсирует */
+#stage.focus .hud .path:hover, #stage.focus .hud .starbox:hover { opacity:1; }
+@media (prefers-reduced-motion: reduce) { .say, .say > span, .focusveil { transition:none !important; } .say.mini::after { animation:none; } }
 @keyframes sayIn { from { transform:translateX(-50%) scale(.4); opacity:0; } to { transform:translateX(-50%) scale(1); opacity:1; } }
 .map-say { top:auto; bottom:3cqw; left:50%; }
 

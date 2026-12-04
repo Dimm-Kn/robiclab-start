@@ -256,7 +256,22 @@ window.RL = window.RL || {};
   const world = '<canvas class="world"></canvas>';
 
   // ---------- детский экран ----------
-  let stageKey = '', prev = {};
+  let stageKey = '', prev = {}, focusWas = false;
+  // ---------- реплика сворачивается: текст нужен, пока его слышно; дальше он только закрывает сцену ----------
+  const SAY_HOLD = 2500;
+  let sayMem = { text: '', at: 0 };
+  function sayTick(now0) {
+    const el = stage.querySelector('.say:not(.map-say)'); if (!el) return;
+    const sp = el.querySelector('#saytext') || el.querySelector('span'), txt = sp ? sp.textContent : '', now = performance.now();
+    if (txt !== sayMem.text) { sayMem = { text: txt, at: now }; }
+    const speak = RL.Voice && RL.Voice.speaking; if (speak) sayMem.at = now;
+    const mini = !speak && now - sayMem.at > SAY_HOLD && !el.classList.contains('open');
+    if (now0 === true && mini) el.classList.add('still', 'nofx');
+    el.classList.toggle('mini', mini);
+    el.title = mini ? 'Нажми — Робик повторит' : '';
+    if (now0 === true && mini) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('nofx')));
+  }
+  setInterval(sayTick, 150);
   // кнопка на экране урока: включить датчик телефона или планшета (по нажатию браузер спросит разрешение)
   const DEVON ={ sound: '🎭 имитация · 🎤 включить микрофон', light: '🎭 имитация · 📷 включить камеру', pulse: '🎭 имитация · ☝️ включить пульс по камере', ph: '🎭 имитация · 🎨 включить камеру' };
   // подсказка детям, когда мерит камера планшета: картинка показывает, что сделать (читать не нужно), подпись — для взрослого
@@ -632,6 +647,12 @@ window.RL = window.RL || {};
     const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
     if (eyeGym) h += '<div class="eyegym"><canvas class="hud"></canvas><img src="img/robik_happy.webp" alt=""></div>';
     stage.innerHTML = h; stage.dataset.lv = E.level;
+    sayTick(true);   // тот же текст уже свёрнут — новое облачко сразу маленькое, без вспышки
+    // режим фокуса: идёт задание — сцена чуть приглушена, верхняя полоса бледнее; ярко то, с чем действуем
+    const focus = !!(S && L && !eyeGym && (/^(measure|lab)$/.test(scr) || (scr === 'game' && S.game && !S.game.done && !S.game.between)));
+    stage.classList.toggle('focus', focus);
+    if (scr !== 'map') { const v = document.createElement('div'); v.className = 'focusveil' + (focus ? ' on' : '') + (focus === focusWas ? ' still' : ''); stage.appendChild(v); if (focus !== focusWas) requestAnimationFrame(() => v.classList.remove('still')); }
+    focusWas = focus;
     if (eyeGym && RL.EyeGym) RL.EyeGym.attach(stage.querySelector('.eyegym'));
     if (oldPop) POP.forEach((sel, i) => stage.querySelectorAll(sel).forEach(el => { if (oldPop[i].has(sig(el))) el.style.animation = 'none'; }));
     stage.classList.toggle('nosubs', !subsOn);
@@ -1284,6 +1305,7 @@ window.RL = window.RL || {};
       const rob = W.actor('robik'); if (rob) { const card = t.getBoundingClientRect(); rob.goto((card.left + card.width / 2 - r.left) / r.width * 100, rob.home.y); setTimeout(() => rob.goHome(), 700); }
     }
     if (t.id === 'repeat') { Sfx.tap(); E.sayAgain(); }
+    const sm = e.target.closest('.say.mini'); if (sm) { Sfx.tap(); sayMem.at = performance.now(); sm.classList.remove('mini'); E.sayAgain(); return; }
   });
   // тык по любому актёру — он подпрыгивает
   stage.addEventListener('pointerdown', e => { const a = e.target.closest('[data-actor]'); if (a && !a.dataset.vote) { const ac = W.actor(a.dataset.actor); if (ac) { ac.hop(0.9); ac.gesture('wave', 1.4); } Sfx.pop(); } });
