@@ -526,15 +526,23 @@ RL.Arcade = (function () {
   const pitchMode = g => !!(g && g.ch === 'sound' && birdMode === 'pitch' && devOn(g) && DS.kind === 'mic');
   const CAL_T = { light: 2.2, sound: 2 };
   const CAL_SAY = 'Тихо-тихо! Послушаю, как шумит комната…';
-  const PITCH_SAY = 'Спой птичке песенку! Тоненьким голоском — птичка взлетит. Низким голосом — опустится.';
+  const PITCH_SAY = 'Спой птичке песенку! Тоненьким голоском — птичка взлетит. Низким голосом — опустится.';   // записанная фраза (voice-pack) — текст не менять
   const LOUD_SAY = 'Ой, тише! Птичка пугается и прячется в облако.';
+  // фон запоминается между уровнями и запусками (3 мин): на втором уровне не просим снова «тихо-тихо»
+  let calMem = null;
   function calStep(g, dt, v) {   // копим фон; для звука — только в тишине (Робик молчит)
-    const c = g.cal || (g.cal = { t: 0, sum: 0, n: 0 });
+    const c = g.cal || (g.cal = { t: 0, vs: [] });
     if (c.done) return true;
+    if (g.intro) return false;
+    if (calMem && calMem.ch === g.ch && performance.now() - calMem.at < 180000) { c.done = true; c.t = CAL_T[g.ch]; g.base = calMem.base; return true; }
     if (g.ch === 'sound' && !voiceIdle) return false;
     if (g.ch === 'sound' && !c.said) { c.said = true; say(CAL_SAY); return false; }
-    c.t += dt; c.sum += v; c.n++;
-    if (c.t >= CAL_T[g.ch]) { c.done = true; g.base = c.sum / c.n; if (pitchMode(g)) say(PITCH_SAY); }
+    c.t += dt; c.vs.push(v);
+    if (c.t >= CAL_T[g.ch]) {
+      // звук: нижняя четверть — кто-то кашлянул или шепнул, фон от этого не вырастет; свет — среднее
+      const s = c.vs.slice().sort((a, b) => a - b); g.base = g.ch === 'sound' ? s[Math.floor(s.length * .25)] : s.reduce((a, b) => a + b, 0) / s.length;
+      c.done = true; calMem = { ch: g.ch, base: g.base, at: performance.now() };
+    }
     return c.done;
   }
   function devLevel(g, dt) {
@@ -545,12 +553,12 @@ RL.Arcade = (function () {
       if (v <= B) return .6 * clamp(Math.log(Math.max(v, .01) / (B * .05)) / Math.log(20), 0, 1);
       return .6 + .38 * Math.pow(clamp((v - B) / Math.max(10, 100 - B), 0, 1), .6);
     }
-    if (v > g.base + 38 || v > 92) { if (!(g.scare > 0)) g.scare = 2.5; }   // крик — сильно громче шума группы
+    if (pitchMode(g) ? v > Math.max(g.base + 45, 88) : (v > g.base + 38 || v > 92)) { if (!(g.scare > 0)) g.scare = 2.5; }   // крик — сильно громче шума группы
     if (!voiceIdle || performance.now() < (g.gate || 0)) return g.lv;          // Робик говорит или только что прозвенела нотка
     if (pitchMode(g)) {
       const f = DS.pitch();
-      if (f) g.pl = clamp(Math.log2(f / 200) / Math.log2(650 / 200), 0, 1) * .86 + .07;
-      else g.pl = Math.max(.07, (g.pl == null ? .3 : g.pl) - dt * .22);       // замолчал — птичка плавно опускается
+      if (f) g.pl = clamp(Math.log2(f / 220) / Math.log2(600 / 220), 0, 1) * .86 + .07;   // ребёнок говорит ≈ 280 Гц — птичка чуть ниже середины; пискнул 550 — вверху
+      else g.pl = Math.max(.16, (g.pl == null ? .3 : g.pl) - dt * .36);       // замолчал — птичка опускается (успевает от верхней нотки к нижней)
       return g.pl;
     }
     return clamp((v - (g.base + 4)) / 26, 0, 1) * .86 + .07;
@@ -695,13 +703,15 @@ RL.Arcade = (function () {
     const g = { kind: 'bird', ch: 'sound', level, t: 0, y: .3, vy: 0, lv: .3, scroll: -30, speed: 11, notes: BIRD_H[level].map((h, i) => ({ x: 70 + i * 30, h, got: 0 })), song: [], done: 0, clouds: [], tufts: [] };
     for (let i = 0; i < 6; i++) g.clouds.push({ x: rnd(0, 200), y: rnd(6, 30), s: rnd(.7, 1.3) });
     for (let i = 0; i < 14; i++) g.tufts.push({ x: i * 13 + rnd(0, 6) });
-    say(level === 0 ? 'Птичка летит за нотками! Говори тише — она летит низко. Громче — взлетает выше. Спой ей песенку!' : 'Новая песенка! Нотки прячутся то выше, то ниже.');
+    // первое объяснение — через миг: микрофон переподключается с подавлением эха, и только тогда ясно, высота это или громкость
+    if (level === 0) g.intro = true; else say('Новая песенка! Нотки прячутся то выше, то ниже.');
     eyes('wait');
     return g;
   }
   function birdStep(g, dt) {
     g.t += dt;
     if (cdStep(g, dt)) return;
+    if (g.intro && g.t > .8) { g.intro = false; say(pitchMode(g) ? PITCH_SAY : 'Птичка летит за нотками! Говори тише — она летит низко. Громче — взлетает выше. Спой ей песенку!'); }
     g.lv = sensorLevel(g, dt);
     if (g.scare > 0) {   // крикнули — птичка прячется в облако, Робик просит тише
       g.scare -= dt; g.lv = .25;
@@ -710,7 +720,8 @@ RL.Arcade = (function () {
     g.vy += ((g.lv - g.y) * 14 - g.vy * 5) * dt; g.y = clamp(g.y + g.vy * dt, 0, 1);
     if (g.done) { if (g.done === 1 && voiceIdle && g.t - g.doneT > 1.2) { g.done = 2; playSong(g); } return; }
     const calWait = devOn(g) && !(g.cal && g.cal.done);   // сначала послушать комнату
-    if (g.t > 1.5 && !calWait && (voiceIdle || g.scroll > -25)) g.scroll += g.speed * dt;   // ждём, пока Робик объяснит
+    const hush = devOn(g) && !voiceIdle;   // микрофон не слушает, пока Робик говорит, — нотки ждут
+    if (g.t > 1.5 && !calWait && !hush && (voiceIdle || g.scroll > -25)) g.scroll += g.speed * dt;   // ждём, пока Робик объяснит
     const bx = 40;
     g.notes.forEach(n => {
       const sx = n.x - g.scroll;
@@ -768,7 +779,7 @@ RL.Arcade = (function () {
     if (game) DRAW[game.kind](game);
     const sens = game && game.ch, txt = !sens ? { robik: '🤖 Наклоняй Робика', device: '📱 Наклоняй планшет', touch: '👆 Веди пальцем · ⌨️ стрелки' }[S.source]
       : sens === 'light' ? { serial: '🤖 Закрывай Робика ладошкой или свети фонариком', dev: '📱 Ладошка на глазок — ниже, фонарик — выше', touch: '👆 Веди пальцем вверх-вниз', keys: '👆 Палец вверх-вниз · ⌨️ стрелки' }[game.src]
-      : { dev: pitchMode(game) ? '🎤 Пой: тоненько — выше, басом — ниже' : '🎤 Пой: тише — ниже, громче — выше', serial: '🤖 Пой Робику: тише — ниже, громче — выше', touch: '👆 Веди пальцем вверх-вниз', keys: '👆 Палец вверх-вниз · ⌨️ пробел — громче' }[game.src];
+      : { dev: pitchMode(game) ? '🎤 Пой: тоненько — выше, низко — ниже' : '🎤 Пой: тише — ниже, громче — выше', serial: '🤖 Пой Робику: тише — ниже, громче — выше', touch: '👆 Веди пальцем вверх-вниз', keys: '👆 Палец вверх-вниз · ⌨️ пробел — громче' }[game.src];
     const note = document.getElementById('arcsrc');
     if (note && note.textContent !== txt) note.textContent = txt;
     raf = requestAnimationFrame(frame);

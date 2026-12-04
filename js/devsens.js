@@ -34,7 +34,7 @@ RL.DevSens = (function () {
     if (als) { try { als.stop(); } catch (e) {} }
     if (ac) { try { ac.close(); } catch (e) {} }
     if (video) { video.srcObject = null; video.remove(); }
-    stream = track = video = als = ac = an = null; lum = lux = base = null; ppg = null; ph = null;
+    stream = track = video = als = ac = an = null; lum = lux = base = null; ppg = null; ph = null; floor = null;
     Object.assign(st, { kind: null, ch: null, finger: false, bpm: null, torch: false, locked: false, note: '', aec: false });
   }
 
@@ -165,17 +165,20 @@ RL.DevSens = (function () {
   }
 
   // ---------- высота голоса (v47, «Птичка»): автокорреляция, 120–1000 Гц; null — тишина или не голос ----------
-  let pAt = 0, pLast = null;
+  // порог громкости следит за шумом комнаты (floor): тихий голос в метре от планшета (−50 дБFS) слышно, гул и шорох — нет (их отсекает схожесть периодов)
+  let pAt = 0, pLast = null, floor = null;
   function pitch() {
     if (st.kind !== 'mic' || !an) return null;
     const now = performance.now(); if (now - pAt < 45) return pLast; pAt = now;
     an.getFloatTimeDomainData(abuf);
-    return (pLast = pitchOf(abuf, ac.sampleRate));
+    let e = 0; for (let i = 0; i < abuf.length; i++) e += abuf[i] * abuf[i]; const rms = Math.sqrt(e / abuf.length);
+    floor = floor == null ? rms : rms < floor ? floor * .8 + rms * .2 : floor * 1.002;
+    return (pLast = pitchOf(abuf, ac.sampleRate, Math.max(0.0025, floor * 2.5)));
   }
-  function pitchOf(abuf, sr) {
+  function pitchOf(abuf, sr, minRms = 0.012) {
     const n = abuf.length; let e = 0;
     for (let i = 0; i < n; i++) e += abuf[i] * abuf[i];
-    if (Math.sqrt(e / n) < 0.012) return null;
+    if (Math.sqrt(e / n) < minRms) return null;
     const lo = Math.floor(sr / 1000), hi = Math.min(Math.floor(sr / 120), (n >> 1) - 1), r = new Float32Array(hi + 2); let best = 0;
     for (let l = lo; l <= hi; l++) {
       let s2 = 0, e1 = 0, e2 = 0;
