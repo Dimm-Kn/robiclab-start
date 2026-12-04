@@ -260,7 +260,7 @@ table.j td, table.j th { border-bottom:1px solid var(--line); padding:3px 4px; t
 @media (max-width: 900px) {
   .app { flex-direction:column; height:auto; }
   .stage-wrap { padding:8px; }
-  .stage { width:100%; }
+  .stage { width:min(100%, calc((100vh - 16px) * 16 / 9)); width:min(100%, calc((100dvh - 16px) * 16 / 9)); margin-inline:auto; }   /* телефон боком: сцена целиком по высоте экрана */
   .panel { width:100%; border-left:none; }
 }
 
@@ -543,6 +543,7 @@ table.j.full tr:nth-child(2n) td { background:rgba(243,220,176,.35); }
   font-family:var(--game-font); font-size:1.4cqw; color:#5a3212; background:rgba(255,244,220,.88); border:.2cqw solid #c9a46a; border-radius:2cqw; padding:.2cqw 1.2cqw; opacity:.85; }
 .simtag.devon { pointer-events:auto; cursor:pointer; opacity:1; font-size:1.7cqw; padding:.5cqw 1.4cqw; background:#fff4dc; box-shadow:0 .3cqw 0 #c9a46a; }
 .simtag.devon:disabled { opacity:.6; }
+.simtag.up { bottom:13.6cqw; }
 .sec.lostbox { background:#fff1ec; border-left:4px solid #e5484d; }
 .sec.lostbox h4 { color:#b3261e; }
 .sec.lostbox p { margin:4px 0 8px; }
@@ -763,6 +764,46 @@ img.emj { width:1.25em; height:1.25em; object-fit:contain; vertical-align:-.26em
 /* v46: оборудование и датчики устройства */
 .hwt { width:100%; table-layout:fixed; } .hwt td { font-size:12.5px; padding:3px 5px; vertical-align:top; white-space:normal !important; overflow-wrap:anywhere; text-align:left !important; } .hwt td:first-child { width:42%; } .hwt .ok { color:#2f9e44; }
 .hwt + .hwt { margin-top:6px; }
-.simtag.devtag { background:#fff4dc; color:#5a3212; font-size:1.6cqw; padding:.5cqw 1.1cqw; animation:devpulse 1.4s ease-in-out infinite; }
-@keyframes devpulse { 50% { transform:scale(1.06); } }
-@media (prefers-reduced-motion: reduce) { .simtag.devtag { animation:none; } }
+/* v52: подсказка «что сделать с камерой» — картинка для детей, подпись для взрослого */
+.camhint { position:absolute; right:1.4cqw; bottom:1.2cqw; z-index:12; pointer-events:none; display:flex; align-items:center; gap:1cqw;
+  max-width:31cqw; padding:.8cqw 1.8cqw .8cqw .8cqw; background:#fffaf0; color:#4a2a10; border:.3cqw solid #e8c48a; border-radius:7cqw;
+  box-shadow:0 .5cqw 0 #c9a46a, 0 1cqw 2.2cqw rgba(60,30,0,.28); font-family:var(--game-font); animation:chin .5s cubic-bezier(.3,1.5,.5,1) both; }
+.camhint .chpic { flex:none; width:9.4cqw; height:9.4cqw; border-radius:50%; box-shadow:0 0 0 .3cqw #fff, 0 0 0 .55cqw #f2d6a6; }
+.camhint .chbg { fill:#ffe4b8; } .camhint.ch-beat .chbg { fill:#ffd9d6; } .camhint.ch-color .chbg { fill:#e6f0ff; }
+.camhint .chtxt { display:flex; flex-direction:column; gap:.35cqw; min-width:0; }
+.camhint b { font-size:2.15cqw; font-weight:900; line-height:1.1; text-wrap:balance; }
+.camhint small { font-size:1.3cqw; font-weight:700; line-height:1.2; color:#8a5a2e; text-wrap:balance; }
+/* в игре внизу шкала «реже — чаще» / «кисло — щёлочно»: подсказка — над ней */
+.camhint.on-game { bottom:13.6cqw; }
+.camhint.onboard { right:11.5cqw; }   /* «Доска»: в углу большая кнопка «дальше» или 📌 */
+.camhint.ch-mic .chbg { fill:#fff0d9; } .camhint.ch-light .chbg, .camhint.ch-als .chbg { fill:#dff1ff; }
+.camhint .chbar { transform-box:fill-box; transform-origin:50% 100%; animation:chbar .9s ease-in-out infinite; } .camhint .chbar.b2 { animation-delay:.15s; } .camhint .chbar.b3 { animation-delay:.3s; }
+.camhint .chw { animation:chw 1.2s ease-out infinite; } .camhint .chw.w2 { animation-delay:.2s; }
+.camhint .chbell { transform-origin:0 -10px; animation:chbell 1.2s ease-in-out infinite; }
+.camhint .chping { transform-box:fill-box; transform-origin:center; animation:chping 1.2s ease-out infinite; }
+.camhint .chbeam, .camhint .chlvl { animation:chbeam 2.4s ease-in-out infinite; } .camhint .chlvl { transform-box:fill-box; transform-origin:0 50%; animation-name:chlvl; }
+.camhint .chscr { animation:chscr 2.4s ease-in-out infinite; } .camhint .chsun { animation:chsun 6s linear infinite; }
+.camhint .chfing { animation:chpress 2s ease-in-out infinite; }
+.camhint .chred { opacity:0; animation:chred 2s ease-in-out infinite; }
+.camhint .chglow { opacity:0; animation:chred 2s ease-in-out infinite; } .camhint .chglow.on { animation:chglow 1.6s ease-in-out infinite; }
+.camhint .chflash { animation:chflash 2s ease-in-out infinite; }
+.camhint .chheart { transform-box:fill-box; transform-origin:50% 60%; animation:chbeat .8s ease-in-out infinite; }
+.camhint .chliq { animation:chliq 4.5s linear infinite; }
+.camhint .chtab { animation:chtab 2.4s ease-in-out infinite; } .camhint .chcone { animation:chcone 2.4s ease-in-out infinite; }
+@keyframes chin { from { opacity:0; transform:translateY(2cqw) scale(.85); } }
+@keyframes chpress { 0%, 100% { transform:translateY(16px); } 40%, 75% { transform:translateY(0); } }
+@keyframes chred { 0%, 30%, 100% { opacity:0; } 42%, 72% { opacity:.9; } }
+@keyframes chflash { 0%, 30%, 85%, 100% { opacity:1; } 45%, 70% { opacity:.25; } }
+@keyframes chbeat { 0%, 60%, 100% { transform:scale(1); } 15% { transform:scale(1.28); } 30% { transform:scale(1.05); } 42% { transform:scale(1.18); } }
+@keyframes chliq { 0%, 100% { fill:#d9415e; } 33% { fill:#8a5cc2; } 66% { fill:#3fa66a; } }
+@keyframes chglow { 50% { opacity:.45; } 0%, 100% { opacity:.9; } }
+@keyframes chbar { 0%, 100% { transform:scaleY(.25); } 50% { transform:scaleY(1); } }
+@keyframes chw { 0% { opacity:0; transform:translateX(6px); } 30% { opacity:1; } 100% { opacity:0; transform:translateX(-6px); } }
+@keyframes chbell { 0%, 100% { transform:rotate(-14deg); } 50% { transform:rotate(14deg); } }
+@keyframes chping { 0% { opacity:.9; transform:scale(.6); } 100% { opacity:0; transform:scale(1.8); } }
+@keyframes chbeam { 0%, 100% { opacity:.25; } 50% { opacity:.95; } }
+@keyframes chlvl { 0%, 100% { transform:scaleX(.3); } 50% { transform:scaleX(1); } }
+@keyframes chscr { 0%, 100% { fill:#8fb4d6; } 50% { fill:#e8f6ff; } }
+@keyframes chsun { to { transform:rotate(360deg); } }
+@keyframes chtab { 50% { transform:translateY(3px); } } @keyframes chcone { 50% { opacity:.4; } }
+@media (prefers-reduced-motion: reduce) { .camhint, .camhint * { animation:none !important; } .camhint .chred, .camhint .chglow { opacity:.8; } }

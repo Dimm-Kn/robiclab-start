@@ -259,6 +259,69 @@ window.RL = window.RL || {};
   let stageKey = '', prev = {};
   // кнопка на экране урока: включить датчик телефона или планшета (по нажатию браузер спросит разрешение)
   const DEVON ={ sound: '🎭 имитация · 🎤 включить микрофон', light: '🎭 имитация · 📷 включить камеру', pulse: '🎭 имитация · ☝️ включить пульс по камере', ph: '🎭 имитация · 🎨 включить камеру' };
+  // подсказка детям, когда мерит камера планшета: картинка показывает, что сделать (читать не нужно), подпись — для взрослого
+  const CAMPIC = {
+    // задняя камера и вспышка; пальчик подходит и закрывает глазок — глазок краснеет
+    ppg: `<g clip-path="url(#chc)"><circle cx="50" cy="50" r="48" class="chbg"/>
+      <rect x="20" y="10" width="44" height="84" rx="9" fill="#3d4c70"/><rect x="23.5" y="13.5" width="37" height="77" rx="6.5" fill="#56699a"/>
+      <rect x="27" y="17" width="24" height="16" rx="5" fill="#25304b"/>
+      <circle cx="35" cy="25" r="5.2" fill="#0d1424" stroke="#9fb3da" stroke-width="1.4"/><circle class="chred" cx="35" cy="25" r="5.2" fill="#e5484d"/>
+      <circle class="chflash" cx="45.5" cy="25" r="2.8" fill="#fff4a3"/>
+      <g transform="translate(35 25) rotate(-41)"><g class="chfing">
+        <rect x="-8" y="-7" width="16" height="70" rx="8" fill="#f5c7a1" stroke="#c98a63" stroke-width="1.6"/>
+        <rect x="-5.2" y="-4.5" width="10.4" height="11" rx="4.5" fill="#fde5d6" stroke="#e0a988" stroke-width="1"/>
+        <path d="M-5 24 q5 2.4 10 0 M-5 27.5 q5 2.4 10 0" fill="none" stroke="#d29a76" stroke-width="1.2" stroke-linecap="round"/></g></g>
+      <circle class="chglow" cx="35" cy="25" r="9" fill="url(#chg)"/></g>`,
+    // пальчик уже на камере: держим и ждём, сердечко стучит
+    beat: `<g clip-path="url(#chc)"><circle cx="50" cy="50" r="48" class="chbg"/>
+      <rect x="20" y="10" width="44" height="84" rx="9" fill="#3d4c70"/><rect x="23.5" y="13.5" width="37" height="77" rx="6.5" fill="#56699a"/>
+      <rect x="27" y="17" width="24" height="16" rx="5" fill="#25304b"/><circle cx="35" cy="25" r="5.2" fill="#e5484d"/>
+      <g transform="translate(35 25) rotate(-41)"><rect x="-8" y="-7" width="16" height="70" rx="8" fill="#f5c7a1" stroke="#c98a63" stroke-width="1.6"/>
+        <rect x="-5.2" y="-4.5" width="10.4" height="11" rx="4.5" fill="#fde5d6" stroke="#e0a988" stroke-width="1"/>
+        <path d="M-5 24 q5 2.4 10 0 M-5 27.5 q5 2.4 10 0" fill="none" stroke="#d29a76" stroke-width="1.2" stroke-linecap="round"/></g>
+      <circle class="chglow on" cx="35" cy="25" r="9" fill="url(#chg)"/></g>
+      <g transform="translate(72 30)"><path class="chheart" d="M0 9 C-14 0 -7 -11 0 -4 C7 -11 14 0 0 9Z" fill="#e5484d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`,
+    // планшет над стаканчиком: камера смотрит вниз, индикатор меняет цвет
+    color: `<g clip-path="url(#chc)"><circle cx="50" cy="50" r="48" class="chbg"/>
+      <rect x="14" y="56" width="72" height="40" rx="2" fill="#fff" opacity=".9"/>
+      <path class="chcone" d="M41 25 L27 58 L73 58 Z" fill="#fff8c9" opacity=".75"/>
+      <path d="M41 25 L27 58 M41 25 L73 58" stroke="#c9a46a" stroke-width="1.3" stroke-dasharray="3 2.4" fill="none"/>
+      <path d="M28 58 L72 58 L67 92 L33 92 Z" fill="#eaf4fb" opacity=".8" stroke="#8fb0c8" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="chliq" d="M30.2 68 L69.8 68 L67 92 L33 92 Z" fill="#8a5cc2"/>
+      <path d="M33 61 L35.5 88" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <g class="chtab"><rect x="18" y="8" width="64" height="20" rx="5" fill="#3d4c70"/><rect x="21" y="11" width="58" height="14" rx="3.5" fill="#56699a"/>
+        <circle cx="41" cy="18" r="4.4" fill="#0d1424" stroke="#9fb3da" stroke-width="1.3"/><circle cx="50" cy="18" r="2.2" fill="#fff4a3"/></g></g>`,
+  };
+  // лаборатория со звуком и светом самого планшета: где у него «ушко» и «глазок»
+  Object.assign(CAMPIC, {
+    // колокольчик звенит — волны летят к микрофону внизу планшета, на экране прыгают столбики
+    mic: `<g clip-path="url(#chc)"><circle cx="50" cy="50" r="48" class="chbg"/><rect x="16" y="20" width="44" height="66" rx="8" fill="#3d4c70"/><rect x="20" y="26" width="36" height="52" rx="3.5" fill="#bfe3ff"/>
+      <circle cx="38" cy="82.5" r="1.7" fill="#ffd23f"/><circle cx="38" cy="82.5" r="4" fill="none" stroke="#ffd23f" stroke-width="1" class="chping"/>
+      <rect class="chbar b1" x="26" y="50" width="6" height="22" rx="2" fill="#3fa66a"/><rect class="chbar b2" x="35" y="50" width="6" height="22" rx="2" fill="#f2b632"/><rect class="chbar b3" x="44" y="50" width="6" height="22" rx="2" fill="#e5484d"/>
+      <path class="chw w1" d="M66 47 q-4 7 0 14" fill="none" stroke="#e8964a" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="chw w2" d="M71 42 q-7 12 0 24" fill="none" stroke="#e8964a" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="translate(83 46)"><g class="chbell"><path d="M-8 6 Q-9 -9 0 -9 Q9 -9 8 6 L10.5 9 L-10.5 9 Z" fill="#ffc94a" stroke="#c9871a" stroke-width="1.4" stroke-linejoin="round"/><circle cx="0" cy="11.5" r="2.6" fill="#c9871a"/><circle cx="0" cy="-10.5" r="2" fill="#c9871a"/></g></g></g>`,
+    // солнышко светит в глазок над экраном; экран то светлее, то темнее
+    light: `<g clip-path="url(#chc)"><circle cx="50" cy="50" r="48" class="chbg"/>
+      <path class="chbeam" d="M38 29 L72 14 L84 28 Z" fill="#fff3a8"/><rect x="16" y="20" width="44" height="66" rx="8" fill="#3d4c70"/><rect x="20" y="26" width="36" height="52" rx="3.5" class="chscr" fill="#bfe3ff"/>
+      <circle cx="38" cy="23" r="2.4" fill="#0d1424" stroke="#9fb3da" stroke-width="1"/>
+      <g transform="translate(79 20)"><g class="chsun"><circle r="8.5" fill="#ffd23f" stroke="#f0a020" stroke-width="1.4"/>
+        <path d="M0 -14 v4 M0 10 v4 M-14 0 h4 M10 0 h4 M-10 -10 l3 3 M7 7 l3 3 M10 -10 l-3 3 M-7 7 l-3 3" stroke="#f0a020" stroke-width="2" stroke-linecap="round"/></g></g>
+      <rect class="chlvl" x="27" y="66" width="22" height="5" rx="2.5" fill="#f2b632"/></g>`,
+  });
+  const CAMTXT = {
+    mic: ['Ищем звуки!', 'Ушко-микрофон — внизу планшета. Музыка молчит'],
+    light: ['Где светлее?', 'Глазок камеры — над экраном'],
+    als: ['Где светлее?', 'Датчик света — над экраном, рядом с камерой'],
+    ppg: ['Пальчик — на камеру', 'Сзади планшета, где вспышка'],
+    beat: ['Держим пальчик…', 'Не шевелимся — слушаем сердечко'],
+    color: ['Камеру — на стаканчик', 'Сверху, на фоне белого листа'],
+  };
+  let labHint = {};
+  function camHint(k, scr) {
+    const [t, s] = CAMTXT[k];
+    return `<div class="camhint ch-${k} on-${scr}${board ? ' onboard' : ''}" role="status" aria-live="polite"><svg class="chpic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="chc"><circle cx="50" cy="50" r="48"/></clipPath><radialGradient id="chg"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient></defs>${CAMPIC[k === 'als' ? 'light' : k]}</svg><div class="chtxt"><b>${t}</b><small>${s}</small></div></div>`;
+  }
   function renderStage(S, L) {
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
     const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
@@ -548,17 +611,22 @@ window.RL = window.RL || {};
       emit = [{ type: 'dust', x0: 10, x1: 90, y0: 10, y1: 90, rate: 4, color: '255,230,150' }];
     }
     // имитация видна всем: педагог не спутает её с настоящим замером
+    const zoneUp = scr === 'game' && S.game && S.game.kind === 'zone' ? ' up' : '';   // в игре «зона» внизу шкала — метка над ней
     const DSo = RL.DevSens, devOffer = S && L && Snr.source === 'sim' && !Snr.lost && DSo && Snr.hw !== 'sim' && Snr.hw !== 'robik' && (DSo.MOBILE || Snr.hw === 'phone') && DSo.can(Snr.channel) && DEVON[Snr.channel];
-    if (devOffer && /^(measure|lab|game)$/.test(scr)) h += `<button class="simtag devon" id="devon" title="Мерить датчиком этого устройства">${DEVON[Snr.channel]}</button>`;
-    else if (S && L && Snr.source === 'sim' && /^(measure|lab|game)$/.test(scr)) h += '<div class="simtag" title="Показания придумывает симулятор, а не прибор">🎭 имитация</div>';
+    if (devOffer && /^(measure|lab|game)$/.test(scr)) h += `<button class="simtag devon${zoneUp}" id="devon" title="Мерить датчиком этого устройства">${DEVON[Snr.channel]}</button>`;
+    else if (S && L && Snr.source === 'sim' && /^(measure|lab|game)$/.test(scr)) h += '<div class="simtag' + zoneUp + '" title="Показания придумывает симулятор, а не прибор">🎭 имитация</div>';
     // пульс и pH по камере устройства: детям видно, что делать
-    if (S && L && Snr.devKind === 'ppg' && /^(measure|lab|game)$/.test(scr) && !(RL.DevSens.state.finger && RL.DevSens.state.bpm)) h += `<div class="simtag devtag">${RL.DevSens.state.finger ? '❤️ Слушаем сердечко…' : '☝️ Пальчик на камеру'}</div>`;
-    if (S && L && Snr.devKind === 'color' && /^(measure|lab|game)$/.test(scr) && !RL.DevSens.state.finger) h += '<div class="simtag devtag">🎨 Камеру — на стаканчик</div>';
+    if (S && L && Snr.devKind === 'ppg' && /^(measure|lab|game)$/.test(scr) && !(RL.DevSens.state.finger && RL.DevSens.state.bpm)) h += camHint(RL.DevSens.state.finger ? 'beat' : 'ppg', scr);
+    if (S && L && Snr.devKind === 'color' && /^(measure|lab|game)$/.test(scr) && !RL.DevSens.state.finger) h += camHint('color', scr);
+    if (S && L && scr === 'lab' && S.lab && /^(mic|cam|als)$/.test(Snr.devKind || '')) {
+      if (labHint.s !== S || labHint.kind !== Snr.devKind) { labHint = { s: S, kind: Snr.devKind, t: performance.now() }; setTimeout(() => { if (E.state === labHint.s) renderStage(E.state, E.lesson); }, 12100); }
+      if (!S.lab.count && performance.now() - labHint.t < 12000) h += camHint(Snr.devKind === 'mic' ? 'mic' : Snr.devKind === 'als' ? 'als' : 'light', scr);
+    }
     if (S && S.lostPause) h += `<div class="pause lost"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_think.webp" alt=""><div><b>Ой, прибор!</b><small>Он перестал отвечать. Ждём педагога…</small></div></div></div>`;
     else if (S && S.paused) h += `<div class="pause"><div class="pbox wood"><i class="rope r1"></i><i class="rope r2"></i><img src="img/robik_sneak.webp" alt=""><div><b>Пауза</b><small>Ждём педагога…</small></div></div></div>`;
     h += `<div class="subs" id="subs">${RL.Voice.last || ''}</div>`;
     // тот же экран перерисовывается: значки, что уже были (звёзды раундов, страницы, галочки, корона, наклейка), не «выпрыгивают» заново
-    const POP = ['.rounds span', '.zrounds span', '.bpages i', '.rhythm i', '.cond .check', '.crown', '.zprop span', '.note', '.stk', '.hero-st'];
+    const POP = ['.rounds span', '.zrounds span', '.bpages i', '.rhythm i', '.cond .check', '.crown', '.zprop span', '.note', '.stk', '.hero-st', '.camhint'];
     const sig = el => Array.prototype.indexOf.call(el.parentNode.children, el) + '|' + el.outerHTML.slice(0, 160);
     if (!keep) window.__votesShown = {};
     const oldPop = keep ? POP.map(sel => new Set([...stage.querySelectorAll(sel)].map(sig))) : null;
@@ -1037,7 +1105,7 @@ window.RL = window.RL || {};
         <div class="ctrls"><button id="p-pause" class="primary" ${Snr.lost ? 'disabled title="Сначала подключите прибор или включите имитацию"' : ''}>${S.paused ? '▶ Продолжить' : '⏸ Пауза для всех'}</button><button id="p-lesson">▶ Урок этого домика</button>
         <button id="p-map" style="grid-column:span 2">⌂ Завершить и на карту</button></div>
         <p class="keys">Esc — пауза · R — повтор фразы · Enter — запомнить</p></div>`;
-      h += `<div class="sec"><h4>Подсказка педагогу</h4><div class="hint">${st.hint}</div></div>`;
+      h += `<div class="sec"><h4>Подсказка педагогу</h4><div class="hint">${(st && st.hint) || ''}</div></div>`;
       h += `<div class="sec"><h4>Находки · ${S.lab.marks.length}</h4>
         <div class="pinrow"><input id="pinlabel" type="text" maxlength="24" placeholder="Что мерили (можно пусто)" value="${pinDraft.replace(/"/g, '&quot;')}"><button class="btn primary" id="p-pin">📌 Запомнить</button></div>
         ${S.lab.marks.length ? `<table class="j">${S.lab.marks.map((m, k) => `<tr><td>${m.label}</td><td><b>${fmtV(m.v, L)}</b>${L.channel === 't' ? '' : ' ' + (CV[L.channel] ? CV[L.channel].unit : L.channel === 'sound' ? 'дБ' : '%')}</td><td><button class="x" data-unpin="${k}" title="Убрать">✕</button></td></tr>`).join('')}</table>` : '<p class="muted">Пока пусто. Когда показание встало, нажмите «Запомнить».</p>'}

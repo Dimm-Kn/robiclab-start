@@ -523,7 +523,7 @@ RL.Engine = (function () {
     skipNarration() { const st = L && step(); if (st && st.type === 'intro') RL.Voice.say(st.say); },
     // демо-переход сразу к шагу (для показа и проверки вёрстки): ?demo=3
     demo(lessonId, i) {
-      L = withLevel(RL.content[lessonId]); useLesson(L); S = fresh(lessonId);
+      L = withLevel(RL.content[lessonId]); S = fresh(lessonId); useLesson(L);
       const g = L.steps.find(x => x.type === 'guess'); g.options.forEach((o, k) => S.votes[o.key] = [5, 3, 2][k] || 1);
       const simT = RL.Sensor.sim[L.channel], mc = L.steps.find(x => x.type === 'measure');
       S.results = simT && !['sound', 'light', 'rh'].includes(L.channel) ? Object.fromEntries(mc.conditions.map(c => [c.key, simT[c.key] ?? 0])) : L.channel === 'sound' ? { open: 74, scarf: 52.4, bubble: 58.1, paper: 64.8 } : L.channel === 'light' ? { open: 92, glass: 67.6, paper: 41.2, card: 5.8 } : L.channel === 'rh' ? { air: 41, towel: 44.2, sponge: 71.5, breath: 86.3 } : { hand: 33.9, water: 22.1 };
