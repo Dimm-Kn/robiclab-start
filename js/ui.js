@@ -672,7 +672,7 @@ window.RL = window.RL || {};
     // музыка: тема карты, тема домика на занятии, своя — в лаборатории, весёлая — в игре, торжественная — на наклейке
     if (eyeGym) { RL.Music.play(''); RL.Amb.scene({}); } else   // гимнастика для глаз — своя музыка-шкатулка (js/eyegym.js)
     if (scr === 'arcade' && S.arcade === 'bird') { RL.Music.play(''); RL.Amb.scene({}); } else   // «Птичка» слушает голос — музыка не мешает
-    if (L && L.channel === 'sound' && Snr.devKind === 'mic' && /^(measure|lab|game)$/.test(scr)) { RL.Music.play(''); RL.Amb.scene({}); } else   // микрофон самого планшета: музыка и фон звучали бы громче детей
+    if (L && L.channel === 'sound' && (Snr.devKind === 'mic' || (Snr.usbInfo && Snr.usbInfo.dev === 'sound')) && /^(measure|lab|game)$/.test(scr)) { RL.Music.play(''); RL.Amb.scene({}); } else   // микрофон самого планшета: музыка и фон звучали бы громче детей
     RL.Music.play(!L ? 'map' : L.lab ? 'lab' : scr === 'game' ? 'game_' + L.house : scr === 'sticker' ? 'sticker' : scr === 'compare' || scr === 'explain' ? 'discovery' : 'house_' + L.house + (/-2$/.test(L.id) ? '2' : ''));   // у вторых уроков своя тема (house_heat2 …)
     lastMood = ''; updateLive(true);
     requestAnimationFrame(() => stage.querySelectorAll('.col').forEach(b => b.style.height = b.dataset.h));
