@@ -43,10 +43,10 @@ RL.content['light-2'] = {
       hint: 'Кладите Робика датчиком вверх и не закрывайте его головой. Под столом — для сравнения: там темнее всего.',
       average: true,
       conditions: [
-        { key: 'window', icon: '🪟', label: 'Окно',      say: 'Положите меня на подоконник.', short: '🪟 Кладём у окна', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'lamp',   icon: '💡', label: 'Лампа',     say: 'Теперь — под лампу.', short: '💡 Кладём под лампу', wait: { minChange: 4, stableSec: 2.5 } },
-        { key: 'corner', icon: '📐', label: 'Угол',      say: 'А теперь — в угол комнаты.', short: '📐 Кладём в угол', wait: { minChange: 4, stableSec: 2.5 } },
-        { key: 'under',  icon: '🪑', label: 'Под столом', say: 'И последнее — спрячьте меня под стол.', short: '🪑 Прячем под стол', wait: { minChange: 4, stableSec: 2.5 } }
+        { key: 'window', prep: 8, icon: '🪟', label: 'Окно',      say: 'Положите меня на подоконник.', short: '🪟 Кладём у окна', wait: { minChange: 0, stableSec: 2.5 } },
+        { key: 'lamp', prep: 8,   icon: '💡', label: 'Лампа',     say: 'Теперь — под лампу.', short: '💡 Кладём под лампу', wait: { minChange: 4, stableSec: 2.5 } },
+        { key: 'corner', prep: 8, icon: '📐', label: 'Угол',      say: 'А теперь — в угол комнаты.', short: '📐 Кладём в угол', wait: { minChange: 4, stableSec: 2.5 } },
+        { key: 'under', prep: 8,  icon: '🪑', label: 'Под столом', say: 'И последнее — спрячьте меня под стол.', short: '🪑 Прячем под стол', wait: { minChange: 4, stableSec: 2.5 } }
       ],
       levels: { loud: 70, quiet: 20 },
       levelEyes: { loud: 'bright', mid: 'happy', quiet: 'wait' },

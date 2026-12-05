@@ -44,7 +44,7 @@ RL.content['sound-1'] = {
       hint: 'Датчик лежит на одном месте рядом с коробкой. Сначала громкость открытого будильника, потом по очереди накрываем коробку. Если громкость скачет — нажмите «Зафиксировать».',
       average: true,           // записываем среднее за окно стабильности, а не мгновенное значение
       conditions: [
-        { key: 'open',   icon: '⏰', label: 'Без всего', baseline: true, say: 'Сначала послушаем открытый будильник!', short: '⏰ Слушаем будильник', howto: 'img/codex/howto_spot.webp', wait: { minChange: 0, stableSec: 2.5 } },
+        { key: 'open',   icon: '⏰', label: 'Без всего', baseline: true, say: 'Сначала послушаем открытый будильник!', short: '⏰ Слушаем будильник', howto: 'img/codex/howto_spot.webp', wait: { minChange: 8, stableSec: 2.5 } },
         { key: 'scarf',  icon: '🧣', label: 'Шарф',   say: 'Накройте коробку шарфом. Держите меня на одном месте!', short: '🧣 Накройте шарфом', howto: 'img/codex/howto_spot.webp', wait: { minChange: 3, stableSec: 2.5 } },
         { key: 'bubble', icon: '🫧', label: 'Плёнка', say: 'Теперь накройте пупырчатой плёнкой.', short: '🫧 Накройте плёнкой', howto: 'img/codex/howto_spot.webp', wait: { minChange: 3, stableSec: 2.5 } },
         { key: 'paper',  icon: '📰', label: 'Газета', say: 'А теперь — газетой.', short: '📰 Накройте газетой', howto: 'img/codex/howto_spot.webp', wait: { minChange: 3, stableSec: 2.5 } }

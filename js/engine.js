@@ -79,7 +79,12 @@ RL.Voice = (function () {
 // ---------- модуль проверки ----------
 RL.Check = {
   // готов ли замер: значение сдвинулось на minChange от старта и держится stableSec
-  SAME_EXTRA: 5,   // сколько секунд дольше ждать, если показание почти не изменилось
+  SAME_EXTRA: 5,   // (старое) сколько секунд дольше ждать, если показание почти не изменилось
+  // очерёдность замера с настоящим датчиком (проверено на датчике света: дети не успевали положить кальку)
+  PREP: 4,         // секунд на подготовку после слов Робика — отсчёт не идёт
+  SAME_AFTER: 15,  // «одинаково» засчитываем не раньше, чем через столько секунд после подготовки
+  DUP_WAIT: 20,    // показание как у уже записанного условия — ждём до столько секунд, вдруг ещё не поставили
+  NUDGE: 10,       // через столько секунд без изменений Робик повторяет задание
   moved(start, wait) { return Math.abs(RL.Sensor.mean(1) - start) >= (wait.minChange || 0); },
   measureReady(start, wait) {
     // сдвиг считаем по среднему за окно, чтобы шум датчика не засчитывался как изменение
@@ -171,7 +176,7 @@ RL.Engine = (function () {
   function startCondition() {
     const c = step().conditions[S.cond];
     S.start = RL.Sensor.value; S.condStartedAt = performance.now();
-    S.hold = 0; S.holdP = 0; S.disturbed = false; S.same = false; S.lastTick = 0;
+    S.hold = 0; S.holdP = 0; S.disturbed = false; S.same = false; S.lastTick = 0; S.readyAt = 0; S.nudged = false; S.instrDone = false;
     RL.Sensor.setDevice({ eyes: 'wait', vibrate: 1 });
     const first = S.cond === 0 ? (S.again ? LINES.again : level >= 3 ? LINES.fair : '') : '';   // уровень 3: правило честного опыта
     RL.Voice.sayParts([{ text: first, who: 'robik' }, { text: c.say, who: 'robik' }]);
@@ -309,15 +314,30 @@ RL.Engine = (function () {
       // Сдвинулось на minChange — хватает stableSec. Не сдвинулось, но дети что-то делали
       // (было движение) — ждём дольше и записываем как есть: «одинаково» — тоже результат.
       const now = performance.now(), dt = S.lastTick ? Math.min(0.2, (now - S.lastTick) / 1000) : 0; S.lastTick = now;
-      const waited = (now - S.condStartedAt) / 1000;
-      const w = st.conditions[S.cond].wait, need = w.stableSec || 2;
+      const c = st.conditions[S.cond], w = c.wait, need = w.stableSec || 2;
+      // подготовка: пока Робик говорит и ещё PREP секунд после — детям нужно время поставить преграду, отсчёт не идёт
+      // отсчёт подготовки — от конца самой инструкции; реплики-реакции («Ой, как ярко!») его не продлевают
+      if (!S.instrDone) { if (RL.Voice.speaking || !S.readyAt) S.readyAt = now + (c.prep || RL.Check.PREP) * 1000; else S.instrDone = true; }
+      if (now < S.readyAt) { S.hold = 0; S.holdP = 0; S.disturbed = false; S.same = false; }
+      else {
+      const waited = (now - S.readyAt) / 1000;   // сколько ждём после подготовки
       const steady = RL.Sensor.isStable(0.8);
       if (!steady) { S.hold = 0; S.disturbed = true; } else S.hold += dt;
       const moved = RL.Check.moved(S.start, w);
-      const target = moved ? need : S.disturbed ? need + RL.Check.SAME_EXTRA : 0;
-      S.same = !moved && S.disturbed && steady;
+      // «ещё не поставили»: показание как у уже записанного условия (например, «без всего») — не записываем, пока не пройдёт DUP_WAIT
+      const tol = Math.max(w.minChange || 0, RL.Sensor.stableBand || 0) * 0.75, m1 = RL.Sensor.mean(1);
+      const dup = waited < RL.Check.DUP_WAIT && tol > 0 && Object.keys(S.results).some(k => Math.abs(S.results[k] - m1) < tol);
+      // «одинаково» — только после долгого ожидания: дети что-то делали, а показание так и не сдвинулось
+      const sameOk = S.disturbed && waited >= Math.max(RL.Check.SAME_AFTER, c.settle || 0);
+      // settle — минимальная выдержка условия: зонду в ладони, датчику влажности в пакете нужны десятки секунд
+      const settled = waited >= (c.settle || 0);
+      const target = !settled || dup ? 0 : moved ? need : sameOk ? need : 0;
+      S.same = !moved && sameOk && steady;
       S.holdP = target ? Math.min(1, S.hold / target) : 0;
-      if (target && waited > Math.max(1.5, need + 0.3) && S.hold >= target && RL.Sensor.isStable(Math.min(need, target))) recordCondition(s.v);
+      // напомнить один раз, если ничего не происходит
+      if (!S.nudged && waited > RL.Check.NUDGE && !moved && !RL.Voice.speaking) { S.nudged = true; RL.Voice.say(c.say); }
+      if (target && S.hold >= target && RL.Sensor.isStable(Math.min(need, target))) recordCondition(s.v);
+      }
     }
     // «Мигай, как маяк»: вспышка = свет поднялся выше high и снова упал ниже low; каждая вспышка — шаг кораблика
     if (st.type === 'game' && S.game && S.game.kind === 'beam' && !S.game.done) {

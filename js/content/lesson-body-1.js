@@ -45,8 +45,8 @@ RL.content['body-1'] = {
       average: true,
       conditions: [
         { key: 'rest',  icon: '🧘', label: 'Покой',         baseline: true, say: 'Сначала посидим спокойно. Наденьте меня на пальчик и не шевелитесь.', short: '🧘 Сидим спокойно', wait: { minChange: 0, stableSec: 3 } },
-        { key: 'jumps', icon: '🤸', label: 'После прыжков', say: 'Теперь снимите клипсу и сделайте десять прыжков. Считаем вместе! Потом сразу садитесь и надевайте меня.', short: '🤸 Десять прыжков', wait: { minChange: 8, stableSec: 2 } },
-        { key: 'after', icon: '🪑', label: 'После отдыха',  say: 'А теперь отдохнём целую минутку. Сидим тихо и дышим медленно.', short: '🪑 Минутку отдыхаем', wait: { minChange: 5, stableSec: 3 } }
+        { key: 'jumps', prep: 15, icon: '🤸', label: 'После прыжков', say: 'Теперь снимите клипсу и сделайте десять прыжков. Считаем вместе! Потом сразу садитесь и надевайте меня.', short: '🤸 Десять прыжков', wait: { minChange: 8, stableSec: 2 } },
+        { key: 'after', settle: 30, icon: '🪑', label: 'После отдыха',  say: 'А теперь отдохнём целую минутку. Сидим тихо и дышим медленно.', short: '🪑 Минутку отдыхаем', wait: { minChange: 5, stableSec: 3 } }
       ],
       levels: { loud: 120, quiet: 95 },
       reactions: { loud: 'Ого, как быстро стучит!', mid: 'Стучит бодренько…', quiet: 'Тук… тук… спокойно.', stable: 'Запомнил!' }

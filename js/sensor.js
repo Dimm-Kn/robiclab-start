@@ -230,6 +230,7 @@ RL.Sensor = (function () {
     return y1 + (r - x1) * (y2 - y1) / (x2 - x1);
   }
   let rawDev = null;   // сглаженное показание прибора до калибровки
+  const envBuf = []; let lastShown = 0;   // огибающая звука
   let selfUntil = 0;   // микрофон устройства: до этого момента звучит сам планшет (голос Робика) — не слушаем
 
   // ---------- обработка ----------
@@ -252,9 +253,15 @@ RL.Sensor = (function () {
     if (r !== undefined) { snap = rawDev === null; rawDev = snap ? r : rawDev + (r - rawDev) * CH[channel].smooth; r = calibrate(channel, r); }
     else { rawDev = null; r = simTick(dt); }
     if (snap) value = r; else value += (r - value) * CH[channel].smooth;
-    hist.push({ t: now / 1000, v: value });
+    // звук: огибающая — максимум за последнюю секунду (как у шумомера). Будильник пищит, хлопают, топают —
+    // без неё показание прыгает и замер не дожидается «ровно». Сырой сигнал r (для счёта хлопков) не трогаем.
+    let shown = value;
+    if (channel === 'sound') { envBuf.push([now, value]); while (envBuf.length && envBuf[0][0] < now - 1000) envBuf.shift(); for (const e of envBuf) if (e[1] > shown) shown = e[1]; }
+    else if (envBuf.length) envBuf.length = 0;
+    lastShown = shown;
+    hist.push({ t: now / 1000, v: shown });
     while (hist.length && hist[0].t < now / 1000 - 15) hist.shift();
-    const s = { ch: channel, v: value, r, trend: trend(), ts: now };   // r — без сглаживания (для коротких хлопков)
+    const s = { ch: channel, v: shown, r, trend: trend(), ts: now };   // r — без сглаживания (для коротких хлопков)
     listeners.forEach(fn => fn(s));
   }, 1000 / HZ);
 
@@ -278,7 +285,7 @@ RL.Sensor = (function () {
     on: fn => listeners.add(fn),
     onDevice: fn => { deviceListeners.add(fn); fn({ ...device, source, lost }); },
     get lost() { return lost; }, useSim,
-    get value() { return value; },
+    get value() { return channel === 'sound' && envBuf.length ? lastShown : value; },
     get source() { return source; },
     get channel() { return channel; },
     unit: () => CH[channel].unit,
@@ -301,6 +308,7 @@ RL.Sensor = (function () {
     connectSerial, connectMic, disconnectMic, connectDev, disconnectDev, setDevice, autoSource, setHw,
     get hw() { return hw; },
     // одиночный датчик по USB: какие каналы он присылает (['rh'] у датчика влажности); у Робика — null
+    get stableBand() { return CH[channel].stable; },   // «ровно» для текущего канала (в единицах канала)
     get usbInfo() { return source === 'serial' ? rlInfo : null; },
     // своя команда датчику РобикЛаб (blink, cal=h,+1.5 …) — только нашей прошивке
     rlCmd(c) { if (source === 'serial' && rlInfo && getWriter()) writer.write(new TextEncoder().encode(c + '\n')).catch(() => {}); },

@@ -40,12 +40,12 @@ RL.content['heat-2'] = {
     },
     {
       id: 'measure', type: 'measure', title: 'Измерение: стол, окно, батарея, пол',
-      hint: 'Кладите Робика на каждое место и не трогайте руками — ладошки греют. Батарею не трогаем: кладём рядом, на подоконник над ней.',
+      hint: 'Кладите Робика на каждое место и не трогайте руками — ладошки греют. Батарею не трогаем: кладём рядом, на подоконник над ней. В воздухе зонд прогревается медленно — на каждом месте ждём около минуты, Робик сам скажет «Запомнил!».',
       conditions: [
-        { key: 'table',    icon: '🪑', label: 'Стол',     baseline: true, say: 'Сначала положите меня на стол. Это обычная комната.', short: '🪑 Кладём на стол', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'window',   icon: '🪟', label: 'Окно',     say: 'Теперь положите меня у окна, на подоконник.', short: '🪟 Кладём у окна', wait: { minChange: 1, stableSec: 2.5 } },
-        { key: 'radiator', icon: '♨️', label: 'Батарея',  say: 'А теперь — рядом с батареей. Только саму батарею не трогайте!', short: '♨️ Кладём у батареи', wait: { minChange: 1, stableSec: 2.5 } },
-        { key: 'floor',    icon: '👣', label: 'Пол',      say: 'И последнее место — пол.', short: '👣 Кладём на пол', wait: { minChange: 1, stableSec: 2.5 } }
+        { key: 'table', settle: 20,    icon: '🪑', label: 'Стол',     baseline: true, say: 'Сначала положите меня на стол. Это обычная комната.', short: '🪑 Кладём на стол', wait: { minChange: 0, stableSec: 2.5 } },
+        { key: 'window', prep: 8, settle: 45,   icon: '🪟', label: 'Окно',     say: 'Теперь положите меня у окна, на подоконник.', short: '🪟 Кладём у окна', wait: { minChange: 1, stableSec: 2.5 } },
+        { key: 'radiator', prep: 8, settle: 45, icon: '♨️', label: 'Батарея',  say: 'А теперь — рядом с батареей. Только саму батарею не трогайте!', short: '♨️ Кладём у батареи', wait: { minChange: 1, stableSec: 2.5 } },
+        { key: 'floor', prep: 8, settle: 45,    icon: '👣', label: 'Пол',      say: 'И последнее место — пол.', short: '👣 Кладём на пол', wait: { minChange: 1, stableSec: 2.5 } }
       ],
       reactions: { rising: 'Ой, как тепло!', falling: 'Ой, холодно!', stable: 'Запомнил!' }
     },

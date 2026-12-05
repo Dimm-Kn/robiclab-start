@@ -40,13 +40,13 @@ RL.content['weather-1'] = {
     },
     {
       id: 'measure', type: 'measure', title: 'Измерение: воздух, полотенце, губка, дыхание',
-      hint: 'Подносите Робика близко, но не касаясь воды. На дыхание: подышать на Робика 3–4 раза. Если число долго растёт — нажмите «Зафиксировать».',
+      hint: 'Подносите Робика близко, но не касаясь воды. На дыхание: подышать на Робика 3–4 раза. Если число долго растёт — нажмите «Зафиксировать». Дыхание — последним: после него влажность возвращается к комнатной 2–3 минуты.',
       average: true,
       conditions: [
         { key: 'air',    icon: '🌤️', label: 'Воздух', baseline: true, say: 'Сначала послушаем обычный воздух.', short: '🌤️ Просто воздух', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'towel',  icon: '🧻', label: 'Полотенце', say: 'Поднесите меня к сухому полотенцу.', short: '🧻 К полотенцу', wait: { minChange: 2, stableSec: 2.5 } },
-        { key: 'sponge', icon: '🧽', label: 'Губка', say: 'А теперь — к мокрой губке.', short: '🧽 К мокрой губке', wait: { minChange: 4, stableSec: 2.5 } },
-        { key: 'breath', icon: '🌬️', label: 'Дыхание', say: 'Подышите на меня: ха-а-а!', short: '🌬️ Ха-а-а на Робика', wait: { minChange: 4, stableSec: 2.5 } }
+        { key: 'towel', settle: 10,  icon: '🧻', label: 'Полотенце', say: 'Поднесите меня к сухому полотенцу.', short: '🧻 К полотенцу', wait: { minChange: 2, stableSec: 2.5 } },
+        { key: 'sponge', settle: 15, icon: '🧽', label: 'Губка', say: 'А теперь — к мокрой губке.', short: '🧽 К мокрой губке', wait: { minChange: 4, stableSec: 2.5 } },
+        { key: 'breath', settle: 5, icon: '🌬️', label: 'Дыхание', say: 'Подышите на меня: ха-а-а!', short: '🌬️ Ха-а-а на Робика', wait: { minChange: 4, stableSec: 2.5 } }
       ],
       levels: { loud: 70, quiet: 45 },
       levelEyes: { loud: 'blue', mid: 'happy', quiet: 'warm' },   // сыро — прохладно, сухо — жарко

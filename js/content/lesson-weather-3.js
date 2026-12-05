@@ -44,8 +44,8 @@ RL.content['weather-3'] = {
       hint: 'Чуть приоткройте пакет, засуньте Робика внутрь и снова прикройте. Подождите, пока число встанет: влажность меняется не сразу.',
       conditions: [
         { key: 'air',      icon: '🌤️', label: 'Комната',         baseline: true, say: 'Сначала послушаем воздух в комнате.', short: '🌤️ Воздух в комнате', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'emptybag', icon: '🫙', label: 'Пустой пакет',    say: 'Теперь положите меня в пустой пакет.', short: '🫙 В пустой пакет', wait: { minChange: 2, stableSec: 2.5 } },
-        { key: 'plantbag', icon: '🪴', label: 'Пакет с цветком', say: 'А теперь — в пакет с цветком, около листьев.', short: '🪴 В пакет с цветком', wait: { minChange: 2, stableSec: 2.5 } }
+        { key: 'emptybag', prep: 8, settle: 30, icon: '🫙', label: 'Пустой пакет',    say: 'Теперь положите меня в пустой пакет.', short: '🫙 В пустой пакет', wait: { minChange: 2, stableSec: 2.5 } },
+        { key: 'plantbag', prep: 8, settle: 30, icon: '🪴', label: 'Пакет с цветком', say: 'А теперь — в пакет с цветком, около листьев.', short: '🪴 В пакет с цветком', wait: { minChange: 2, stableSec: 2.5 } }
       ],
       levels: { loud: 70, quiet: 45 },
       levelEyes: { loud: 'blue', mid: 'happy', quiet: 'warm' },

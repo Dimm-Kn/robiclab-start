@@ -46,9 +46,9 @@ RL.content['move-2'] = {
       average: true,
       conditions: [
         { key: 'line',   icon: '🧍', label: 'У черты',        baseline: true, say: 'Сначала просто встаньте у черты, носочками к ней. Не прыгаем.', short: '🧍 Стоим у черты', wait: { minChange: 0, stableSec: 2 } },
-        { key: 'hands',  icon: '🤲', label: 'Руки за спиной', say: 'Спрячьте руки за спину. Прыгайте двумя ногами вперёд и замрите!', short: '🤲 Прыжок, руки за спиной', wait: { minChange: 15, stableSec: 2 } },
-        { key: 'swing',  icon: '🙌', label: 'Взмах рук',      say: 'Вернитесь к черте. Теперь махните руками вперёд и прыгайте двумя ногами!', short: '🙌 Прыжок со взмахом рук', wait: { minChange: 15, stableSec: 2 } },
-        { key: 'oneleg', icon: '🦩', label: 'Одна ножка',     say: 'И последний прыжок: на одной ножке. Приземляйтесь на обе ноги и замрите!', short: '🦩 Прыжок на одной ножке', wait: { minChange: 15, stableSec: 2 } }
+        { key: 'hands', prep: 6,  icon: '🤲', label: 'Руки за спиной', say: 'Спрячьте руки за спину. Прыгайте двумя ногами вперёд и замрите!', short: '🤲 Прыжок, руки за спиной', wait: { minChange: 15, stableSec: 2 } },
+        { key: 'swing', prep: 6,  icon: '🙌', label: 'Взмах рук',      say: 'Вернитесь к черте. Теперь махните руками вперёд и прыгайте двумя ногами!', short: '🙌 Прыжок со взмахом рук', wait: { minChange: 15, stableSec: 2 } },
+        { key: 'oneleg', prep: 6, icon: '🦩', label: 'Одна ножка',     say: 'И последний прыжок: на одной ножке. Приземляйтесь на обе ноги и замрите!', short: '🦩 Прыжок на одной ножке', wait: { minChange: 15, stableSec: 2 } }
       ],
       levels: { loud: 110, quiet: 50 },
       reactions: { loud: 'Ква! Вот это прыжок!', mid: 'Хороший прыжок…', quiet: 'Совсем рядом…', stable: 'Запомнил!' }

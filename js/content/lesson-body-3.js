@@ -46,8 +46,8 @@ RL.content['body-3'] = {
       average: true,
       conditions: [
         { key: 'sit',     icon: '🪑', label: 'Сидим',       baseline: true, say: 'Сначала просто посидим тихо. Наденьте меня на пальчик.', short: '🪑 Сидим тихо', wait: { minChange: 0, stableSec: 3 } },
-        { key: 'lullaby', icon: '🌙', label: 'Колыбельная', say: 'Включите колыбельную. Медленно покачиваемся и дышим тихо-тихо.', short: '🌙 Колыбельная', wait: { minChange: 3, stableSec: 3 } },
-        { key: 'dance',   icon: '💃', label: 'Танец',       say: 'А теперь снимите клипсу и потанцуйте под весёлую песенку! Потом сразу садитесь и надевайте меня.', short: '💃 Весёлый танец', wait: { minChange: 8, stableSec: 2 } }
+        { key: 'lullaby', settle: 20, icon: '🌙', label: 'Колыбельная', say: 'Включите колыбельную. Медленно покачиваемся и дышим тихо-тихо.', short: '🌙 Колыбельная', wait: { minChange: 3, stableSec: 3 } },
+        { key: 'dance', prep: 15,   icon: '💃', label: 'Танец',       say: 'А теперь снимите клипсу и потанцуйте под весёлую песенку! Потом сразу садитесь и надевайте меня.', short: '💃 Весёлый танец', wait: { minChange: 8, stableSec: 2 } }
       ],
       levels: { loud: 120, quiet: 95 },
       reactions: { loud: 'Ого, как быстро стучит!', mid: 'Стучит бодренько…', quiet: 'Тук… тук… тихонько.', stable: 'Запомнил!' }

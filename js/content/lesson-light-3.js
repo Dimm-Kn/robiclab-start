@@ -40,10 +40,10 @@ RL.content['light-3'] = {
     },
     {
       id: 'measure', type: 'measure', title: 'Измерение: без плёнки, жёлтая, красная, синяя',
-      hint: 'Фонарик держите на одном расстоянии, примерно на ладонь от Робика. Плёнку кладите прямо на Робика и закрывайте его целиком.',
+      hint: 'Фонарик держите на одном расстоянии, примерно на ладонь от Робика. Плёнку кладите прямо на Робика и закрывайте его целиком. Фонарик — примерно в 30 см от датчика, иначе он зашкаливает и плёнки не различить.',
       average: true,
       conditions: [
-        { key: 'open',   icon: '🔦', label: 'Без плёнки', baseline: true, say: 'Сначала посветите на меня фонариком. Без плёнки.', short: '🔦 Светим без плёнки', wait: { minChange: 0, stableSec: 2.5 } },
+        { key: 'open',   icon: '🔦', label: 'Без плёнки', baseline: true, say: 'Сначала посветите на меня фонариком. Без плёнки.', short: '🔦 Светим без плёнки', wait: { minChange: 10, stableSec: 2.5 } },
         { key: 'yellow', img: 'img/codex/film_yellow.webp', icon: '🟨', label: 'Жёлтая',     say: 'Теперь накройте меня жёлтой плёнкой и светите.', short: '🟨 Жёлтая плёнка', wait: { minChange: 4, stableSec: 2.5 } },
         { key: 'red', img: 'img/codex/film_red.webp', icon: '🟥', label: 'Красная',    say: 'А теперь — красной плёнкой.', short: '🟥 Красная плёнка', wait: { minChange: 4, stableSec: 2.5 } },
         { key: 'blue', img: 'img/codex/film_blue.webp', icon: '🟦', label: 'Синяя',      say: 'И последняя — синяя плёнка.', short: '🟦 Синяя плёнка', wait: { minChange: 4, stableSec: 2.5 } }

@@ -43,9 +43,9 @@ RL.content['weather-2'] = {
       hint: 'Держите Робика над стаканом на одной высоте, примерно на ладонь. Тёплую воду наливает взрослый — она тёплая, не горячая.',
       conditions: [
         { key: 'air',     icon: '🌤️', label: 'Воздух',        baseline: true, say: 'Сначала послушаем обычный воздух.', short: '🌤️ Обычный воздух', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'coldcup', icon: '🧊', label: 'Холодная вода', say: 'Подержите меня над стаканом с холодной водой.', short: '🧊 Над холодной водой', wait: { minChange: 2, stableSec: 2.5 } },
-        { key: 'plant',   icon: '🪴', label: 'Цветок',        say: 'Теперь — у политого цветка, около листьев.', short: '🪴 У цветка', wait: { minChange: 2, stableSec: 2.5 } },
-        { key: 'warmcup', icon: '♨️', label: 'Тёплая вода',   say: 'А теперь — над стаканом с тёплой водой.', short: '♨️ Над тёплой водой', wait: { minChange: 2, stableSec: 2.5 } }
+        { key: 'coldcup', settle: 20, icon: '🧊', label: 'Холодная вода', say: 'Подержите меня над стаканом с холодной водой.', short: '🧊 Над холодной водой', wait: { minChange: 2, stableSec: 2.5 } },
+        { key: 'plant', settle: 20,   icon: '🪴', label: 'Цветок',        say: 'Теперь — у политого цветка, около листьев.', short: '🪴 У цветка', wait: { minChange: 2, stableSec: 2.5 } },
+        { key: 'warmcup', settle: 20, icon: '♨️', label: 'Тёплая вода',   say: 'А теперь — над стаканом с тёплой водой.', short: '♨️ Над тёплой водой', wait: { minChange: 2, stableSec: 2.5 } }
       ],
       levels: { loud: 70, quiet: 45 },
       levelEyes: { loud: 'blue', mid: 'happy', quiet: 'warm' },

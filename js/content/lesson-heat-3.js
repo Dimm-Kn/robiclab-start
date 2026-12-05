@@ -42,10 +42,10 @@ RL.content['heat-3'] = {
       id: 'measure', type: 'measure', title: 'Измерение: свежая вода, без ничего, фольга, шарф',
       hint: 'Опускайте зонд в воду и держите за провод, а не за кончик: ладошки греют. Чашку открывайте только на время замера. Между чашками вытирайте зонд.',
       conditions: [
-        { key: 'fresh', icon: '🫖', label: 'Свежая вода', baseline: true, say: 'Сначала опустите меня в чашку, куда воду налили только что.', short: '🫖 Только что налили', wait: { minChange: 0, stableSec: 2.5 } },
-        { key: 'bare', img: 'img/codex/cup_bare.webp', icon: '🍵', label: 'Без ничего',  say: 'Теперь — в чашку, которая стояла без ничего.', short: '🍵 Чашка без ничего', wait: { minChange: 0.8, stableSec: 2.5 } },
-        { key: 'foil', img: 'img/codex/cup_foil.webp', icon: '✨', label: 'Фольга',      say: 'А теперь — в чашку под фольгой. Снимите фольгу на минутку.', short: '✨ Чашка под фольгой', wait: { minChange: 0.8, stableSec: 2.5 } },
-        { key: 'scarf', img: 'img/codex/cup_scarf.webp', icon: '🧣', label: 'Шарф',        say: 'И последняя — чашка в шарфе.', short: '🧣 Чашка в шарфе', wait: { minChange: 0.8, stableSec: 2.5 } }
+        { key: 'fresh', prep: 6, settle: 10, icon: '🫖', label: 'Свежая вода', baseline: true, say: 'Сначала опустите меня в чашку, куда воду налили только что.', short: '🫖 Только что налили', wait: { minChange: 0, stableSec: 2.5 } },
+        { key: 'bare', prep: 6, settle: 10, img: 'img/codex/cup_bare.webp', icon: '🍵', label: 'Без ничего',  say: 'Теперь — в чашку, которая стояла без ничего.', short: '🍵 Чашка без ничего', wait: { minChange: 0.8, stableSec: 2.5 } },
+        { key: 'foil', prep: 6, settle: 10, img: 'img/codex/cup_foil.webp', icon: '✨', label: 'Фольга',      say: 'А теперь — в чашку под фольгой. Снимите фольгу на минутку.', short: '✨ Чашка под фольгой', wait: { minChange: 0.8, stableSec: 2.5 } },
+        { key: 'scarf', prep: 6, settle: 10, img: 'img/codex/cup_scarf.webp', icon: '🧣', label: 'Шарф',        say: 'И последняя — чашка в шарфе.', short: '🧣 Чашка в шарфе', wait: { minChange: 0.8, stableSec: 2.5 } }
       ],
       reactions: { rising: 'Ой, теплее!', falling: 'Ой, прохладнее!', stable: 'Запомнил!' }
     },
