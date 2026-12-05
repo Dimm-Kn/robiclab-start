@@ -72,7 +72,7 @@ RL.Sensor = (function () {
   let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
   // одиночные датчики РобикЛаб (влажность, температура, свет, микрофон, расстояние): шлют «AirHumidity 30.4» — слово и число, 115200 бод
   let single = false, robikSeen = false, rlInfo = null;   // rlInfo — визитка нашей прошивки: { dev, fw, id, ch }   // команды (глаза, вибрация) шлём, только когда прибор ответил по-робиковски
-  const NAMED = [[/humid|влажн/i, 'rh'], [/temp|темп/i, 't'], [/light|lux|illum|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
+  const NAMED = [[/humid|влажн/i, 'rh'], [/temp|therm|темп/i, 't'], [/light|lux|illum|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
                  [/dist|range|расст/i, 'dist'], [/pulse|heart|bpm|пульс/i, 'pulse'], [/force|weight|сил/i, 'force'], [/^ph$|acid/i, 'ph']];
   const named = w => { for (const [re, ch] of NAMED) if (re.test(w)) return ch; return null; };
   let reader = null, opening = false;
@@ -155,7 +155,8 @@ RL.Sensor = (function () {
     const m = line.match(/^(ph|t|s|l|h|p|f|d)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
     if ((m || line[0] === '{') && !rlInfo && performance.now() - connectedAt > 3000) robikSeen = true;   // первые 3 с ждём визитку — до неё команд Робика не шлём
     if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh', p: 'pulse', f: 'force', d: 'dist', ph: 'ph' }[m[1].toLowerCase()]] = +m[2];
-    const w = !m && line.match(/^([A-Za-zА-Яа-яЁё_]+)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/), wc = w && named(w[1]);
+    // заводские форматы: «AirHumidity 30.4», «Thermo1f-t3 !22.4» — слово в начале, число — последнее в строке
+    const w = !m && line.match(/^([A-Za-zА-Яа-яЁё_][\w-]*)\D*?(-?\d+(?:[.,]\d+)?)\s*$/), wc = w && named(w[1]);
     if (wc) { serialValue[wc] = +w[2].replace(',', '.'); if (!single) { single = true; emitDevice(); } }
     if (m || wc || line[0] === '{') { lastSerialAt = performance.now(); if (lost && lost.reason === 'silent') { lost = null; emitDevice(); } }
   }
