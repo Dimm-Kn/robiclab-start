@@ -72,7 +72,7 @@ RL.Sensor = (function () {
   let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
   // одиночные датчики РобикЛаб (влажность, температура, свет, микрофон, расстояние): шлют «AirHumidity 30.4» — слово и число, 115200 бод
   let single = false, robikSeen = false, rlInfo = null;   // rlInfo — визитка нашей прошивки: { dev, fw, id, ch }   // команды (глаза, вибрация) шлём, только когда прибор ответил по-робиковски
-  const NAMED = [[/humid|влажн/i, 'rh'], [/temp|therm|темп/i, 't'], [/light|lux|illum|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
+  const NAMED = [[/humid|влажн/i, 'rh'], [/temp|therm|темп/i, 't'], [/light|lux|illum|svet|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
                  [/dist|range|расст/i, 'dist'], [/pulse|heart|bpm|пульс/i, 'pulse'], [/force|weight|сил/i, 'force'], [/^ph$|acid/i, 'ph']];
   const named = w => { for (const [re, ch] of NAMED) if (re.test(w)) return ch; return null; };
   let reader = null, opening = false;
