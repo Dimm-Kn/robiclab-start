@@ -825,3 +825,19 @@ img.emj { width:1.25em; height:1.25em; object-fit:contain; vertical-align:-.26em
 @keyframes chsun { to { transform:rotate(360deg); } }
 @keyframes chtab { 50% { transform:translateY(3px); } } @keyframes chcone { 50% { opacity:.4; } }
 @media (prefers-reduced-motion: reduce) { .camhint, .camhint * { animation:none !important; } .camhint .chred, .camhint .chglow { opacity:.8; } }
+
+/* v56: экран замера легче — карточки условий компактные, доска с графиком короче, кнопки крупнее */
+.conds.m { gap:.9cqw; align-items:flex-end; }
+.conds.m.left { align-items:flex-start; }
+.conds.m .cond { width:auto; padding:.5cqw 1cqw; gap:.7cqw; transition:padding .3s, opacity .3s; }
+.conds.m .cond .ci { font-size:2.8cqw; line-height:1; }
+.conds.m .cond b { min-width:0; font-size:2.4cqw; }
+.conds.m .cond .cl { max-width:12cqw; line-height:1.1; text-wrap:balance; }
+.conds.m .cond.done .cl, .conds.m .cond.wait .cl, .conds.m .cond.wait b { display:none; }
+.conds.m .cond.wait { width:5.6cqw; height:5.2cqw; padding:0; justify-content:center; opacity:.72; box-shadow:0 .35cqw 0 #d6c3a5, 0 .6cqw 1cqw rgba(0,0,0,.18); }
+.conds.m .cond.now { padding:.7cqw 1.2cqw; }
+.conds.m .cond.now .ci { font-size:3.2cqw; }
+#stage[data-lv="1"] .conds.m .cond.done b { display:none; }
+.meas .chartbox { right:auto; width:30cqw; height:8.5cqw; }
+.meas .chartbox.snd { right:auto; width:30cqw; }
+.gbtn { width:6.4cqw; height:6.4cqw; font-size:2.9cqw; }

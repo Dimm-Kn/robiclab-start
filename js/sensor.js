@@ -70,21 +70,48 @@ RL.Sensor = (function () {
 
   // ---------- Web Serial ----------
   let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
+  // одиночные датчики РобикЛаб (влажность, температура, свет, микрофон, расстояние): шлют «AirHumidity 30.4» — слово и число, 115200 бод
+  let single = false, robikSeen = false;   // команды (глаза, вибрация) шлём, только когда прибор ответил по-робиковски
+  const NAMED = [[/humid|влажн/i, 'rh'], [/temp|темп/i, 't'], [/light|lux|illum|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
+                 [/dist|range|расст/i, 'dist'], [/pulse|heart|bpm|пульс/i, 'pulse'], [/force|weight|сил/i, 'force'], [/^ph$|acid/i, 'ph']];
+  const named = w => { for (const [re, ch] of NAMED) if (re.test(w)) return ch; return null; };
+  let reader = null, opening = false;
   async function connectSerial() {
     if (!('serial' in navigator)) throw new Error('Браузер не поддерживает Web Serial. Нужен Chrome или Edge.');
-    await openPort(await navigator.serial.requestPort());
+    const p = await navigator.serial.requestPort();
+    // тот же прибор уже открыт и читается (нажали кнопку ещё раз) — просто продолжаем, второй раз порт не открываем
+    if (p === port && reader) { source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice(); return; }
+    await closePort();
+    await openPort(p);
+  }
+  // закрыть порт правильно: сначала отпустить чтение и запись, иначе браузер порт не закроет
+  async function closePort() {
+    if (!port) return;
+    const p = port; closing = true;
+    try { if (reader) await reader.cancel(); } catch (e) {}
+    try { if (writer) { writer.releaseLock(); } } catch (e) {}
+    writer = null;
+    try { await p.close(); } catch (e) {}
+    if (port === p) port = null;
   }
   async function openPort(p) {
-    port = p;
-    try { await port.open({ baudRate: 115200 }); } catch (e) { if (!port.readable) { port = null; throw e; } }
-    stopDev();
-    writer = port.writable.getWriter();
-    source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice();
-    readLoop();
+    if (opening) return; opening = true;
+    try {
+      port = p; single = false; robikSeen = false; for (const k in serialValue) serialValue[k] = null;   // новый прибор — старые показания не в счёт
+      try { await port.open({ baudRate: 115200 }); } catch (e) { if (!port.readable) { port = null; throw e; } }   // уже открыт — читаем как есть
+      if (port.readable.locked) { port = null; throw new Error('Порт занят другой вкладкой или программой (монитор порта, Arduino IDE). Закройте её и подключите снова.'); }
+      stopDev();
+      closing = false; source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice();
+      readLoop(port);
+    } finally { opening = false; }
   }
-  async function readLoop() {
+  function getWriter() {   // запись — только когда она нужна (команды Робику), и только если поток свободен
+    if (!writer && port && port.writable && !port.writable.locked) try { writer = port.writable.getWriter(); } catch (e) { writer = null; }
+    return writer;
+  }
+  async function readLoop(p) {
     const dec = new TextDecoder(); let buf = '';
-    const reader = port.readable.getReader();
+    reader = p.readable.getReader();
     try {
       for (;;) {
         const { value: chunk, done } = await reader.read();
@@ -94,28 +121,34 @@ RL.Sensor = (function () {
         while ((i = buf.indexOf('\n')) >= 0) { parseLine(buf.slice(0, i).trim()); buf = buf.slice(i + 1); }
       }
     } catch (e) { console.warn(e); }
+    try { reader.releaseLock(); } catch (e) {}
+    reader = null;
+    try { if (writer) writer.releaseLock(); } catch (e) {}
     writer = null;
-    if (closing) { closing = false; return; }
+    if (closing || port !== p) { closing = false; return; }
     lose('closed', 'serial');
   }
   function lose(reason, kind) { if (lost) return; lost = { reason, kind }; hist = []; emitDevice(); }
   // переключиться на имитацию — только по решению педагога
   async function useSim() {
-    if (port) { closing = true; try { await port.close(); } catch (e) {} port = null; }
+    await closePort();
     stopDev();
     closing = false; lost = null; source = 'sim'; raw = value; emitDevice();
   }
   function parseLine(line) {
     if (!line) return;
-    try { if (line[0] === '{') { const o = JSON.parse(line); if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
+    try { if (line[0] === '{') { const o = JSON.parse(line); robikSeen = true; if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
     const a = line.match(/^a\s*[:=]\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i);   // акселерометр Робика, в g: a=0.12,-0.40,0.91
-    if (a) { if (RL.Tilt) RL.Tilt.feed(+a[1], +a[2], +a[3]); lastSerialAt = performance.now(); return; }
+    if (a) { robikSeen = true; if (RL.Tilt) RL.Tilt.feed(+a[1], +a[2], +a[3]); lastSerialAt = performance.now(); return; }
     const m = line.match(/^(ph|t|s|l|h|p|f|d)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
+    if (m || line[0] === '{') robikSeen = true;
     if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh', p: 'pulse', f: 'force', d: 'dist', ph: 'ph' }[m[1].toLowerCase()]] = +m[2];
-    if (m || line[0] === '{') { lastSerialAt = performance.now(); if (lost && lost.reason === 'silent') { lost = null; emitDevice(); } }
+    const w = !m && line.match(/^([A-Za-zА-Яа-яЁё_]+)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/), wc = w && named(w[1]);
+    if (wc) { serialValue[wc] = +w[2].replace(',', '.'); if (!single) { single = true; emitDevice(); } }
+    if (m || wc || line[0] === '{') { lastSerialAt = performance.now(); if (lost && lost.reason === 'silent') { lost = null; emitDevice(); } }
   }
   function send(cmd) {
-    if (source === 'serial' && writer) writer.write(new TextEncoder().encode(cmd + '\n')).catch(() => {});
+    if (source === 'serial' && robikSeen && !single && getWriter()) writer.write(new TextEncoder().encode(cmd + '\n')).catch(() => {});
   }
 
   // ---------- датчики телефона и планшета (микрофон, камера) ----------
@@ -234,7 +267,9 @@ RL.Sensor = (function () {
     state(ch, st) { if (sim[ch] && typeof sim[ch] === 'object') sim[ch].state = st; },   // любой канал-«состояние»
     chan: ch => CH[ch],
     connectSerial, connectMic, disconnectMic, connectDev, disconnectDev, setDevice, autoSource, setHw,
-    get hw() { return hw; }, get selfMute() { return performance.now() < selfUntil; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
+    get hw() { return hw; },
+    // одиночный датчик по USB: какие каналы он присылает (['rh'] у датчика влажности); у Робика — null
+    get usbSingle() { return source === 'serial' && single ? Object.keys(serialValue).filter(k => serialValue[k] !== null) : null; }, get selfMute() { return performance.now() < selfUntil; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
     // калибровка: точка = текущее показание прибора + значение эталона; третья точка заменяет ближайшую
     get raw() { return rawDev; },
     get calPoints() { return (cal[channel] || []).slice(); },

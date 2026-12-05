@@ -337,6 +337,8 @@ window.RL = window.RL || {};
     const [t, s] = CAMTXT[k];
     return `<div class="camhint ch-${k} on-${scr}${board ? ' onboard' : ''}" role="status" aria-live="polite"><svg class="chpic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="chc"><circle cx="50" cy="50" r="48"/></clipPath><radialGradient id="chg"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient></defs>${CAMPIC[k === 'als' ? 'light' : k]}</svg><div class="chtxt"><b>${t}</b><small>${s}</small></div></div>`;
   }
+  // одиночные датчики РобикЛаб по USB
+  const USBN = { rh: 'Датчик влажности', t: 'Датчик температуры', light: 'Датчик света', sound: 'Датчик звука (микрофон)', dist: 'Датчик расстояния', pulse: 'Датчик пульса', force: 'Датчик силы', ph: 'Датчик кислотности' };
   function renderStage(S, L) {
     const st = L && S.i >= 0 ? L.steps[S.i] : null;
     const key = JSON.stringify([S && S.screen, S && S.arcade, S && S.arcN, L && L.id, S && S.i, S && S.cond, S && S.results, S && S.winner,
@@ -412,8 +414,9 @@ window.RL = window.RL || {};
         ${target}${item}<div class="holdring" id="holdring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="prog" id="holdprog" cx="50" cy="50" r="44" pathLength="100"/></svg></div>
         ${actor('robik', ROBIK[moodOf(device.eyes)], sc.robik[0], sc.robik[1], 22, 'hover')}${hands}
         ${world}${hud(S, L)}${say(S.reaction || c.short || c.say)}${gauge(L, sc.meter)}
-        <div class="conds ${sc.meter && !sc.condsRight ? 'left' : ''}">${st.conditions.map((x, k) => { const r = S.results[x.key];
-          return `<div class="cond ${k === S.cond && r === undefined ? 'now' : ''} ${r !== undefined ? 'done' : ''} ${x.baseline ? 'base' : ''}"><span class="ci">${x.icon}</span><span>${x.label}</span><b>${r !== undefined ? fmtV(r, L) : '?'}</b>${r !== undefined ? '<span class="check">✔</span>' : ''}</div>`; }).join('')}</div>
+        <div class="conds m ${sc.meter && !sc.condsRight ? 'left' : ''}">${st.conditions.map((x, k) => { const r = S.results[x.key], now = k === S.cond && r === undefined;
+          // компактно: сейчас меряем — иконка и название; измерено — иконка и число; ждёт — только иконка
+          return `<div class="cond ${now ? 'now' : ''} ${r !== undefined ? 'done' : now ? '' : 'wait'} ${x.baseline ? 'base' : ''}" title="${x.label}"><span class="ci">${x.icon}</span><span class="cl">${x.label}</span><b>${r !== undefined ? fmtV(r, L) : '?'}</b>${r !== undefined ? '<span class="check">✔</span>' : ''}</div>`; }).join('')}</div>
         <div class="chartbox ${sc.meter ? 'snd' : ''}"><canvas class="chart" id="chart"></canvas></div>${holdBtn('next', '▶')}</div>`;
     }
     else if (scr === 'lab') {
@@ -1052,7 +1055,7 @@ window.RL = window.RL || {};
     ph: 'Капустный индикатор: красный — кисло, фиолетовый — как вода, зелёный — мыльно. Стаканчик — на белом листе, камера вплотную. Различает «кисло / нейтрально / мыльно», мелкую разницу (кефир и йогурт) — нет.'
   };
   const HWMODES = [['auto', '✨ Авто', 'Робик, если его порт уже разрешён; на телефоне и планшете — свои датчики; иначе имитация'],
-                   ['robik', '🤖 Робик', 'Только Робик по USB (Chrome или Edge на компьютере)'],
+                   ['robik', '🤖 Робик', 'Только Робик или датчики РобикЛаб по USB (Chrome или Edge на компьютере)'],
                    ['phone', '📱 Планшет', 'Микрофон, камера, наклон и вибрация самого устройства'],
                    ['sim', '🎭 Имитация', 'Все показания придумывает симулятор — для показа и подготовки']];
   function hwPlan(r) {   // какой канал чем будет мерить при текущем режиме
@@ -1104,7 +1107,8 @@ window.RL = window.RL || {};
       <button class="btn ${eyeGym ? 'on' : ''}" id="p-eyes">👀 ${eyeGym ? 'Закончить гимнастику' : 'Гимнастика для глаз'}</button></div></div>`;
 
     if (Snr.lost) {
-      const why = { closed: 'кабель выдернули или прибор выключился', silent: 'прибор перестал присылать показания', nochannel: 'прибор не присылает ' + ({ t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' }[Snr.channel] || CV[Snr.channel].what), mic: 'микрофон отключили или запретили', dev: 'микрофон или камеру отключили, запретили или их заняла другая программа' }[Snr.lost.reason];
+      const one = Snr.usbSingle && Snr.usbSingle.length && Snr.lost.reason === 'nochannel';
+      const why = one ? `подключён ${Snr.usbSingle.map(k => USBN[k] || k).join(', ').toLowerCase()}, а этому уроку нужен ${(USBN[Snr.channel] || 'другой датчик').toLowerCase()}. Подключите нужный датчик и нажмите «Робик или датчик по USB»` : { closed: 'кабель выдернули или прибор выключился', silent: 'прибор перестал присылать показания', nochannel: 'прибор не присылает ' + ({ t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' }[Snr.channel] || CV[Snr.channel].what), mic: 'микрофон отключили или запретили', dev: 'микрофон или камеру отключили, запретили или их заняла другая программа' }[Snr.lost.reason];
       h += `<div class="sec lostbox"><h4>⚠ Прибор не отвечает</h4><p>Похоже, ${why}. Занятие на паузе, показания не записываются.</p>
         <div class="row"><button class="btn primary" id="${Snr.lost.kind === 'dev' ? 'p-dev' : 'serial'}">🔌 Подключить снова</button><button class="btn" id="p-usesim">🎭 Продолжить с имитацией</button></div>
         <p class="muted">Имитация — придуманные показания для показа. Настоящими их считать нельзя.</p></div>`;
@@ -1117,7 +1121,7 @@ window.RL = window.RL || {};
         ${les ? `<div class="lessons">${x.lessons.map((id, k) => { const l = RL.content[id]; return `<button class="lsn ${done.has(id) ? 'done' : ''}" data-start="${id}" title="${l.age} · ${l.minutes} мин">▶ ${k + 1}. ${l.title}${done.has(id) ? ' ✔' : ''}</button>`; }).join('')}</div>` : ''}`; }).join('')}
         <div class="topic on">🎮 Игры с Робиком <small class="muted">· наклон, свет, звук; без прибора — пальцем</small></div>
         <div class="lessons"><button class="lsn" data-arcade="maze">▶ Лабиринт</button><button class="lsn" data-arcade="globe">▶ Снежный шар</button><button class="lsn" data-arcade="quiet">▶ Тихоня</button><button class="lsn" data-arcade="firefly">▶ Светлячок · свет</button><button class="lsn" data-arcade="bird">▶ Птичка · звук</button></div>
-        <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button><button class="lsn" id="serial">🔌 Робик по USB</button><button class="lsn ${Snr.devKind === 'mic' ? 'done' : ''}" id="mic" title="Для «Птички»: микрофон устройства вместо датчика звука">🎤 Микрофон</button>${E.state && E.state.screen === 'arcade' && E.state.arcade === 'bird' && RL.Arcade ? `<button class="lsn ${RL.Arcade.birdMode === 'pitch' ? 'done' : ''}" data-birdmode="pitch" title="Микрофон устройства: птичка слушает высоту голоса — кричать не нужно">🎵 Высота голоса</button><button class="lsn ${RL.Arcade.birdMode === 'loud' ? 'done' : ''}" data-birdmode="loud" title="Птичка слушает громкость">🔊 Громкость</button>` : ''}${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : /^(quiet|firefly|bird)$/.test(E.state.arcade) ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
+        <div class="lessons"><button class="lsn" id="p-level" title="Как сейчас держат планшет или Робика — считать «ровно»">⚖️ Ровно</button><button class="lsn" id="p-flip" title="Шарик катится не туда — поменять направление">⇄ Наоборот</button><button class="lsn" id="serial" title="Робик или одиночный датчик РобикЛаб по USB (Chrome или Edge на компьютере)">🔌 USB</button><button class="lsn ${Snr.devKind === 'mic' ? 'done' : ''}" id="mic" title="Для «Птички»: микрофон устройства вместо датчика звука">🎤 Микрофон</button>${E.state && E.state.screen === 'arcade' && E.state.arcade === 'bird' && RL.Arcade ? `<button class="lsn ${RL.Arcade.birdMode === 'pitch' ? 'done' : ''}" data-birdmode="pitch" title="Микрофон устройства: птичка слушает высоту голоса — кричать не нужно">🎵 Высота голоса</button><button class="lsn ${RL.Arcade.birdMode === 'loud' ? 'done' : ''}" data-birdmode="loud" title="Птичка слушает громкость">🔊 Громкость</button>` : ''}${E.state && E.state.screen === 'arcade' && E.state.arcade ? `<button class="lsn" id="p-again">↺ Заново</button>${(E.state.arcade === 'maze' ? [1, 2, 3, 4, 5] : /^(quiet|firefly|bird)$/.test(E.state.arcade) ? [1, 2, 3] : []).map(n => `<button class="lsn" data-arclevel="${n - 1}" title="Уровень ${n}">${n}</button>`).join('')}` : ''}</div>
         <div class="row"><a class="btn" href="observe.html?level=${E.level}" target="_blank" rel="noopener">🖨️ Листы наблюдений</a></div>
         <div class="row"><a class="btn" href="program.html" target="_blank" rel="noopener">🗓️ Программа на год</a><a class="btn" href="cards.html" target="_blank" rel="noopener">📄 Карточки уроков для педагога</a></div>
         <p class="muted">▶ Урок — занятие по сценарию. 🔬 Лаборатория — свободные опыты с тем же датчиком: дети мерят что хотят и сравнивают находки.</p></div>`;
@@ -1167,7 +1171,7 @@ window.RL = window.RL || {};
     h += `<div class="sec"><h4>Датчик «Робик» · ${cvp ? cvp.name : snd ? 'звук' : lux ? 'свет' : wet ? 'влажность' : 'температура'}</h4>
       <div class="live"><span class="big" id="pv">—</span><span id="ptrend" class="muted"></span></div>
       <div class="dev">Глаза: <span class="eye" id="peye"></span><span id="peyet"></span> · <span id="pvib"></span></div>
-      <div class="muted">Источник: ${Snr.lost ? '⚠ прибор не отвечает' : { serial: '🤖 Робик по USB (Web Serial)', dev: '📱 ' + (DEVK[Snr.devKind] || 'датчик устройства'), sim: '🎭 симулятор (имитация, не настоящие показания)' }[Snr.source]}</div>
+      <div class="muted">Источник: ${Snr.lost ? '⚠ прибор не отвечает' : { serial: Snr.usbSingle ? '🔌 ' + (Snr.usbSingle.length ? Snr.usbSingle.map(k => USBN[k] || k).join(', ') : 'датчик РобикЛаб') + ' по USB' : '🤖 Робик по USB (Web Serial)', dev: '📱 ' + (DEVK[Snr.devKind] || 'датчик устройства'), sim: '🎭 симулятор (имитация, не настоящие показания)' }[Snr.source]}</div>
       ${Snr.source === 'dev' ? '<div class="muted" id="pdev"></div>' : ''}
       ${Snr.source === 'sim' && wet ? `<div class="simbtns four">${[['room', '🌤️ Воздух'], ['towel', '🧺 Полотенце'], ['sponge', '🧽 Губка'], ['breath', '🌬️ Дыхание']].map(([k, t]) =>
           `<button class="btn ${Snr.sim.rh.state === k ? 'on' : ''}" data-rh="${k}">${t}</button>`).join('')}</div>
@@ -1201,7 +1205,7 @@ window.RL = window.RL || {};
         <p class="muted">Пробел — держать Робика в ладонях. Вода теплее 34° — ветка «Прав Тим».</p>`) +
         `<label class="chk"><input type="checkbox" id="autopilot" ${autopilot ? 'checked' : ''}> Автопилот: симулятор сам делает то, что просит экран</label>` : ''}
       ${Snr.source === 'sim' ? '</details>' : ''}
-      <div class="row"><button class="btn" id="serial">🔌 Робик по USB</button>${DS && DS.can(Snr.channel) || Snr.source === 'dev' ? `<button class="btn ${Snr.source === 'dev' ? 'on' : ''}" id="p-dev">${DEVB[Snr.channel]}</button>` : ''}${Snr.devKind === 'cam' ? '<button class="btn" id="p-relock" title="Камера запомнит свет комнаты как обычный">📷 Запомнить свет комнаты</button>' : ''}</div>
+      <div class="row"><button class="btn" id="serial" title="Робик или одиночный датчик РобикЛаб (влажность, температура, свет, микрофон, расстояние). Chrome или Edge на компьютере">🔌 Робик или датчик по USB</button>${DS && DS.can(Snr.channel) || Snr.source === 'dev' ? `<button class="btn ${Snr.source === 'dev' ? 'on' : ''}" id="p-dev">${DEVB[Snr.channel]}</button>` : ''}${Snr.devKind === 'cam' ? '<button class="btn" id="p-relock" title="Камера запомнит свет комнаты как обычный">📷 Запомнить свет комнаты</button>' : ''}</div>
       ${DS && DS.can(Snr.channel) ? `<p class="muted">${DEVHOW[Snr.channel]}</p>` : ''}</div>`;
     if (Snr.source !== 'sim') { const cp = Snr.calPoints, u = { t: '°C', sound: 'дБ', light: '%', rh: '%' }[Snr.channel] || CV[Snr.channel].unit;
       h += `<div class="sec"><h4>Калибровка датчика</h4>
