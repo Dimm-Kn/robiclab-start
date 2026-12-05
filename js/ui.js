@@ -1108,7 +1108,7 @@ window.RL = window.RL || {};
 
     if (Snr.lost) {
       const one = Snr.usbSingle && Snr.usbSingle.length && Snr.lost.reason === 'nochannel';
-      const why = one ? `подключён ${Snr.usbSingle.map(k => USBN[k] || k).join(', ').toLowerCase()}, а этому уроку нужен ${(USBN[Snr.channel] || 'другой датчик').toLowerCase()}. Подключите нужный датчик и нажмите «Робик или датчик по USB»` : { closed: 'кабель выдернули или прибор выключился', silent: 'прибор перестал присылать показания', nochannel: 'прибор не присылает ' + ({ t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' }[Snr.channel] || CV[Snr.channel].what), mic: 'микрофон отключили или запретили', dev: 'микрофон или камеру отключили, запретили или их заняла другая программа' }[Snr.lost.reason];
+      const why = one ? `подключён ${Snr.usbSingle.map(k => USBN[k] || k).join(', ').toLowerCase()}, а этому уроку нужен ${(USBN[Snr.channel] || 'другой датчик').toLowerCase()}. Подключите нужный датчик и нажмите «Робик или датчик по USB»` : { closed: 'кабель выдернули или прибор выключился', silent: 'прибор перестал присылать показания', nochannel: 'прибор не присылает ' + ({ t: 'температуру', sound: 'громкость', light: 'яркость', rh: 'влажность' }[Snr.channel] || CV[Snr.channel].what), mic: 'микрофон отключили или запретили', sensor: 'датчик внутри корпуса не отвечает' + (Snr.lost.detail === 'nosensor' ? ' (прошивка не видит чувствительный элемент: проверьте зонд или сам датчик)' : Snr.lost.detail ? ' (' + Snr.lost.detail + ')' : ''), dev: 'микрофон или камеру отключили, запретили или их заняла другая программа' }[Snr.lost.reason];
       h += `<div class="sec lostbox"><h4>⚠ Прибор не отвечает</h4><p>Похоже, ${why}. Занятие на паузе, показания не записываются.</p>
         <div class="row"><button class="btn primary" id="${Snr.lost.kind === 'dev' ? 'p-dev' : 'serial'}">🔌 Подключить снова</button><button class="btn" id="p-usesim">🎭 Продолжить с имитацией</button></div>
         <p class="muted">Имитация — придуманные показания для показа. Настоящими их считать нельзя.</p></div>`;
@@ -1171,7 +1171,7 @@ window.RL = window.RL || {};
     h += `<div class="sec"><h4>Датчик «Робик» · ${cvp ? cvp.name : snd ? 'звук' : lux ? 'свет' : wet ? 'влажность' : 'температура'}</h4>
       <div class="live"><span class="big" id="pv">—</span><span id="ptrend" class="muted"></span></div>
       <div class="dev">Глаза: <span class="eye" id="peye"></span><span id="peyet"></span> · <span id="pvib"></span></div>
-      <div class="muted">Источник: ${Snr.lost ? '⚠ прибор не отвечает' : { serial: Snr.usbSingle ? '🔌 ' + (Snr.usbSingle.length ? Snr.usbSingle.map(k => USBN[k] || k).join(', ') : 'датчик РобикЛаб') + ' по USB' : '🤖 Робик по USB (Web Serial)', dev: '📱 ' + (DEVK[Snr.devKind] || 'датчик устройства'), sim: '🎭 симулятор (имитация, не настоящие показания)' }[Snr.source]}</div>
+      <div class="muted">Источник: ${Snr.lost ? '⚠ прибор не отвечает' : { serial: Snr.usbInfo ? `🔌 ${USBN[Snr.usbInfo.dev] || 'Датчик'} РобикЛаб · прошивка ${Snr.usbInfo.fw} · №${Snr.usbInfo.id} <button class="btn" id="p-blink" title="Датчик помигает светодиодом — видно, какой подключён">💡 Какой это?</button>` : Snr.usbSingle ? '🔌 ' + (Snr.usbSingle.length ? Snr.usbSingle.map(k => USBN[k] || k).join(', ') : 'датчик РобикЛаб') + ' по USB' : '🤖 Робик по USB (Web Serial)', dev: '📱 ' + (DEVK[Snr.devKind] || 'датчик устройства'), sim: '🎭 симулятор (имитация, не настоящие показания)' }[Snr.source]}</div>
       ${Snr.source === 'dev' ? '<div class="muted" id="pdev"></div>' : ''}
       ${Snr.source === 'sim' && wet ? `<div class="simbtns four">${[['room', '🌤️ Воздух'], ['towel', '🧺 Полотенце'], ['sponge', '🧽 Губка'], ['breath', '🌬️ Дыхание']].map(([k, t]) =>
           `<button class="btn ${Snr.sim.rh.state === k ? 'on' : ''}" data-rh="${k}">${t}</button>`).join('')}</div>
@@ -1373,6 +1373,7 @@ window.RL = window.RL || {};
       case 'amb': RL.Amb.enabled = !RL.Amb.enabled; refreshPanel(); break;
       case 'music': RL.Music.enabled = !RL.Music.enabled; refreshPanel(); break;
       case 'subsbtn': subsOn = !subsOn; stage.classList.toggle('nosubs', !subsOn); refreshPanel(); break;
+      case 'p-blink': Snr.rlCmd('blink'); break;
       case 'serial': try { await Snr.connectSerial(); refreshPanel(); } catch (err) { alert(err.message); } break;
       case 'mic': try { if (Snr.devKind === 'mic' && !Snr.lost) Snr.disconnectDev(); else await Snr.connectMic(); refreshPanel(); } catch (err) { alert('Микрофон недоступен: ' + err.message); } break;
       case 'p-dev': try { if (Snr.source === 'dev' && !Snr.lost) Snr.disconnectDev(); else await Snr.connectDev(Snr.channel); refreshPanel(); } catch (err) { alert('Датчик устройства недоступен: ' + err.message); } break;

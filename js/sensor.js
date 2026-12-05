@@ -71,7 +71,7 @@ RL.Sensor = (function () {
   // ---------- Web Serial ----------
   let port = null, writer = null; const serialValue = { t: null, sound: null, light: null, rh: null, pulse: null, force: null, dist: null, ph: null };
   // одиночные датчики РобикЛаб (влажность, температура, свет, микрофон, расстояние): шлют «AirHumidity 30.4» — слово и число, 115200 бод
-  let single = false, robikSeen = false;   // команды (глаза, вибрация) шлём, только когда прибор ответил по-робиковски
+  let single = false, robikSeen = false, rlInfo = null;   // rlInfo — визитка нашей прошивки: { dev, fw, id, ch }   // команды (глаза, вибрация) шлём, только когда прибор ответил по-робиковски
   const NAMED = [[/humid|влажн/i, 'rh'], [/temp|темп/i, 't'], [/light|lux|illum|свет/i, 'light'], [/sound|noise|mic|volume|loud|звук|шум/i, 'sound'],
                  [/dist|range|расст/i, 'dist'], [/pulse|heart|bpm|пульс/i, 'pulse'], [/force|weight|сил/i, 'force'], [/^ph$|acid/i, 'ph']];
   const named = w => { for (const [re, ch] of NAMED) if (re.test(w)) return ch; return null; };
@@ -97,12 +97,14 @@ RL.Sensor = (function () {
   async function openPort(p) {
     if (opening) return; opening = true;
     try {
-      port = p; single = false; robikSeen = false; for (const k in serialValue) serialValue[k] = null;   // новый прибор — старые показания не в счёт
+      port = p; single = false; robikSeen = false; rlInfo = null; for (const k in serialValue) serialValue[k] = null;   // новый прибор — старые показания не в счёт
       try { await port.open({ baudRate: 115200 }); } catch (e) { if (!port.readable) { port = null; throw e; } }   // уже открыт — читаем как есть
       if (port.readable.locked) { port = null; throw new Error('Порт занят другой вкладкой или программой (монитор порта, Arduino IDE). Закройте её и подключите снова.'); }
       stopDev();
       closing = false; source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice();
       readLoop(port);
+      // сразу спросить визитку: наш датчик ответит «#RL …», Робик и заводские датчики «?» пропустят
+      if (getWriter()) writer.write(new TextEncoder().encode('?\n')).catch(() => {});
     } finally { opening = false; }
   }
   function getWriter() {   // запись — только когда она нужна (команды Робику), и только если поток свободен
@@ -135,13 +137,23 @@ RL.Sensor = (function () {
     stopDev();
     closing = false; lost = null; source = 'sim'; raw = value; emitDevice();
   }
+  const RLDEV = { rh: 'rh', t: 't', light: 'light', sound: 'sound', dist: 'dist', pulse: 'pulse', force: 'force', ph: 'ph' };
   function parseLine(line) {
     if (!line) return;
-    try { if (line[0] === '{') { const o = JSON.parse(line); robikSeen = true; if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
+    // наша прошивка датчиков РобикЛаб: визитка, сбой, снова в порядке
+    if (line.startsWith('#RL ')) {
+      const o = {}; line.slice(4).split(/\s+/).forEach(kv => { const i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i)] = kv.slice(i + 1); });
+      rlInfo = { dev: RLDEV[o.dev] || o.dev, fw: o.fw || '', id: o.id || '', ch: (o.ch || '').split(',') };
+      single = true; lastSerialAt = performance.now(); emitDevice(); return;
+    }
+    if (line.startsWith('!err=')) { lastSerialAt = performance.now(); if (!lost) { lost = { reason: 'sensor', kind: 'serial', detail: line.slice(5) }; hist = []; emitDevice(); } return; }
+    if (line === '!ok') { lastSerialAt = performance.now(); if (lost && lost.reason === 'sensor') { lost = null; emitDevice(); } return; }
+    if (line[0] === '#') { lastSerialAt = performance.now(); return; }   // служебные строки (#cal, #raw)
+    try { if (line[0] === '{') { const o = JSON.parse(line); if (!rlInfo && performance.now() - connectedAt > 3000) robikSeen = true; if (o.ch in serialValue) serialValue[o.ch] = +o.v; return; } } catch (e) { return; }
     const a = line.match(/^a\s*[:=]\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i);   // акселерометр Робика, в g: a=0.12,-0.40,0.91
-    if (a) { robikSeen = true; if (RL.Tilt) RL.Tilt.feed(+a[1], +a[2], +a[3]); lastSerialAt = performance.now(); return; }
+    if (a) { if (!rlInfo) robikSeen = true; if (RL.Tilt) RL.Tilt.feed(+a[1], +a[2], +a[3]); lastSerialAt = performance.now(); return; }
     const m = line.match(/^(ph|t|s|l|h|p|f|d)\s*[:=]\s*(-?\d+(\.\d+)?)/i);
-    if (m || line[0] === '{') robikSeen = true;
+    if ((m || line[0] === '{') && !rlInfo && performance.now() - connectedAt > 3000) robikSeen = true;   // первые 3 с ждём визитку — до неё команд Робика не шлём
     if (m) serialValue[{ t: 't', s: 'sound', l: 'light', h: 'rh', p: 'pulse', f: 'force', d: 'dist', ph: 'ph' }[m[1].toLowerCase()]] = +m[2];
     const w = !m && line.match(/^([A-Za-zА-Яа-яЁё_]+)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/), wc = w && named(w[1]);
     if (wc) { serialValue[wc] = +w[2].replace(',', '.'); if (!single) { single = true; emitDevice(); } }
@@ -269,6 +281,9 @@ RL.Sensor = (function () {
     connectSerial, connectMic, disconnectMic, connectDev, disconnectDev, setDevice, autoSource, setHw,
     get hw() { return hw; },
     // одиночный датчик по USB: какие каналы он присылает (['rh'] у датчика влажности); у Робика — null
+    get usbInfo() { return source === 'serial' ? rlInfo : null; },
+    // своя команда датчику РобикЛаб (blink, cal=h,+1.5 …) — только нашей прошивке
+    rlCmd(c) { if (source === 'serial' && rlInfo && getWriter()) writer.write(new TextEncoder().encode(c + '\n')).catch(() => {}); },
     get usbSingle() { return source === 'serial' && single ? Object.keys(serialValue).filter(k => serialValue[k] !== null) : null; }, get selfMute() { return performance.now() < selfUntil; }, get devKind() { return source === 'dev' && D() ? D().kind : null; },
     // калибровка: точка = текущее показание прибора + значение эталона; третья точка заменяет ближайшую
     get raw() { return rawDev; },
