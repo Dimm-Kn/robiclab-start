@@ -76,13 +76,32 @@ RL.Sensor = (function () {
                  [/dist|range|расст/i, 'dist'], [/pulse|heart|bpm|пульс/i, 'pulse'], [/force|weight|сил/i, 'force'], [/^ph$|acid/i, 'ph']];
   const named = w => { for (const [re, ch] of NAMED) if (re.test(w)) return ch; return null; };
   let reader = null, opening = false;
-  async function connectSerial() {
+  // onWait(сек) — порт занят другой программой, ждём (для надписи на кнопке)
+  async function connectSerial(onWait) {
     if (!('serial' in navigator)) throw new Error('Браузер не поддерживает Web Serial. Нужен Chrome или Edge.');
     const p = await navigator.serial.requestPort();
     // тот же прибор уже открыт и читается (нажали кнопку ещё раз) — просто продолжаем, второй раз порт не открываем
     if (p === port && reader) { source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice(); return; }
     await closePort();
-    await openPort(p);
+    await openPort(p, onWait);
+  }
+  // Windows: первые ~40 с после того как датчик воткнули, другие программы компьютера «прощупывают» новый COM-порт
+  // (проверено: захваты по 1–2 с и один на ~20 с). Порт в это время занят — пробуем снова раз в секунду, до 45 с.
+  async function openRetry(p, onWait) {
+    const t0 = performance.now();
+    for (;;) {
+      try { await p.open({ baudRate: 115200 }); return; }
+      catch (e) {
+        if (p.readable) return;                                   // уже открыт нами — читаем как есть
+        const sec = Math.round((performance.now() - t0) / 1000);
+        if (!(e && e.name === 'NetworkError') || sec >= 45) {
+          if (e && e.name === 'NetworkError') throw new Error('Порт занят другой программой больше 45 секунд. Закройте программы, которые работают с COM-портами (монитор порта, Arduino IDE, утилиты принтеров), и подключите снова.');
+          throw e;
+        }
+        if (onWait) try { onWait(sec); } catch (x) {}
+        await new Promise(r => setTimeout(r, 1000));
+      }
+    }
   }
   // закрыть порт правильно: сначала отпустить чтение и запись, иначе браузер порт не закроет
   async function closePort() {
@@ -94,11 +113,11 @@ RL.Sensor = (function () {
     try { await p.close(); } catch (e) {}
     if (port === p) port = null;
   }
-  async function openPort(p) {
+  async function openPort(p, onWait) {
     if (opening) return; opening = true;
     try {
       port = p; single = false; robikSeen = false; rlInfo = null; for (const k in serialValue) serialValue[k] = null;   // новый прибор — старые показания не в счёт
-      try { await port.open({ baudRate: 115200 }); } catch (e) { if (!port.readable) { port = null; throw e; } }   // уже открыт — читаем как есть
+      try { await openRetry(port, onWait); } catch (e) { port = null; throw e; }
       if (port.readable.locked) { port = null; throw new Error('Порт занят другой вкладкой или программой (монитор порта, Arduino IDE). Закройте её и подключите снова.'); }
       stopDev();
       closing = false; source = 'serial'; lost = null; connectedAt = lastSerialAt = performance.now(); emitDevice();
