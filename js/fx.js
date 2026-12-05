@@ -1,6 +1,23 @@
 // Игровые эффекты: звуки (файлы audio/sfx, запасной вариант — синтез) и частицы.
 window.RL = window.RL || {};
 
+// Громкость <audio>. На iPhone и iPad браузер не даёт сайту менять a.volume (всегда 1): плавные переходы не доходили до нуля,
+// старые мелодии не вставали на паузу и звучали все разом в полную силу. Там громкость ведём через Web Audio (GainNode).
+RL.Mix = (function () {
+  const VOLOK = (() => { try { const a = new Audio(); a.volume = 0.5; return Math.abs(a.volume - 0.5) < 0.01; } catch (e) { return true; } })();
+  let ctx = null;
+  function ac() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } return ctx; }
+  if (!VOLOK) ['pointerdown', 'touchend', 'keydown'].forEach(t => window.addEventListener(t, () => { const c = ac(); if (c && c.state !== 'running') c.resume().catch(() => {}); }, { passive: true, capture: true }));
+  // обёртка над <audio>: level — громкость 0…1, которая работает везде; само значение храним сами, а не читаем из a.volume
+  function chan(a) {
+    let lv = 0, g = null;
+    if (!VOLOK && /^https?:/.test(location.protocol)) { const c = ac(); if (c) try { g = c.createGain(); g.gain.value = 0; c.createMediaElementSource(a).connect(g).connect(c.destination); } catch (e) { g = null; } }
+    const set = v => { lv = Math.max(0, Math.min(1, v)); if (g) g.gain.value = lv; else try { a.volume = lv; } catch (e) {} };
+    return { a, get level() { return lv; }, set level(v) { set(v); }, ok: VOLOK || !!g };
+  }
+  return { chan, get volumeWorks() { return VOLOK; } };
+})();
+
 RL.Sfx = (function () {
   let ctx = null, on = true;
   function ac() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ctx.state === 'suspended') ctx.resume(); return ctx; }
@@ -53,7 +70,7 @@ RL.Sfx = (function () {
     const src = files[name];
     if (!src || src.dead || src.readyState < 2) { synth[name](); return; }
     const a = src.cloneNode();            // копия, чтобы одинаковые звуки могли наложиться
-    a.volume = VOL[name];
+    RL.Mix.chan(a).level = VOL[name];
     const p = a.play(); if (p) p.catch(() => {});
   }
   const api = { set enabled(v) { on = v; }, get enabled() { return on; } };
@@ -110,17 +127,17 @@ RL.Amb = (function () {
   const BASE = { meadow: 0.22, winter: 0.3, fireplace: 0.35, night: 0.3, tower: 0.25, alarm: 0 };
   const loops = {}; let want = {}, on = true, duck = false, unlocked = false;
   function el(name) {
-    if (!loops[name]) { const a = new Audio(FILES[name]); a.loop = true; a.volume = 0; a.preload = 'auto'; loops[name] = a; }
+    if (!loops[name]) { const a = new Audio(FILES[name]); a.loop = true; a.preload = 'auto'; loops[name] = RL.Mix.chan(a); }
     return loops[name];
   }
   // плавная подстройка громкости всех петель
   setInterval(() => {
     for (const name in loops) {
-      const a = loops[name];
+      const c = loops[name], a = c.a;
       const target = on && unlocked ? (want[name] || 0) * (duck && name !== 'alarm' ? 0.4 : 1) : 0;
-      a.volume = Math.max(0, Math.min(1, a.volume + (target - a.volume) * 0.15));
+      c.level += (target - c.level) * 0.15;
       if (target > 0.001 && a.paused) a.play().catch(() => {});
-      if (target <= 0.001 && a.volume < 0.01 && !a.paused) a.pause();
+      if (target <= 0.001 && (c.level < 0.01 || !c.ok) && !a.paused) { a.pause(); c.level = 0; }
     }
   }, 60);
   document.addEventListener('rl:speaker', e => { duck = !!e.detail; });
@@ -129,7 +146,7 @@ RL.Amb = (function () {
     // набор петель для сцены: { winter: 1 } или { tower: 1, alarm: 0.5 }
     scene(mix) { want = {}; for (const k in mix) { el(k); want[k] = (BASE[k] || 0.3) * mix[k]; } },
     level(name, v) { el(name); want[name] = v; },
-    sfx(name, vol = 0.7) { if (!on || !unlocked) return; const a = new Audio(FILES[name]); a.volume = vol; a.play().catch(() => {}); },
+    sfx(name, vol = 0.7) { if (!on || !unlocked) return; const a = new Audio(FILES[name]); RL.Mix.chan(a).level = vol; a.play().catch(() => {}); },
     set enabled(v) { on = v; }, get enabled() { return on; }
   };
 })();
@@ -140,14 +157,15 @@ RL.Music = (function () {
   const VOL = 0.16;
   let cur = null, curName = '', on = true, duck = false, unlocked = false, calm = false;   // calm — идёт замер: музыка еле слышна
   const tracks = {};
-  function el(name) { if (!tracks[name]) { const a = new Audio('audio/music/' + name + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto'; a.onerror = () => { a.dead = true; }; tracks[name] = a; } return tracks[name]; }
+  function el(name) { if (!tracks[name]) { const a = new Audio('audio/music/' + name + '.mp3'); a.loop = true; a.preload = 'auto'; a.onerror = () => { a.dead = true; }; tracks[name] = RL.Mix.chan(a); } return tracks[name]; }
   setInterval(() => {
     for (const n in tracks) {
-      const a = tracks[n]; if (a.dead) continue;
+      const c = tracks[n], a = c.a; if (a.dead) continue;
       const target = on && unlocked && n === curName ? VOL * (duck ? 0.45 : 1) * (calm ? 0.3 : 1) : 0;
-      a.volume = Math.max(0, Math.min(1, a.volume + (target - a.volume) * 0.08));
+      c.level += (target - c.level) * 0.08;
       if (target > 0.001 && a.paused) a.play().catch(() => {});
-      if (target <= 0.001 && a.volume < 0.005 && !a.paused) a.pause();
+      // не текущая тема: тише до нуля и пауза (если громкость не управляется — сразу пауза, иначе было бы несколько мелодий разом)
+      if (target <= 0.001 && (c.level < 0.005 || !c.ok) && !a.paused) { a.pause(); c.level = 0; }
     }
   }, 60);
   document.addEventListener('rl:speaker', e => { duck = !!e.detail; });
