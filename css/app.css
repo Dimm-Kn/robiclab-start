@@ -237,6 +237,8 @@ button { font:inherit; cursor:pointer; }
 .note .nc { margin-top:1.4cqw; font-size:1.7cqw; color:#7a5a3a; }
 .sticker-robik { right:12cqw; bottom:4cqw; height:16cqw; width:16cqw; z-index:7; }
 .home2 { right:2cqw; bottom:2cqw; animation:none; }
+.next.again { right:12cqw; background:linear-gradient(#ffd35c, #f0a400); box-shadow:0 .7cqw 0 #a86a00, 0 1cqw 1.6cqw rgba(0,0,0,.35); }
+.next.small { width:6cqw; height:6cqw; font-size:2.6cqw; animation:none; opacity:.85; }
 
 /* ---------- пульт педагога ---------- */
 .panel { width:var(--panel-w); flex:none; background:#f7f8fa; overflow-y:auto; font-size:14px; border-left:1px solid #c9ced6; }

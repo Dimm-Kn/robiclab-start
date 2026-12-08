@@ -159,7 +159,11 @@ RL.Engine = (function () {
       const none = !m.conditions.some(c => S.results[c.key] !== undefined);   // педагог перешёл к диаграмме, не измерив
       S.winner = none ? null : RL.Check.compare(cand, st.rule, st.tolerance);
       RL.Sensor.setDevice({ eyes: none ? 'wait' : 'happy', vibrate: none ? 0 : 1 });
-      RL.Voice.say(none ? 'Сначала измерим — потом сравним!' : S.winner === 'tie' ? st.tie : st.win[S.winner]);
+      // почти одинаково с первого раза — скорее всего, что-то не успели поставить: предлагаем перемерить (второй раз ничью принимаем)
+      S.tieRetry = !none && S.winner === 'tie' && !S.again;
+      if (none) RL.Voice.say('Сначала измерим — потом сравним!');
+      else if (S.tieRetry) RL.Voice.sayParts([{ text: st.tie, who: 'robik' }, { text: LINES.again, who: 'robik' }]);
+      else RL.Voice.say(S.winner === 'tie' ? st.tie : st.win[S.winner]);
     }
     if (st.type === 'game' && st.game === 'beam') { S.game = { kind: 'beam', flashes: 0, need: st.flashes || 8, lit: false, done: false, won: 0, pos: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
     else if (st.type === 'game' && st.game === 'owl') { S.game = { kind: 'owl', pos: 0, wake: 0, wakes: 0, awake: false, done: false, zone: 'quiet', won: 0 }; RL.Sensor.setDevice({ eyes: 'wait' }); RL.Voice.say(st.say); }
@@ -178,7 +182,7 @@ RL.Engine = (function () {
     S.start = RL.Sensor.value; S.condStartedAt = performance.now();
     S.hold = 0; S.holdP = 0; S.disturbed = false; S.same = false; S.lastTick = 0; S.readyAt = 0; S.nudged = false; S.instrDone = false;
     RL.Sensor.setDevice({ eyes: 'wait', vibrate: 1 });
-    const first = S.cond === 0 ? (S.again ? LINES.again : level >= 3 ? LINES.fair : '') : '';   // уровень 3: правило честного опыта
+    const first = S.cond === 0 ? (S.again ? (S.againSaid ? '' : LINES.again) : level >= 3 ? LINES.fair : '') : '';   // уровень 3: правило честного опыта
     RL.Voice.sayParts([{ text: first, who: 'robik' }, { text: c.say, who: 'robik' }]);
   }
 
@@ -242,7 +246,7 @@ RL.Engine = (function () {
   }
   function finish() {
     if (S.saved) return; S.saved = true;
-    RL.Journal.addSticker(L.house);
+    RL.Journal.addSticker(L.id);
     // угадала ли группа: за победителя проголосовало больше всего детей
     const top = Math.max(0, ...Object.values(S.votes));
     const guessed = S.winner && S.winner !== 'tie' && top > 0 ? S.votes[S.winner] === top : null;
@@ -532,7 +536,7 @@ RL.Engine = (function () {
     addIdea(t) { t = (t || '').trim(); if (!S || !t) return; S.ideas.push(t.slice(0, 80)); if (S.ideas.length <= 4) award('idea' + S.ideas.length); RL.Sensor.setDevice({ eyes: 'happy', vibrate: 1 }); emit(); },
     dropIdea(i) { if (S) { S.ideas.splice(i, 1); emit(); } },
     // второй замер: прежние результаты остаются на диаграмме пунктиром
-    remeasure() { if (!L || L.lab) return; const k = L.steps.findIndex(x => x.type === 'measure'); if (k < 0) return; S.prevResults = { ...S.results }; S.again = true; enterStep(k); },
+    remeasure() { if (!L || L.lab) return; const k = L.steps.findIndex(x => x.type === 'measure'); if (k < 0) return; S.prevResults = { ...S.results }; S.again = true; S.againSaid = !!S.tieRetry; S.tieRetry = false; S.winner = null; enterStep(k); },
     vote(key, d) { if (!S || !(key in S.votes)) return; S.votes[key] = Math.max(0, S.votes[key] + d); if (d > 0) award('guess'); emit(); },
     fix() { const st = step(); if (st && st.type === 'measure' && S.results[st.conditions[S.cond].key] === undefined) recordCondition(RL.Sensor.value); },
     sayAgain() { RL.Voice.repeat(); },

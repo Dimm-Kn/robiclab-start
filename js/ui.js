@@ -71,7 +71,7 @@ window.RL = window.RL || {};
              lvl: [[150, '🏁'], [60, '🚗'], [-1, '🤏']], up: '🏁 выше — дальше', down: '🤏 ниже — ближе', where: 'где дальше или ближе', hiMood: 'happy',
              cal: 'Поставьте коробку ровно в метре от Робика (по рулетке) и впишите 100. Вторая точка — на двух метрах, 200.' },
     ph:    { name: 'кислинка', what: 'кислинку', lo: 0, hi: 14, grid: [4, 7, 10], col: '200,140,255', line: '#c99cff', badge: '🍋', unit: 'pH', d: 1,
-             lvl: [[8.5, '🧼'], [5.5, '💧'], [-1, '🍋']], up: '🧼 выше — мыльнее', down: '🍋 ниже — кислее', where: 'где кислее, а где мыльнее', hiMood: 'loud',
+             lvl: [[8.5, '🧼'], [5.5, '💧'], [-1, '😖']], up: '🧼 выше — мыльнее', down: '😖 ниже — кислее', where: 'где кислее, а где мыльнее', hiMood: 'loud',
              cal: 'Опустите зонд в буферный раствор pH 7 и впишите 7. Вторая точка — раствор pH 4.' }
   };
   const num = (v, ch) => CV[ch] && CV[ch].d ? v.toFixed(1).replace('.', ',') : Math.round(v);
@@ -447,7 +447,7 @@ window.RL = window.RL || {};
         ${actor('asya', HERO.asya, 11, 92, 27, 'stand')}${actor('tim', HERO.tim, 89, 92, 27, 'stand')}
         ${conds.map((c, k) => { const miss = S.results[c.key] == null;   // не измеряли: пунктирный столбик с вопросом, без короны
           if (miss) return `<div class="podium n${n}" style="left:${X[k]}%"><div class="col miss" data-h="${n > 2 ? 7 : 6}cqw"><span class="num">?</span></div><div class="pico">${c.icon}</div></div>`;
-          const win = !none && (S.winner === c.key || (S.winner === 'tie' && !c.baseline));
+          const win = !none && S.winner === c.key;   // ничья — без корон: «победили все» детей путает
           const snd = L.channel === 'sound';
           // для звука победитель — самый низкий столбик: над ним спит совёнок, а не корона
           const top = win ? (snd && st.rule === 'min' ? '<div class="crown owl"><img src="img/owlet.webp" alt=""><span>z</span></div>' : '<div class="crown">👑</div>') : '';
@@ -459,7 +459,7 @@ window.RL = window.RL || {};
             <div class="pico">${c.icon}</div></div>`; }).join('')}
         ${actor('robik', ROBIK.happy, 50, 40, 12, 'hover')}
         ${world}${hud(S, L)}${none ? say('Сначала измерим — потом сравним! 📏') : say(S.winner === 'tie' ? (st.tieShort || st.tie) : ((st.winShort && st.winShort[S.winner]) || st.win[S.winner]))}
-        ${cvx ? `<div class="unitnote"><span>${cvx.up}</span><span>${cvx.down}</span></div>` : L.channel === 'sound' ? '<div class="unitnote"><span>🔊 выше — громче</span><span>🤫 ниже — тише</span></div>' : L.channel === 'light' ? '<div class="unitnote"><span>☀️ выше — светлее</span><span>🌑 ниже — темнее</span></div>' : L.channel === 'rh' ? '<div class="unitnote"><span>💧 выше — влажнее</span><span>☀️ ниже — суше</span></div>' : ''}${holdBtn('next', '▶')}</div>`;
+        ${cvx ? `<div class="unitnote"><span>${cvx.up}</span><span>${cvx.down}</span></div>` : L.channel === 'sound' ? '<div class="unitnote"><span>🔊 выше — громче</span><span>🤫 ниже — тише</span></div>' : L.channel === 'light' ? '<div class="unitnote"><span>☀️ выше — светлее</span><span>🌑 ниже — темнее</span></div>' : L.channel === 'rh' ? '<div class="unitnote"><span>💧 выше — влажнее</span><span>☀️ ниже — суше</span></div>' : ''}${S.tieRetry ? holdBtn('again', '↺', 'again') : ''}${holdBtn('next', '▶', S.tieRetry ? 'small' : '')}</div>`;
       floor = 88;
       prev.compareX = X; prev.compareWin = none ? -1 : conds.findIndex(c => c.key === S.winner); prev.compareWho = !none && winOpt && winOpt.who;
     }
@@ -616,14 +616,19 @@ window.RL = window.RL || {};
       floor = 86;
     }
     else if (scr === 'sticker') {
-      const n = Math.min(RL.Journal.album()[L.house] || 1, SLOTS.length);
-      const img = L.sticker && L.sticker.img, emo = !img && L.sticker && L.sticker.icon;
-      const stk = (cls, style) => emo ? `<span class="stk emo ${cls}" style="${style}"><i>${emo}</i></span>` : `<img class="stk ${cls}" src="${img || 'img/sticker_fire.webp'}" style="${style}" alt="">`;
+      // страница дома: ряд на каждый урок (3 урока × 3 места), у каждого урока своя наклейка и свой счёт
+      const PER = 3, got = RL.Journal.stickers();
+      const rows = Object.values(RL.content).filter(x => x.house === L.house && !x.lab && /-\d+$/.test(x.id)).sort((a, b) => a.id.localeCompare(b.id, 'ru', { numeric: true })).slice(0, 3);
+      const stk = (Lx, cls, style) => { const img = Lx.sticker && Lx.sticker.img, emo = !img && Lx.sticker && Lx.sticker.icon;
+        return emo ? `<span class="stk emo ${cls}" style="${style}"><i>${emo}</i></span>` : `<img class="stk ${cls}" src="${img || 'img/sticker_fire.webp'}" style="${style}" alt="">`; };
+      let placed = '', fly = '';
+      rows.forEach((Lx, r) => { const c = Math.min(got[Lx.id] || 0, PER), mine = Lx.id === L.id, k = mine ? Math.max(1, c) : c;
+        for (let j = 0; j < k; j++) { const [x, y] = SLOTS[r * PER + j]; if (mine && j === k - 1) fly = stk(Lx, 'fly', `--tx:${x}%;--ty:${y}%`); else placed += stk(Lx, 'placed', `left:${x}%;top:${y}%`); } });
+      const n = Math.min(got[L.id] || 1, PER), kinds = rows.filter(x => got[x.id] || x.id === L.id).length;
       h = `<div class="scr"><div class="bg" style="background-image:url(img/bg_sticker.jpg)"></div>
-        ${SLOTS.slice(0, n - 1).map(([x, y]) => stk('placed', `left:${x}%;top:${y}%`)).join('')}
-        ${stk('fly', `--tx:${SLOTS[n - 1][0]}%;--ty:${SLOTS[n - 1][1]}%`)}
+        ${placed}${fly}
         <div class="note"><div class="nt">Мы узнали!</div>${formula(L, S) || `<div class="nb">${found(L, S) || st.say.split('!')[0].replace(/^Мы узнали:\s*/, '').replace(/^./, c => c.toUpperCase()) + '!'}</div>`}
-          <div class="nc">${HOUSES.find(x => x.id === L.house).name}: наклейка <b>${n}</b> из 4</div></div>
+          <div class="nc">${HOUSES.find(x => x.id === L.house).name}: «${(L.sticker && L.sticker.name) || 'наклейка'}» <b>${n}</b> из ${PER}${rows.length > 1 ? ` · уроков дома <b>${kinds}</b> из ${rows.length}` : ''}</div></div>
         ${actor('robik', ROBIK.happy, 91, 96, 13, 'hover')}
         ${world}${hud(S, L)}
         ${holdBtn('tomap', '🗺️', 'home2')}</div>`;
@@ -1149,7 +1154,8 @@ window.RL = window.RL || {};
       if (st && st.type === 'compare' && S.winner && st.why && st.why[S.winner]) { const w = st.why[S.winner];
         h += `<div class="sec"><h4>Обсудите с детьми</h4><div class="hint"><b>${w.ask || w.text}</b>${w.idea ? `<br><span class="muted">Возможная причина: ${w.idea}</span>` : ''}</div>
           <p class="muted">Прибор показал только, где ${{ t: 'теплее', sound: 'громче или тише', light: 'светлее', rh: 'больше воды в воздухе' }[L.channel] || CV[L.channel].where}. Почему так вышло — выясняйте вместе. Причина — догадка, пока её не проверили.</p></div>`; }
-      if (st && st.type === 'compare' && E.level >= 3) h += `<div class="sec"><h4>Честный опыт</h4><div class="row"><button class="btn" id="p-again2">↺ Второй замер</button></div><p class="muted">Повторите те же замеры. Первый результат останется на диаграмме пунктиром — дети увидят, что числа чуть-чуть отличаются, и это нормально.</p></div>`;
+      if (st && st.type === 'compare' && S.tieRetry) h += `<div class="sec"><h4>Почти одинаково</h4><div class="row"><button class="btn primary" id="p-again2">↺ Измерить ещё раз</button></div><p class="muted">С первого раза показания почти не отличаются. Чаще всего что-то не успели поставить или поменять. Повторите замеры; если и во второй раз выйдет одинаково, урок пойдёт дальше и это станет темой для обсуждения.</p></div>`;
+      else if (st && st.type === 'compare' && E.level >= 3) h += `<div class="sec"><h4>Честный опыт</h4><div class="row"><button class="btn" id="p-again2">↺ Второй замер</button></div><p class="muted">Повторите те же замеры. Первый результат останется на диаграмме пунктиром — дети увидят, что числа чуть-чуть отличаются, и это нормально.</p></div>`;
       if (st && st.type === 'explain') { const cst = L.steps.find(x => x.type === 'compare'), w = cst && cst.why && S.winner && cst.why[S.winner];
         h += `<div class="sec"><h4>Версии детей · ${S.ideas.length}</h4>${w ? `<div class="hint"><b>Спросите: ${w.ask || w.text}</b></div>` : ''}
           <div class="pinrow"><input id="idealabel" type="text" maxlength="80" placeholder="Что сказал ребёнок — его словами" value="${esc(ideaDraft)}"><button class="btn primary" id="p-idea">💬 Записать</button></div>
@@ -1186,7 +1192,9 @@ window.RL = window.RL || {};
         <label class="chk"><input type="checkbox" id="autopilot" ${autopilot ? 'checked' : ''}> Автопилот: симулятор сам делает то, что просит экран</label>` : ''}
       ${Snr.source === 'sim' ? `<details class="simdet" ${simOpen ? 'open' : ''}><summary>🎭 Имитация без прибора — кнопки и автопилот</summary>` : ''}
       ${Snr.source === 'sim' && cvp ? (() => { const t = Snr.sim[Snr.channel], L2 = E.lesson, lbl = {};
-          (L2 ? L2.steps : []).forEach(x => { (x.conditions || []).forEach(c => lbl[c.key] = c.icon + ' ' + c.label); (x.rounds || []).forEach(r => { if (r.sim && !lbl[r.sim]) lbl[r.sim] = r.icon + ' ' + r.label; }); });
+          const addL = Lx => Lx.steps.forEach(x => { (x.conditions || []).forEach(c => { if (!lbl[c.key]) lbl[c.key] = c.icon + ' ' + c.label; }); (x.rounds || []).forEach(r => { if (r.sim && !lbl[r.sim]) lbl[r.sim] = r.icon + ' ' + r.label; }); });
+          if (L2 && L2.steps && !L2.lab) addL(L2);
+          else Object.values(RL.content).filter(Lx => Lx.channel === Snr.channel && Lx.steps && !Lx.lab).forEach(addL);   // лаборатория: подписи из всех уроков этого прибора, а не ключи вроде rest/jumps
           const ks = Object.keys(t).filter(k => k !== 'state' && (lbl[k] || !Object.keys(lbl).length));
           return `<div class="simbtns four">${ks.map(k => `<button class="btn ${t.state === k ? 'on' : ''}" data-st="${k}">${lbl[k] || k}</button>`).join('')}</div>
           <div class="sliders">${ks.map(k => `<label>${(lbl[k] || k).split(' ')[0]} <input type="range" min="${cvp.lo}" max="${cvp.hi}" step="${cvp.d ? 0.1 : 1}" value="${t[k]}" data-stl="${k}"><b>${t[k]}</b></label>`).join('')}</div>
@@ -1318,8 +1326,8 @@ window.RL = window.RL || {};
   document.addEventListener('rl:speaker', e => { const w = e.detail, S = E.state; if ((w === 'asya' || w === 'tim') && S && S.screen === 'guess') { const a = W.actor(w); a && a.gesture('point', 2.6, { side: w === 'asya' ? 'R' : 'L' }); } });
   // кнопки с удержанием: выход на карту — 1,5 с, «Дальше» и «На карту» в режиме доски — 1 с
   let holdTimer = null;
-  const HOLD = { home: [1500, () => E.showMap()], next: [1000, () => { Sfx.tap(); E.next(); }], tomap: [1000, () => { Sfx.tap(); E.showMap(); }] };
-  stage.addEventListener('pointerdown', e => { const hb = e.target.closest('#home, #next, #tomap'); if (!hb) return; const [ms, fn] = HOLD[hb.id]; hb.classList.add('holding'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { hb.classList.remove('holding'); fn(); }, ms); });
+  const HOLD = { home: [1500, () => E.showMap()], next: [1000, () => { Sfx.tap(); E.next(); }], tomap: [1000, () => { Sfx.tap(); E.showMap(); }], again: [1000, () => { Sfx.tap(); E.remeasure(); }] };
+  stage.addEventListener('pointerdown', e => { const hb = e.target.closest('#home, #next, #tomap, #again'); if (!hb) return; const [ms, fn] = HOLD[hb.id]; hb.classList.add('holding'); clearTimeout(holdTimer); holdTimer = setTimeout(() => { hb.classList.remove('holding'); fn(); }, ms); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => stage.addEventListener(ev, () => { clearTimeout(holdTimer); stage.querySelectorAll('.holding').forEach(b => b.classList.remove('holding')); }));
 
   panel.addEventListener('click', async e => {

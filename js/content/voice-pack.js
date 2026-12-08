@@ -18,7 +18,7 @@ RL.voicePack = {
    "file": "audio/vo/g_cheer_asya.mp3",
    "who": "asya",
    "id": "g_cheer_asya",
-   "gain": 0.67
+   "gain": 0.48
   },
   "ура я угадал": {
    "file": "audio/vo/g_cheer_tim.mp3",
@@ -105,7 +105,7 @@ RL.voicePack = {
    "who": "robik",
    "id": "h_win_hand",
    "fx": "robotC",
-   "gain": 0.72
+   "gain": 0.68
   },
   "прав тим вода на солнце нагрелась сильнее ладошек вот это открытие": {
    "file": "audio/vo/h_win_water.mp3",
@@ -435,7 +435,7 @@ RL.voicePack = {
    "who": "robik",
    "id": "l_rec_glass",
    "fx": "robotC",
-   "gain": 0.7
+   "gain": 0.92
   },
   "запомнил калька": {
    "file": "audio/vo/l_rec_paper.mp3",
@@ -484,7 +484,7 @@ RL.voicePack = {
    "who": "robik",
    "id": "l_game",
    "fx": "robotC",
-   "gain": 0.73
+   "gain": 0.71
   },
   "ура кораблик в гавани маяк снова светит": {
    "file": "audio/vo/l_g_done.mp3",
@@ -710,7 +710,7 @@ RL.voicePack = {
    "file": "audio/vo/heat2_opt_window.mp3",
    "who": "asya",
    "id": "heat2_opt_window",
-   "gain": 0.83
+   "gain": 0.58
   },
   "у батареи она же греет": {
    "file": "audio/vo/heat2_opt_radiator.mp3",
@@ -821,7 +821,7 @@ RL.voicePack = {
    "who": "robik",
    "id": "heat2_sticker",
    "fx": "robotC",
-   "gain": 0.69
+   "gain": 0.66
   },
   "давайте найдем самое светлое место я умею мерить свет": {
    "file": "audio/vo/light2_intro.mp3",
@@ -841,7 +841,7 @@ RL.voicePack = {
    "file": "audio/vo/light2_opt_window.mp3",
    "who": "asya",
    "id": "light2_opt_window",
-   "gain": 0.77
+   "gain": 0.89
   },
   "под лампой она яркая": {
    "file": "audio/vo/light2_opt_lamp.mp3",
@@ -1082,7 +1082,7 @@ RL.voicePack = {
    "who": "robik",
    "id": "sound2_game",
    "fx": "robotC",
-   "gain": 0.71
+   "gain": 0.8
   },
   "мы узнали звуки бывают тихие и громкие и громкость можно измерить наклейка колокольчик в альбом группы": {
    "file": "audio/vo/sound2_sticker.mp3",

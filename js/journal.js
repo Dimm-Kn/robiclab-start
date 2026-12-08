@@ -5,8 +5,18 @@ window.RL = window.RL || {};
 RL.Journal = {
   list() { try { return JSON.parse(localStorage.getItem('rl.journal') || '[]'); } catch (e) { return []; } },
   add(entry) { const l = RL.Journal.list(); l.unshift(entry); try { localStorage.setItem('rl.journal', JSON.stringify(l.slice(0, 200))); } catch (e) {} },
-  album() { try { return JSON.parse(localStorage.getItem('rl.album') || '{}'); } catch (e) { return {}; } },
-  addSticker(house) { const a = RL.Journal.album(); a[house] = (a[house] || 0) + 1; try { localStorage.setItem('rl.album', JSON.stringify(a)); } catch (e) {} },
+  // наклейки считаются по урокам: {'body-3': 2, …}; у каждого урока своя коллекция (свой ряд на странице дома)
+  stickers() {
+    try {
+      const s = localStorage.getItem('rl.album2'); if (s) return JSON.parse(s);
+      const old = JSON.parse(localStorage.getItem('rl.album') || '{}'), a = {};   // старый альбом считал по домам — отдаём первому уроку дома
+      Object.keys(old).forEach(h => { a[h + '-1'] = old[h]; });
+      return a;
+    } catch (e) { return {}; }
+  },
+  // по домам (для карты): сумма наклеек уроков дома
+  album() { const s = RL.Journal.stickers(), a = {}; Object.keys(s).forEach(id => { const h = id.replace(/-\d+$/, ''); a[h] = (a[h] || 0) + s[id]; }); return a; },
+  addSticker(lessonId) { const s = RL.Journal.stickers(); s[lessonId] = (s[lessonId] || 0) + 1; try { localStorage.setItem('rl.album2', JSON.stringify(s)); } catch (e) {} },
   exportJSON() {
     // Формат выгрузки в COR — предположение, сверить с командой COR.
     return JSON.stringify({ format: 'robiclab-start-journal/0.1', group: 'Солнышко', exported: new Date().toISOString(), entries: RL.Journal.list() }, null, 2);
@@ -36,6 +46,6 @@ RL.Journal = {
     return '﻿' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
   },
   markSynced(dates) { const l = RL.Journal.list().map(e => dates.includes(e.date) ? { ...e, synced: true } : e); try { localStorage.setItem('rl.journal', JSON.stringify(l)); } catch (e) {} },
-  clear() { try { localStorage.removeItem('rl.journal'); localStorage.removeItem('rl.album'); } catch (e) {} }
+  clear() { try { localStorage.removeItem('rl.journal'); localStorage.removeItem('rl.album'); localStorage.removeItem('rl.album2'); } catch (e) {} }
 };
 
